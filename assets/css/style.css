@@ -1002,6 +1002,17 @@ html.light-mode .gh-legend i { background: rgba(28, 42, 88, 0.1); }
 .footer-links a { font-size: var(--fs-small); color: var(--text-3); transition: color 0.2s ease; }
 .footer-links a:hover { color: var(--text); }
 .footer-copy { font-size: var(--fs-small); color: var(--text-3); }
+.footer-stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 10px;
+  padding-left: 10px;
+  border-left: 1px solid var(--rule);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.footer-stats .lucide { width: 13px; height: 13px; color: var(--accent); opacity: 0.85; }
 .footer-credit { font-size: 13px; color: var(--text-3); margin-top: 22px; line-height: 1.6; max-width: 88ch; }
 .footer-credit a { text-decoration: underline; text-underline-offset: 2px; }
 .footer-credit a:hover { color: var(--text-2); }

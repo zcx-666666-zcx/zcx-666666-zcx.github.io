@@ -4,8 +4,9 @@
    2. 导航栏 / 打印 / 年份
    3. 亮暗色主题切换（记忆偏好，同步 giscus 评论主题）
    4. GitHub 动态专区（部署时自动生成的数据）
-   5. 访问统计（GoatCounter，填入站点代码即启用）
-   6. 博客统计：运行天数 / 字数 / 阅读时长 / 标签筛选
+  5. 访问统计（GoatCounter，填入站点代码即启用）
+  6. 博客统计：运行天数 / 字数 / 阅读时长 / 标签筛选
+  7. 访问人数（Vercount：全站 PV / UV，文章页 PV）
    ============================================================ */
 
 /* 防点击劫持：GitHub Pages 不能设 X-Frame-Options，也无法用 meta 设 frame-ancestors，
@@ -400,36 +401,47 @@ function daysSinceLaunch() {
   });
 })();
 
-/* ---------- 9. 不蒜子访问量（浏览量 / 访客数） ----------
-   该服务经常不稳定，所以先隐藏这两个数字，确认服务真的写回了数字再显示；
-   拿不到就整项移除，避免页面长期挂着「…」占位。 */
-(function initBusuanzi() {
-  const items = document.querySelectorAll('.busuanzi-need');
-  if (!items.length) return;
-
-  // 先用 display: none 移出渲染树，拿到数字再放回来。
-  // 用 visibility: hidden 会让这些文字「存在但不可见」，读屏与审计工具都会当成隐藏内容。
-  items.forEach((el) => { el.style.display = 'none'; });
+/* ---------- 9. 访问人数统计（Vercount，兼容不蒜子标签） ----------
+   全站加载计数脚本；有展示位时先隐藏，确认写回数字再显示。 */
+(function initVisitorStats() {
+  const items = document.querySelectorAll('.visitor-need, .busuanzi-need');
   const hideAll = () => items.forEach((el) => { el.style.display = 'none'; });
-  const reveal = () => {
-    const pv = document.getElementById('busuanzi_value_site_pv');
-    const uv = document.getElementById('busuanzi_value_site_uv');
-    const ok = (pv && /\d/.test(pv.textContent)) || (uv && /\d/.test(uv.textContent));
-    if (ok) items.forEach((el) => { el.style.display = ''; });
-    return ok;
-  };
+  items.forEach((el) => { el.style.display = 'none'; });
 
-  const bz = document.createElement('script');
-  bz.async = true;
-  bz.src = 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
-  bz.addEventListener('error', hideAll);
-  document.body.appendChild(bz);
+  const VALUE_IDS = [
+    'busuanzi_value_site_pv', 'busuanzi_value_site_uv', 'busuanzi_value_page_pv',
+    'vercount_value_site_pv', 'vercount_value_site_uv', 'vercount_value_page_pv',
+  ];
 
-  // 服务脚本加载成功不代表取数成功，轮询 6 秒仍无数字就撤掉
+  function revealReady() {
+    if (!items.length) return true;
+    const ready = VALUE_IDS.some((id) => {
+      const el = document.getElementById(id);
+      return el && /\d/.test(el.textContent || '');
+    });
+    if (!ready) return false;
+    items.forEach((el) => { el.style.display = ''; });
+    return true;
+  }
+
+  function loadScript(src, onError) {
+    const s = document.createElement('script');
+    s.defer = true;
+    s.async = true;
+    s.src = src;
+    if (onError) s.addEventListener('error', onError);
+    document.body.appendChild(s);
+  }
+
+  loadScript('https://events.vercount.one/js', () => {
+    loadScript('https://cn.vercount.one/js', hideAll);
+  });
+
+  if (!items.length) return;
   let tries = 0;
   const timer = setInterval(() => {
-    if (reveal()) { clearInterval(timer); return; }
-    if (++tries > 15) { clearInterval(timer); hideAll(); }
+    if (revealReady()) { clearInterval(timer); return; }
+    if (++tries > 20) { clearInterval(timer); hideAll(); }
   }, 400);
 })();
 
