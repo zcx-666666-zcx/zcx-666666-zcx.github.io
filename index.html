@@ -55,8 +55,53 @@
         <div class="hero-glow hero-glow--b"></div>
         <div class="hero-glow hero-glow--c"></div>
         <div class="hero-grid"></div>
-        <div class="hero-orbit"></div>
-        <div class="hero-orbit hero-orbit--inner"></div>
+        <div class="hero-signal">
+          <svg class="hero-signal-svg" viewBox="0 0 520 520" fill="none">
+            <defs>
+              <linearGradient id="ringGradA" x1="40" y1="20" x2="480" y2="500" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ff8f66" stop-opacity="0.05"/>
+                <stop offset="22%" stop-color="#ff6a3d" stop-opacity="1"/>
+                <stop offset="55%" stop-color="#ff8f66" stop-opacity="0.35"/>
+                <stop offset="78%" stop-color="#7eb6ff" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#7eb6ff" stop-opacity="0.05"/>
+              </linearGradient>
+              <linearGradient id="ringGradB" x1="460" y1="60" x2="80" y2="460" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#7eb6ff" stop-opacity="0.05"/>
+                <stop offset="30%" stop-color="#7eb6ff" stop-opacity="0.95"/>
+                <stop offset="68%" stop-color="#ff6a3d" stop-opacity="0.55"/>
+                <stop offset="100%" stop-color="#ff6a3d" stop-opacity="0.05"/>
+              </linearGradient>
+              <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ff6a3d" stop-opacity="0.5"/>
+                <stop offset="42%" stop-color="#ff6a3d" stop-opacity="0.12"/>
+                <stop offset="100%" stop-color="#ff6a3d" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="260" cy="260" r="118" fill="url(#coreGlow)" class="signal-haze"/>
+            <!-- 底环托住层次，渐变弧叠在上面 -->
+            <circle cx="260" cy="260" r="198" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+            <circle cx="260" cy="260" r="142" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+            <circle cx="260" cy="260" r="86" stroke="rgba(255,143,102,0.12)" stroke-width="1"/>
+            <g class="signal-spin signal-spin--slow">
+              <circle cx="260" cy="260" r="198" stroke="url(#ringGradA)" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="150 520"/>
+            </g>
+            <g class="signal-spin signal-spin--mid">
+              <circle cx="260" cy="260" r="142" stroke="url(#ringGradB)" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="110 380"/>
+            </g>
+            <g class="signal-spin signal-spin--fast">
+              <circle cx="260" cy="260" r="86" stroke="rgba(255,143,102,0.55)" stroke-width="1.15" stroke-dasharray="4 12" stroke-linecap="round"/>
+            </g>
+            <g class="signal-spin signal-spin--ticks" stroke="rgba(244,239,230,0.28)" stroke-width="1.6" stroke-linecap="round">
+              <path d="M260 48v18M260 454v-18M48 260h18M454 260h-18"/>
+              <path d="M112 112l12 12M396 396l12 12M396 112l-12 12M112 396l-12 12" stroke-width="1.25" stroke="rgba(126,182,255,0.35)"/>
+            </g>
+            <circle class="signal-core-ring" cx="260" cy="260" r="18" stroke="rgba(255,106,61,0.4)" stroke-width="1"/>
+            <circle class="signal-core" cx="260" cy="260" r="6.5" fill="#ff6a3d"/>
+          </svg>
+          <span class="signal-track signal-track--a"><span class="signal-dot"></span></span>
+          <span class="signal-track signal-track--b"><span class="signal-dot"></span></span>
+          <span class="signal-track signal-track--c"><span class="signal-dot"></span></span>
+        </div>
       </div>
       <div class="container hero-content">
         <p class="hero-brand reveal">张晨曦</p>
