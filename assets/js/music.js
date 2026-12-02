@@ -6,6 +6,7 @@
    2. 修改下面的 playlist：标题、歌手、文件名一一对应
    3. 保存刷新即可，播放器会自动按列表顺序循环播放
 
+   换页续播：离开页面前写入 playing/time，进入新页自动恢复。
    想在某一页关掉播放器：删掉那一页里的 music.js 引用即可
    ============================================================ */
 
@@ -138,14 +139,19 @@ const MUSIC_CONFIG = {
   const audio = new Audio();
   audio.preload = 'none';
 
-  // 记忆播放状态：刷新后回到上次的歌与进度（不自动播放，等用户点击）
+  // 记忆播放状态：换页 / 刷新后续播同一首歌与进度
   const STORE_KEY = 'music-player-state';
+  let unloading = false;
   function saveState(extra = {}) {
     try {
+      const playingNow = !unloading
+        ? (!audio.paused && !!audio.src)
+        : (extra.playing === true || player.classList.contains('playing'));
       localStorage.setItem(STORE_KEY, JSON.stringify({
         track: current,
         time: audio.src ? (audio.currentTime || 0) : 0,
         volume: audio.volume,
+        playing: typeof extra.playing === 'boolean' ? extra.playing : playingNow,
         savedAt: Date.now(),
         ...extra,
       }));
@@ -224,17 +230,19 @@ const MUSIC_CONFIG = {
 
   audio.addEventListener('play', () => {
     player.classList.add('playing');
+    if (!unloading) saveState({ playing: true });
   });
   audio.addEventListener('pause', () => {
     player.classList.remove('playing');
-    saveState();
+    // 换页时浏览器会 pause，不能把 playing 写成 false，否则下一页无法续播
+    if (!unloading) saveState({ playing: false });
   });
   audio.addEventListener('ended', () => play(current + 1));
   audio.addEventListener('timeupdate', () => {
     if (audio.duration) fillEl.style.width = `${(audio.currentTime / audio.duration) * 100}%`;
     curEl.textContent = fmt(audio.currentTime);
     const now = Date.now();
-    if (now - lastSaveAt > 2000) { lastSaveAt = now; saveState(); }
+    if (now - lastSaveAt > 1500) { lastSaveAt = now; saveState({ playing: true }); }
   });
   audio.addEventListener('loadedmetadata', () => {
     totalEl.textContent = fmt(audio.duration);
@@ -244,6 +252,18 @@ const MUSIC_CONFIG = {
     }
     pendingSeek = 0;
   });
+
+  function persistBeforeLeave() {
+    if (unloading) return;
+    unloading = true;
+    const wasPlaying = !audio.paused && !!audio.src;
+    saveState({
+      playing: wasPlaying || player.classList.contains('playing'),
+      time: audio.src ? (audio.currentTime || 0) : 0,
+    });
+  }
+  window.addEventListener('pagehide', persistBeforeLeave);
+  window.addEventListener('beforeunload', persistBeforeLeave);
 
   /* ---------- 交互 ---------- */
   function openPanel() {
@@ -272,4 +292,14 @@ const MUSIC_CONFIG = {
   });
 
   reflectTrack();
+
+  // 上一页正在播：进入本页后自动续播（依赖站点媒体互动记录，可能被浏览器策略拦截）
+  if (restore && restore.playing) {
+    const age = Date.now() - (restore.savedAt || 0);
+    if (age < 2 * 60 * 60 * 1000) {
+      const savedTime = restore.time || 0;
+      restore = null;
+      play(current, savedTime);
+    }
+  }
 })();

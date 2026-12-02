@@ -9,7 +9,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://giscus.app https://busuanzi.ibruce.info https://*.goatcounter.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://busuanzi.ibruce.info https://*.goatcounter.com; frame-src https://giscus.app; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://giscus.app https://busuanzi.ibruce.info https://*.goatcounter.com; style-src 'self' 'unsafe-inline' https://fonts.bunny.net; img-src 'self' data: https:; font-src 'self' data: https://fonts.bunny.net; connect-src 'self' https://busuanzi.ibruce.info https://*.goatcounter.com; frame-src https://giscus.app; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="description" content="✏️ 一句话文章摘要（用于搜索引擎展示）">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="张晨曦的个人网站">
@@ -19,10 +19,12 @@
   <meta property="og:image" content="https://zcx-666666-zcx.github.io/assets/img/og-cover.png">
   <meta name="twitter:card" content="summary_large_image">
   <title>✏️ 文章标题 · 张晨曦的博客</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230a0b0d'/%3E%3Ccircle cx='50' cy='50' r='24' fill='%233f8ce8'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23070b12'/%3E%3Ccircle cx='50' cy='50' r='22' fill='%23ff6a3d'/%3E%3C/svg%3E">
 
+  <link rel="preconnect" href="https://fonts.bunny.net">
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=syne:500,600,700,800&display=swap">
   <link rel="stylesheet" href="../assets/css/style.css">
-  <script>try{if(localStorage.getItem('site-theme')!=='dark')document.documentElement.classList.add('light-mode')}catch(e){document.documentElement.classList.add('light-mode')}</script>
+  <script>try{if(localStorage.getItem('site-theme')==='light')document.documentElement.classList.add('light-mode')}catch(e){}</script>
 </head>
 <body>
 
@@ -32,9 +34,9 @@
     <div class="nav-inner">
       <a class="nav-logo" href="../index.html">
         <svg width="18" height="18" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-          <rect width="100" height="100" fill="#3f8ce8"/>
-          <rect x="26" y="26" width="48" height="48" fill="#0a0b0d"/>
-          <rect x="42" y="42" width="16" height="16" fill="#3f8ce8"/>
+          <rect width="100" height="100" rx="22" fill="#ff6a3d"/>
+          <circle cx="50" cy="50" r="16" fill="#070b12"/>
+          <circle cx="50" cy="50" r="6" fill="#ff6a3d"/>
         </svg>
         张晨曦
       </a>

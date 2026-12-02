@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<!-- ✏️ 修改指南：页面里所有带「✏️」注释的地方，都是需要替换成你自己的信息的占位内容 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://giscus.app https://busuanzi.ibruce.info https://*.goatcounter.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://busuanzi.ibruce.info https://*.goatcounter.com; frame-src https://giscus.app; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://giscus.app https://busuanzi.ibruce.info https://*.goatcounter.com; style-src 'self' 'unsafe-inline' https://fonts.bunny.net; img-src 'self' data: https:; font-src 'self' data: https://fonts.bunny.net; connect-src 'self' https://busuanzi.ibruce.info https://*.goatcounter.com; frame-src https://giscus.app; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="description" content="张晨曦的个人网站。郑州轻工业大学智能物联专业在读，2028 届。做过企业级 AI 产品的后端，也独立把两个商业站点推上线。">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="张晨曦的个人网站">
@@ -14,23 +13,23 @@
   <meta property="og:image" content="https://zcx-666666-zcx.github.io/assets/img/og-cover.png">
   <meta name="twitter:card" content="summary_large_image">
   <title>张晨曦 · AI 应用开发 / 全栈</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230a0b0d'/%3E%3Ccircle cx='50' cy='50' r='24' fill='%233f8ce8'/%3E%3C/svg%3E">
-
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23070b12'/%3E%3Ccircle cx='50' cy='50' r='22' fill='%23ff6a3d'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.bunny.net">
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=syne:500,600,700,800&display=swap">
   <link rel="stylesheet" href="./assets/css/style.css">
-  <script>try{if(localStorage.getItem('site-theme')!=='dark')document.documentElement.classList.add('light-mode')}catch(e){document.documentElement.classList.add('light-mode')}</script>
+  <script>try{if(localStorage.getItem('site-theme')==='light')document.documentElement.classList.add('light-mode')}catch(e){}</script>
 </head>
 <body>
 
   <a class="skip-link" href="#main">跳到主要内容</a>
 
-  <!-- 导航栏 -->
   <header class="nav">
     <div class="nav-inner">
       <a class="nav-logo" href="./index.html">
         <svg width="18" height="18" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-          <rect width="100" height="100" fill="#3f8ce8"/>
-          <rect x="26" y="26" width="48" height="48" fill="#0a0b0d"/>
-          <rect x="42" y="42" width="16" height="16" fill="#3f8ce8"/>
+          <rect width="100" height="100" rx="22" fill="#ff6a3d"/>
+          <circle cx="50" cy="50" r="16" fill="#070b12"/>
+          <circle cx="50" cy="50" r="6" fill="#ff6a3d"/>
         </svg>
         张晨曦
       </a>
@@ -50,101 +49,87 @@
   </header>
 
   <main id="main">
-    <!-- 首屏：一句话说清做什么，数字压底 -->
     <section class="hero">
-      <div class="container">
-        <h1 class="reveal">做能上线的<br>AI 应用</h1>
-        <div class="hero-foot">
-          <p class="hero-sub reveal">
-            我是张晨曦，郑州轻工业大学智能物联专业在读，2028 届。做过企业级 AI 产品的后端，也独立把两个商业站点推上线。
-          </p>
-          <div class="hero-actions reveal">
-            <a class="btn btn-primary" href="#work">看做过什么</a>
-            <a class="btn btn-ghost" href="./resume.html">简历</a>
-          </div>
+      <div class="hero-stage" aria-hidden="true">
+        <div class="hero-glow hero-glow--a"></div>
+        <div class="hero-glow hero-glow--b"></div>
+        <div class="hero-glow hero-glow--c"></div>
+        <div class="hero-grid"></div>
+        <div class="hero-orbit"></div>
+        <div class="hero-orbit hero-orbit--inner"></div>
+      </div>
+      <div class="container hero-content">
+        <p class="hero-brand reveal">张晨曦</p>
+        <h1 class="reveal">做能上线的 AI 应用</h1>
+        <p class="hero-sub reveal">郑州轻工业大学 · 智能物联 · 2028 届</p>
+        <div class="hero-actions reveal">
+          <a class="btn btn-primary" href="#work">作品</a>
+          <a class="btn btn-ghost" href="./resume.html">简历</a>
         </div>
       </div>
+    </section>
+
+    <section class="signal-strip" aria-label="关键数字">
       <div class="container">
         <ul class="stat-strip reveal">
-          <li><strong>13+</strong><span>PR 提交</span></li>
+          <li><strong>13+</strong><span>PR</span></li>
           <li><strong>2</strong><span>上线产品</span></li>
-          <li><strong>3</strong><span>段工作经历</span></li>
-          <li><strong>7</strong><span>项竞赛奖</span></li>
+          <li><strong>3</strong><span>工作经历</span></li>
+          <li><strong>7</strong><span>竞赛奖</span></li>
         </ul>
       </div>
     </section>
 
-    <!-- 作品：真实上线的站点 -->
     <section id="work" class="work">
       <div class="container">
-        <h2>上线的东西</h2>
-        <p class="section-lead">下面两个站点都真实在跑，有真实用户。我负责的部分写在每一项下面。</p>
+        <h2>作品</h2>
       </div>
 
-      <!-- 作品一：带截图 -->
       <article class="work-item work-item--feature">
         <div class="container work-item-inner">
           <div class="work-copy">
             <h3>托弗智能科技</h3>
-            <p class="work-role">网站开发与部署运营 · 2026.6 - 2026.9</p>
-            <p>
-              散状物料输送设备企业的官网。围绕产品线、制造能力、资质认证与现场视频重新整理素材，把原来零散的资料整合成一条能读下去的浏览路径。
-            </p>
-            <p class="work-tech">AI 编程工具辅助页面开发 · GitHub 工作流交付 · 站点部署与运营</p>
-            <a class="arrow-link" href="https://www.topflow.cn/" target="_blank" rel="noopener">打开 topflow.cn</a>
+            <p class="work-role">网站开发与部署 · 2026.6 – 2026.9</p>
+            <p>散状物料输送设备企业官网，从素材整理到上线运营。</p>
+            <a class="arrow-link" href="https://www.topflow.cn/" target="_blank" rel="noopener">topflow.cn</a>
           </div>
           <figure class="work-figure">
             <img src="./assets/img/work-topflow.jpg" width="1440" height="900"
-                 alt="托弗智能科技官网首屏：深色工业场景照片上压着「让散料输送，进入新的轨道」的大标题"
+                 alt="托弗智能科技官网首屏"
                  loading="lazy" decoding="async">
-            <figcaption>官网首屏。截图于 2026 年 10 月。</figcaption>
           </figure>
         </div>
       </article>
 
-      <!-- 作品二：视觉上图左文右，靠 order 翻转，DOM 顺序仍是文字在前 -->
       <article class="work-item">
         <div class="container work-item-inner work-item-inner--flip">
           <div class="work-copy">
             <h3>合聚 API</h3>
-            <p class="work-role">核心运营 · 2026.9 - 2026.11</p>
-            <p>
-              一个 API 中转服务：把 Codex、Claude、Gemini、DeepSeek 等模型的调用收敛到一个入口。我负责部署、日常可用性维护与用户侧支持，服务面向真实用户，已有实际付费使用。
-            </p>
-            <p>
-              左边这页文档是我写的：从身份凭证、令牌生成到 cURL 与 PowerShell 示例，把「怎么接进来」讲到用户不用再问人。
-            </p>
-            <p class="work-tech">服务部署与可用性维护 · 配置排查与问题定位 · 使用文档与公告撰写</p>
-            <a class="arrow-link" href="https://www.hejuapi.com/" target="_blank" rel="noopener">打开 hejuapi.com</a>
+            <p class="work-role">核心运营 · 2026.9 – 2026.11</p>
+            <p>多模型 API 中转服务：部署、可用性维护与接入文档。</p>
+            <a class="arrow-link" href="https://www.hejuapi.com/" target="_blank" rel="noopener">hejuapi.com</a>
           </div>
           <figure class="work-figure">
             <img src="./assets/img/work-heju.jpg" width="1440" height="900"
-                 alt="合聚 API 文档站的一页：左侧是快速开始、Claude Code、Codex、IDE 与 Agent 等章节，右侧讲如何通过 API 创建与管理密钥"
+                 alt="合聚 API 文档站"
                  loading="lazy" decoding="async">
           </figure>
         </div>
       </article>
     </section>
 
-    <!-- 关于我 -->
     <section>
       <div class="container">
-        <h2>关于我</h2>
+        <h2>关于</h2>
         <div class="about-grid">
           <figure class="about-figure">
             <img src="./assets/img/code-screen.jpg" width="1600" height="1067"
-                 alt="显示器上滚动的源代码，字符在景深之外逐渐虚化"
+                 alt="显示器上的代码"
                  loading="lazy" decoding="async">
-            <figcaption>屏幕上的代码。示意图，不是我的项目截图。</figcaption>
           </figure>
           <div class="about-body">
             <div class="about-text">
-              <p>
-                我是<strong>张晨曦</strong>，郑州轻工业大学智能物联专业在读。写 Java 和 Python，做后端与 AI 应用，也能把前端和部署一起接住。
-              </p>
-              <p>
-                两段网站开发与运营经历让我明白，一个东西能不能用，比它写得多漂亮更重要。现在主要在做 AI 应用的落地：把大模型接进真实业务，处理异步任务、回调、异常和边界。
-              </p>
+              <p>写 Java / Python，做后端与 AI 应用落地，也能接住前端和部署。</p>
             </div>
             <dl class="skill-list">
               <div>
@@ -152,20 +137,20 @@
                 <dd>Java、Python、C</dd>
               </div>
               <div>
-                <dt>AI 应用</dt>
-                <dd>大模型 API 接入、Spring AI / Ollama、Agent 工作流与工具调用</dd>
+                <dt>AI</dt>
+                <dd>大模型接入、Spring AI / Ollama、Agent 工作流</dd>
               </div>
               <div>
                 <dt>后端</dt>
-                <dd>Spring Boot、RuoYi、MyBatis、MySQL、Redis、REST API</dd>
+                <dd>Spring Boot、MyBatis、MySQL、Redis</dd>
               </div>
               <div>
                 <dt>前端</dt>
-                <dd>React、TypeScript、Vite、Vue、微信小程序</dd>
+                <dd>React、TypeScript、Vue、小程序</dd>
               </div>
               <div>
                 <dt>部署</dt>
-                <dd>Ubuntu、Nginx、Git / GitHub 工作流</dd>
+                <dd>Ubuntu、Nginx、GitHub 工作流</dd>
               </div>
             </dl>
           </div>
@@ -173,17 +158,15 @@
       </div>
     </section>
 
-    <!-- 开源项目 -->
     <section>
       <div class="container">
         <h2>开源</h2>
-        <p class="section-lead">GitHub 上的仓库都在这儿，按能不能直接看出思路分组。star 与更新时间每天自动同步。</p>
 
-        <h3 class="oss-group">完整项目</h3>
+        <h3 class="oss-group">项目</h3>
         <div class="oss-list">
           <a class="oss-row" data-repo="WALL-E" href="https://github.com/zcx-666666-zcx/WALL-E" target="_blank" rel="noopener">
             <h3>WALL-E</h3>
-            <p>居家陪护机器人，整个系统五个部分：树莓派端采集体征与环境数据，Spring Boot 管用户、设备与指令，Vue 控制台和微信小程序给家属用，另有一套 GPT-SoVITS 语音服务。围绕「监测 → 告警 → 联系 → 遥控」闭环。</p>
+            <p>居家陪护机器人：设备端、后端、控制台与小程序闭环。</p>
             <div class="oss-side">
               <span class="oss-lang">JavaScript</span>
               <span class="oss-stat js-oss-stat"></span>
@@ -191,7 +174,7 @@
           </a>
           <a class="oss-row" data-repo="videodna_demo" href="https://github.com/zcx-666666-zcx/videodna_demo" target="_blank" rel="noopener">
             <h3>videodna_demo</h3>
-            <p>云盘视频素材去重与标签提取后端。上传只建任务，AI 处理走异步回调，带状态机与验签。MySQL 真实落库，Flyway 管四张表。</p>
+            <p>视频去重与标签提取：异步回调 + 验签。</p>
             <div class="oss-side">
               <span class="oss-lang">Java</span>
               <span class="oss-stat js-oss-stat"></span>
@@ -199,7 +182,7 @@
           </a>
           <a class="oss-row" data-repo="learning_helper" href="https://github.com/zcx-666666-zcx/learning_helper" target="_blank" rel="noopener">
             <h3>learning_helper</h3>
-            <p>智能学习助手。Spring Boot 3 + Spring AI + Ollama 本地模型，记录学习时长与坐姿数据，配一套微信小程序前端。</p>
+            <p>学习助手：Spring AI + Ollama + 小程序。</p>
             <div class="oss-side">
               <span class="oss-lang">Java</span>
               <span class="oss-stat js-oss-stat"></span>
@@ -207,7 +190,7 @@
           </a>
           <a class="oss-row" data-repo="chuanzhibei" href="https://github.com/zcx-666666-zcx/chuanzhibei" target="_blank" rel="noopener">
             <h3>chuanzhibei</h3>
-            <p>第八届传智杯 AI 微信小程序，国赛二等奖作品。需求拆解、页面、前后端联调一个人做完。</p>
+            <p>传智杯 AI 小程序，国赛二等奖。</p>
             <div class="oss-side">
               <span class="oss-lang">Vue</span>
               <span class="oss-stat js-oss-stat"></span>
@@ -215,7 +198,7 @@
           </a>
           <a class="oss-row" data-repo="chuansondai" href="https://github.com/zcx-666666-zcx/chuansondai" target="_blank" rel="noopener">
             <h3>chuansondai</h3>
-            <p>传送带分拣。YOLOv5 负责视觉识别，MG90S 舵机执行分拣动作，C 写控制端，调试记录都留在提交信息里。</p>
+            <p>传送带分拣：YOLOv5 + 舵机控制。</p>
             <div class="oss-side">
               <span class="oss-lang">C</span>
               <span class="oss-stat js-oss-stat"></span>
@@ -223,23 +206,19 @@
           </a>
         </div>
 
-        <h3 class="oss-group">课程与实验</h3>
+        <h3 class="oss-group">其他</h3>
         <div class="oss-list">
           <a class="oss-row" data-repo="shiyanzuoye" href="https://github.com/zcx-666666-zcx/shiyanzuoye" target="_blank" rel="noopener">
             <h3>shiyanzuoye</h3>
-            <p>STM32F103 物联网控制系统课程实验，从实验七到十：SPI 读写 W25Q16、I2C 与 RTC、ADC 采样、DMA 串口传输，每份都带报告。</p>
+            <p>STM32 物联网课程实验与报告。</p>
             <div class="oss-side">
               <span class="oss-lang">C</span>
               <span class="oss-stat js-oss-stat"></span>
             </div>
           </a>
-        </div>
-
-        <h3 class="oss-group">fork 与参与</h3>
-        <div class="oss-list">
           <a class="oss-row" data-repo="social-auto-upload" href="https://github.com/zcx-666666-zcx/social-auto-upload" target="_blank" rel="noopener">
             <h3>social-auto-upload <span class="oss-fork">fork</span></h3>
-            <p>自动化上传视频与图文到抖音、B 站、小红书、YouTube 等十余个平台。上游已有 9k star，我拿它研究浏览器自动化与多平台发布流程。</p>
+            <p>多平台内容自动上传。</p>
             <div class="oss-side">
               <span class="oss-lang">Python</span>
               <span class="oss-stat js-oss-stat"></span>
@@ -247,19 +226,15 @@
           </a>
           <a class="oss-row" data-repo="ZZULI.dev" href="https://github.com/zcx-666666-zcx/ZZULI.dev" target="_blank" rel="noopener">
             <h3>ZZULI.dev <span class="oss-fork">fork</span></h3>
-            <p>郑州轻工业大学开发者校友名录，收集大家在做什么。Svelte 写的社区项目。</p>
+            <p>郑州轻大开发者校友名录。</p>
             <div class="oss-side">
               <span class="oss-lang">Svelte</span>
               <span class="oss-stat js-oss-stat"></span>
             </div>
           </a>
-        </div>
-
-        <h3 class="oss-group">本站</h3>
-        <div class="oss-list">
           <a class="oss-row" data-repo="zcx-666666-zcx.github.io" href="https://github.com/zcx-666666-zcx/zcx-666666-zcx.github.io" target="_blank" rel="noopener">
             <h3>zcx-666666-zcx.github.io</h3>
-            <p>你正在看的这个站点。纯静态、零构建，push 到 main 后由 GitHub Actions 同步到 Pages。</p>
+            <p>本站源码。</p>
             <div class="oss-side">
               <span class="oss-lang">HTML</span>
               <span class="oss-stat js-oss-stat"></span>
@@ -267,41 +242,15 @@
           </a>
         </div>
 
-        <figure class="code-preview" data-ui>
-          <p class="code-preview-bar">videodna_demo · VideoAiController.java</p>
-          <pre><code>@RestController
-@RequestMapping("/api/cloud/videos")
-public class VideoAiController {
-
-    private final VideoAiDemoService demoService;
-
-    @PostMapping("/upload/callback")
-    public UploadCallbackResponse uploadCallback(
-            @Valid @RequestBody UploadCallbackRequest request) {
-        return demoService.handleUploadCallback(request);
-    }
-
-    @PostMapping("/{id}/ai-callback/dna")
-    public TaskSubmitResponse dnaCallback(
-            @PathVariable("id") String id,
-            @RequestHeader("X-Callback-Token") String callbackToken,
-            @Valid @RequestBody DnaCallbackRequest request) {
-        return demoService.handleDnaCallback(id, request, callbackToken);
-    }
-}</code></pre>
-          <figcaption>上传只建任务，AI 结果靠回调写回；两个回调接口都要过 X-Callback-Token 验签。</figcaption>
-        </figure>
         <p class="section-more">
           <a class="arrow-link" href="https://github.com/zcx-666666-zcx" target="_blank" rel="noopener">全部仓库</a>
         </p>
       </div>
     </section>
 
-    <!-- GitHub 动态专区 -->
     <section id="github">
       <div class="container">
-        <h2>代码在这里</h2>
-        <p class="section-lead">下面的数据由构建脚本从 GitHub 抓取。项目本身比贡献数字更值得看。</p>
+        <h2>GitHub</h2>
         <div class="gh-stats">
           <div class="gh-stat reveal"><strong class="js-gh-contrib">—</strong><span>过去一年贡献</span></div>
           <div class="gh-stat reveal"><strong class="js-gh-repos">—</strong><span>公开仓库</span></div>
@@ -325,20 +274,14 @@ public class VideoAiController {
       </div>
     </section>
 
-    <!-- 最新博客 -->
     <section>
       <div class="container">
-        <h2>最近写的</h2>
-        <p class="section-lead">AI 应用、后端、前端，还有一点关于工具与方法的思考。</p>
+        <h2>博客</h2>
         <div class="blog-list">
           <a class="post-row" href="./posts/ai-ops-line-monitor.html" data-tags="运维,AI 应用">
             <time datetime="2026-10-31">2026.10.31</time>
             <div>
               <h3>我把线路监控交给了 AI 助手</h3>
-              <p>站点跑着，最怕的是线路挂了没人知道。交给 AI 助手之后，它做得比我预想的好，也有明确的边界。</p>
-              <div class="row-meta">
-                <div class="row-tags"><span>运维</span><span>AI 应用</span></div>
-              </div>
             </div>
             <span class="row-arrow">›</span>
           </a>
@@ -346,36 +289,25 @@ public class VideoAiController {
             <time datetime="2026-10-29">2026.10.29</time>
             <div>
               <h3>视频查重为什么不能同步返回</h3>
-              <p>一个 10 分钟的视频，第三方 AI 要跑两分钟。把这两分钟塞进 HTTP 请求里，会死得很难看。</p>
-              <div class="row-meta">
-                <div class="row-tags"><span>后端</span><span>AI 应用</span></div>
-              </div>
             </div>
             <span class="row-arrow">›</span>
           </a>
         </div>
         <p class="section-more">
-          <a class="arrow-link" href="./blog.html">查看全部文章</a>
+          <a class="arrow-link" href="./blog.html">全部文章</a>
         </p>
       </div>
     </section>
 
-    <!-- 联系 -->
     <section class="contact">
       <div class="container">
         <div class="contact-grid">
           <div>
-            <h2>聊聊</h2>
-            <p class="section-lead">实习机会、技术问题，或者只是想聊聊星空与火星，都欢迎。</p>
+            <h2>联系</h2>
             <div class="contact-actions reveal">
-              <a class="btn btn-primary" href="mailto:jimkit666666@gmail.com"><i data-lucide="mail"></i>给我写信</a>
+              <a class="btn btn-primary" href="mailto:jimkit666666@gmail.com"><i data-lucide="mail"></i>写信</a>
               <a class="btn btn-ghost" href="https://github.com/zcx-666666-zcx" target="_blank" rel="noopener"><i data-lucide="github"></i>GitHub</a>
             </div>
-            <ul class="contact-list">
-              <li>AI 应用 / 全栈方向实习与校招</li>
-              <li>后端接口、异步任务与部署问题</li>
-              <li>Spring、小程序、AI 工具链的踩坑交流</li>
-            </ul>
           </div>
           <dl class="contact-card">
             <div>
@@ -387,7 +319,7 @@ public class VideoAiController {
               <dd>zcx-666666-zcx</dd>
             </div>
             <div>
-              <dt>线上站点</dt>
+              <dt>站点</dt>
               <dd>topflow.cn · hejuapi.com</dd>
             </div>
             <div>
@@ -400,7 +332,6 @@ public class VideoAiController {
     </section>
   </main>
 
-  <!-- 页脚：名字收尾 -->
   <footer class="site-footer">
     <div class="container">
       <p class="footer-name">张晨曦</p>
@@ -415,19 +346,13 @@ public class VideoAiController {
           © <span class="js-year">2026</span> 张晨曦 · Made on Earth, for Mars · 已运行 <span class="js-run-days">…</span> 天
         </p>
       </div>
-      <p class="footer-credit">
-        代码屏幕照片来自 Wikimedia Commons：
-        <a href="https://commons.wikimedia.org/wiki/File:Code_on_computer_monitor_(Unsplash).jpg" target="_blank" rel="noopener">Code on computer monitor</a>
-        by Markus Spiske（CC0），示意图，不是我的项目截图。
-        托弗智能科技与合聚 API 的截图来自其官网，用于说明我参与开发与运营的项目。
-      </p>
     </div>
   </footer>
 
-  <!-- Lucide 开源图标库（https://lucide.dev，ISC 许可） -->
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"
           integrity="sha384-hJnF5AwidE18GSWTAGHv3ByzzvfNZ1Tcx5y1UUV3WkauuMCEzBJBMSwSt/PUPXnM" crossorigin="anonymous"
           onerror="var s=document.createElement('script');s.src='https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js';s.integrity='sha384-hJnF5AwidE18GSWTAGHv3ByzzvfNZ1Tcx5y1UUV3WkauuMCEzBJBMSwSt/PUPXnM';s.crossOrigin='anonymous';s.onload=function(){if(window.lucide)window.lucide.createIcons()};document.head.appendChild(s)"></script>
   <script src="./assets/js/main.js"></script>
+  <script src="./assets/js/music.js"></script>
 </body>
 </html>
