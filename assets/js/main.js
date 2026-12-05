@@ -334,6 +334,49 @@ function daysSinceLaunch() {
   document.querySelectorAll('.js-reading-time').forEach((el) => { el.textContent = `约 ${minutes} 分钟`; });
 })();
 
+// 文章页：较新 / 较旧。顺序与博客列表一致，新的在前。
+const POST_LOG = [
+  { path: '/posts/multi-model-gateway.html', title: '多模型网关：超时、回退与计费边界' },
+  { path: '/posts/edge-voice-pipeline.html', title: '设备端语音链路：从拾音到播报怎么联调' },
+  { path: '/posts/ai-coding-workflow.html', title: 'AI 编程工作流：把重复编码交出去' },
+  { path: '/posts/async-callback-signing.html', title: '异步回调 + 验签：Video DNA 任务流怎么拆' },
+  { path: '/posts/spring-ai-ollama-local.html', title: 'Spring AI + Ollama：把大模型留在本机' },
+  { path: '/posts/private-repo-pages-pipeline.html', title: '私有仓库 → 公开 Pages：一条零构建部署管线' },
+];
+
+(function initPostNav() {
+  const footer = document.querySelector('.post-footer');
+  if (!footer) return;
+  const idx = POST_LOG.findIndex((item) => location.pathname.endsWith(item.path));
+  if (idx < 0) return;
+
+  function cell(item, kind) {
+    if (!item) {
+      const span = document.createElement('span');
+      span.className = 'post-nav-end post-nav-end--' + kind;
+      span.textContent = kind === 'newer' ? '已是最新' : '没有更早的笔记';
+      return span;
+    }
+    const a = document.createElement('a');
+    a.className = 'post-nav-link post-nav-link--' + kind;
+    a.href = item.path;
+    const label = document.createElement('span');
+    label.textContent = kind === 'newer' ? '较新' : '较旧';
+    const title = document.createElement('strong');
+    title.textContent = item.title;
+    a.append(label, title);
+    return a;
+  }
+
+  const nav = document.createElement('nav');
+  nav.className = 'post-nav';
+  nav.setAttribute('aria-label', '相邻笔记');
+  nav.append(cell(POST_LOG[idx - 1], 'newer'), cell(POST_LOG[idx + 1], 'older'));
+  const more = footer.querySelector('.arrow-link');
+  if (more) footer.insertBefore(nav, more);
+  else footer.appendChild(nav);
+})();
+
 // 博客页：统计条 + 标签筛选 + 列表行内字数
 (function initBlogPage() {
   const statsBar = document.querySelector('.js-site-stats');

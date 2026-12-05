@@ -79,6 +79,69 @@
 })();
 
 (function initCommandPalette() {
+  // 文章页不重复贴面板标记，这里补上，保证阅读时 Ctrl/⌘ K 与 g+字母仍可用
+  if (!document.querySelector('.js-cmd-open')) {
+    const actions = document.querySelector('.nav-actions');
+    if (actions) {
+      const btn = document.createElement('button');
+      btn.className = 'cmd-trigger js-cmd-open';
+      btn.type = 'button';
+      btn.setAttribute('aria-label', '打开命令面板');
+      const label = document.createElement('span');
+      label.className = 'cmd-trigger-label';
+      label.textContent = '指令';
+      const kbd = document.createElement('kbd');
+      kbd.textContent = 'Ctrl K';
+      btn.append(label, kbd);
+      actions.insertBefore(btn, actions.firstChild);
+    }
+  }
+  if (!document.querySelector('.js-cmd-palette')) {
+    const paletteEl = document.createElement('div');
+    paletteEl.className = 'cmd-palette js-cmd-palette';
+    paletteEl.setAttribute('aria-hidden', 'true');
+    paletteEl.setAttribute('role', 'dialog');
+    paletteEl.setAttribute('aria-label', '命令面板');
+
+    const backdrop = document.createElement('div');
+    backdrop.className = 'cmd-backdrop js-cmd-backdrop';
+
+    const panel = document.createElement('div');
+    panel.className = 'cmd-panel';
+
+    const search = document.createElement('div');
+    search.className = 'cmd-search';
+    const icon = document.createElement('i');
+    icon.setAttribute('data-lucide', 'terminal');
+    const inputEl = document.createElement('input');
+    inputEl.className = 'js-cmd-input';
+    inputEl.type = 'text';
+    inputEl.placeholder = '输入指令或跳转目标…';
+    inputEl.setAttribute('aria-label', '搜索指令');
+    inputEl.autocomplete = 'off';
+    inputEl.spellcheck = false;
+    search.append(icon, inputEl);
+
+    const listEl = document.createElement('ul');
+    listEl.className = 'cmd-list js-cmd-list';
+    listEl.setAttribute('role', 'listbox');
+
+    const foot = document.createElement('div');
+    foot.className = 'cmd-foot';
+    [['↑↓', '选择'], ['Enter', '执行'], ['Esc', '关闭']].forEach(([key, name]) => {
+      const span = document.createElement('span');
+      const keyEl = document.createElement('kbd');
+      keyEl.textContent = key;
+      span.append(keyEl, document.createTextNode(' ' + name));
+      foot.appendChild(span);
+    });
+
+    panel.append(search, listEl, foot);
+    paletteEl.append(backdrop, panel);
+    document.body.appendChild(paletteEl);
+    if (window.lucide) window.lucide.createIcons();
+  }
+
   const palette = document.querySelector('.js-cmd-palette');
   if (!palette) return;
   const input = palette.querySelector('.js-cmd-input');
@@ -99,6 +162,7 @@
     { id: 'oss',     label: '开源',           hint: '#oss',    href: page('index.html') + '#oss',  keys: 'g o' },
     { id: 'github',  label: 'GitHub 动态',    hint: '#github', href: page('index.html') + '#github', keys: 'g g' },
     { id: 'blog',    label: '博客',           hint: 'blog',    href: page('blog.html'),       keys: 'g b' },
+    { id: 'latest',  label: '最新笔记',       hint: 'gateway / 网关', href: page('posts/multi-model-gateway.html'), keys: 'g n' },
     { id: 'resume',  label: '简历',           hint: 'resume',  href: page('resume.html'),     keys: 'g r' },
     { id: 'mail',    label: '写信',           hint: 'mailto',  href: 'mailto:jimkit666666@gmail.com', keys: 'g m' },
     { id: 'gh',      label: '打开 GitHub',    hint: 'external',href: 'https://github.com/zcx-666666-zcx', keys: 'g x', external: true },
@@ -223,7 +287,7 @@
   let chordTimer = 0;
   const chordMap = {
     h: 'home', w: 'work', a: 'about', o: 'oss',
-    g: 'github', b: 'blog', r: 'resume', m: 'mail', x: 'gh',
+    g: 'github', b: 'blog', n: 'latest', r: 'resume', m: 'mail', x: 'gh',
   };
 
   document.addEventListener('keydown', (e) => {
@@ -393,9 +457,10 @@
 
   const commands = {
     help: () => {
-      print('commands: help · clear · work · about · blog · resume · github · theme · id · stack');
+      print('commands: help · clear · work · about · blog · latest · resume · github · theme · id · stack');
     },
     clear: () => { out.innerHTML = ''; },
+    latest: () => { go('posts/multi-model-gateway.html'); },
     work: () => { go('index.html#work'); },
     about: () => { go('index.html#about'); },
     blog: () => { go('blog.html'); },

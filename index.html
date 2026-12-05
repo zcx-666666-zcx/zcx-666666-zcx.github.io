@@ -168,7 +168,7 @@
           <div class="term-out js-term-out" aria-live="polite"></div>
           <form class="term-form js-term-form" autocomplete="off">
             <label class="term-prompt" for="term-input">$</label>
-            <input id="term-input" class="js-term-input" type="text" spellcheck="false" placeholder="help · work · blog · stack" aria-label="终端指令">
+            <input id="term-input" class="js-term-input" type="text" spellcheck="false" placeholder="help · latest · blog · stack" aria-label="终端指令">
           </form>
         </div>
       </div>
@@ -430,6 +430,15 @@
         <h2>技术笔记</h2>
         <p class="section-lead">把上线踩过的坑写成可复用的协议说明。</p>
         <div class="blog-list">
+          <a class="post-row" href="./posts/multi-model-gateway.html" data-tags="后端,网关">
+            <time datetime="2026-12-05">2026.12.05</time>
+            <div>
+              <h3>多模型网关：超时、回退与计费边界</h3>
+              <p>开流之后不再换模型，账单跟实际打到的上游走。</p>
+              <span class="proto-tag">GATEWAY · LLM</span>
+            </div>
+            <span class="row-arrow" aria-hidden="true">›</span>
+          </a>
           <a class="post-row" href="./posts/edge-voice-pipeline.html" data-tags="边缘,AI">
             <time datetime="2026-04-08">2026.04.08</time>
             <div>
@@ -445,15 +454,6 @@
               <h3>AI 编程工作流：把重复编码交出去</h3>
               <p>模型加速实现，人盯需求、接口与验收。</p>
               <span class="proto-tag">ENGINEERING · AI</span>
-            </div>
-            <span class="row-arrow" aria-hidden="true">›</span>
-          </a>
-          <a class="post-row" href="./posts/async-callback-signing.html" data-tags="后端,AI">
-            <time datetime="2026-03-28">2026.03.28</time>
-            <div>
-              <h3>异步回调 + 验签：Video DNA 任务流怎么拆</h3>
-              <p>上传只建任务，长耗时交给第三方，回调用 token 防伪造。</p>
-              <span class="proto-tag">BACKEND · JAVA</span>
             </div>
             <span class="row-arrow" aria-hidden="true">›</span>
           </a>

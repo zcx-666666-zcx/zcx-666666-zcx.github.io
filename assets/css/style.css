@@ -1186,6 +1186,60 @@ html.light-mode .gh-legend i { background: rgba(28, 42, 88, 0.1); }
 }
 .post-content pre code { padding: 0; background: none; }
 .post-footer { margin-top: 52px; }
+.post-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.post-nav-link,
+.post-nav-end {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-height: 96px;
+  padding: 16px 18px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.02);
+}
+.post-nav-link--older,
+.post-nav-end--older {
+  text-align: right;
+  align-items: flex-end;
+}
+.post-nav-link span,
+.post-nav-end {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--text-3);
+}
+.post-nav-link span { color: var(--accent-hi); }
+.post-nav-link strong {
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: var(--text);
+}
+.post-nav-link:hover {
+  border-color: rgba(255, 106, 61, 0.45);
+  background: var(--accent-a08);
+}
+@media (max-width: 640px) {
+  .post-nav { grid-template-columns: 1fr; }
+  .post-nav-link--older,
+  .post-nav-end--older {
+    text-align: left;
+    align-items: flex-start;
+  }
+}
+html.light-mode .post-nav-link,
+html.light-mode .post-nav-end {
+  background: var(--surface-1);
+}
 
 /* ---------- 简历 ---------- */
 .resume-header {
