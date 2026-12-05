@@ -1048,7 +1048,8 @@ html.light-mode .gh-legend i { background: rgba(28, 42, 88, 0.1); }
 .contact-card dd { font-size: 15.5px; color: var(--text); word-break: break-all; }
 
 .site-footer {
-  padding: 64px 0 48px;
+  /* 底边留给右下角固定唱机，避免文末和页脚被碟片挡住 */
+  padding: 64px 0 calc(24px + 76px + 20px + env(safe-area-inset-bottom, 0px));
   background: linear-gradient(180deg, transparent, rgba(255, 106, 61, 0.04));
   border-top: 1px solid var(--rule);
 }
@@ -1393,7 +1394,7 @@ html.light-mode .post-nav-end {
   --disc: 76px;
   position: fixed;
   right: 24px;
-  bottom: 24px;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
   z-index: var(--z-overlay);
   display: flex;
   flex-direction: column;
@@ -2670,7 +2671,8 @@ html.light-mode .term-prompt { color: var(--accent); }
   .post-row time { width: auto; }
   .post-row .row-arrow { display: none; }
   .footer-inner { flex-direction: column; align-items: flex-start; }
-  .music-player { right: 14px; bottom: 14px; --disc: 54px; }
+  .site-footer { padding-bottom: calc(14px + 54px + 18px + env(safe-area-inset-bottom, 0px)); }
+  .music-player { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); --disc: 54px; }
   .music-panel { width: min(300px, calc(100vw - 40px)); }
   .music-label { display: none; }
   .skill-list > div { grid-template-columns: 96px minmax(0, 1fr); }
