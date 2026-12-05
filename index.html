@@ -95,6 +95,7 @@
   <main id="main">
     <section class="hero">
       <div class="hero-stage" aria-hidden="true">
+        <div class="js-starfield starfield"></div>
         <div class="hero-glow hero-glow--a"></div>
         <div class="hero-glow hero-glow--b"></div>
         <div class="hero-glow hero-glow--c"></div>
@@ -161,9 +162,14 @@
           <a class="btn btn-ghost" href="./resume.html">简历</a>
           <button class="btn btn-ghost js-cmd-open" type="button"><i data-lucide="terminal"></i>Ctrl K</button>
         </div>
-        <div class="boot-term reveal" aria-hidden="true">
+        <div class="boot-term reveal js-live-term">
           <div class="boot-term-bar"><span></span><span></span><span></span> uplink · mars-signal</div>
-          <div class="boot-log js-boot-log"></div>
+          <div class="boot-log js-boot-log" aria-hidden="true"></div>
+          <div class="term-out js-term-out" aria-live="polite"></div>
+          <form class="term-form js-term-form" autocomplete="off">
+            <label class="term-prompt" for="term-input">$</label>
+            <input id="term-input" class="js-term-input" type="text" spellcheck="false" placeholder="help · work · blog · stack" aria-label="终端指令">
+          </form>
         </div>
       </div>
     </section>

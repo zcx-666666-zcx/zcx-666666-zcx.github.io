@@ -271,6 +271,16 @@ main, .site-footer { position: relative; z-index: var(--z-content); }
   pointer-events: none;
   overflow: hidden;
 }
+.starfield {
+  position: absolute;
+  inset: 0;
+}
+.starfield-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0.7;
+}
 .hero-glow {
   position: absolute;
   border-radius: 50%;
@@ -2136,10 +2146,43 @@ body.cmd-open { overflow: hidden; }
 .boot-term-bar span:nth-child(1) { background: #ff5f57; }
 .boot-term-bar span:nth-child(2) { background: #febc2e; }
 .boot-term-bar span:nth-child(3) { background: #28c840; }
-.boot-log { min-height: 96px; }
+.boot-log { min-height: 0; }
+.term-out {
+  max-height: 88px;
+  overflow-y: auto;
+  margin-top: 4px;
+}
 .boot-line { white-space: pre-wrap; word-break: break-word; }
 .boot-line.boot-cmd { color: var(--accent-soft); }
 .boot-line.boot-ok { color: var(--cyan); }
+.term-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+}
+.term-prompt {
+  color: var(--accent-hi);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  flex-shrink: 0;
+}
+.term-form input {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  outline: none;
+  min-width: 0;
+}
+.term-form input::placeholder { color: var(--text-3); opacity: 0.7; }
+@media (max-width: 720px) {
+  .boot-term { display: none; }
+}
 
 /* 角标框 */
 .frame-mark {

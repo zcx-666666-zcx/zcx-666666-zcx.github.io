@@ -294,3 +294,127 @@
   }, { threshold: 0.4 });
   bars.forEach((b) => io.observe(b));
 })();
+
+/* 首屏星场：轻量 canvas，尊重省电与 reduced-motion */
+(function initStarfield() {
+  const host = document.querySelector('.js-starfield');
+  if (!host) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.matchMedia('(prefers-reduced-data: reduce)').matches) return;
+
+  const canvas = document.createElement('canvas');
+  canvas.className = 'starfield-canvas';
+  canvas.setAttribute('aria-hidden', 'true');
+  host.appendChild(canvas);
+  const ctx = canvas.getContext('2d', { alpha: true });
+  if (!ctx) return;
+
+  let stars = [];
+  let w = 0;
+  let h = 0;
+  let raf = 0;
+  let running = true;
+
+  function resize() {
+    const rect = host.getBoundingClientRect();
+    w = Math.max(1, Math.floor(rect.width));
+    h = Math.max(1, Math.floor(rect.height));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(w * dpr);
+    canvas.height = Math.floor(h * dpr);
+    canvas.style.width = w + 'px';
+    canvas.style.height = h + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.min(120, Math.floor((w * h) / 14000));
+    stars = Array.from({ length: count }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: Math.random() * 1.4 + 0.2,
+      a: Math.random() * 0.55 + 0.15,
+      s: Math.random() * 0.25 + 0.05,
+      tw: Math.random() * Math.PI * 2,
+    }));
+  }
+
+  function frame() {
+    if (!running) return;
+    ctx.clearRect(0, 0, w, h);
+    const light = document.documentElement.classList.contains('light-mode');
+    stars.forEach((st) => {
+      st.tw += 0.02;
+      st.y -= st.s;
+      if (st.y < -2) { st.y = h + 2; st.x = Math.random() * w; }
+      const alpha = st.a * (0.65 + 0.35 * Math.sin(st.tw));
+      ctx.beginPath();
+      ctx.fillStyle = light
+        ? `rgba(80, 100, 140, ${alpha * 0.55})`
+        : `rgba(238, 242, 247, ${alpha})`;
+      ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    raf = requestAnimationFrame(frame);
+  }
+
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      running = false;
+      cancelAnimationFrame(raf);
+    } else if (!running) {
+      running = true;
+      raf = requestAnimationFrame(frame);
+    }
+  });
+  raf = requestAnimationFrame(frame);
+})();
+
+/* 可交互迷你终端：在启动日志下输入 help / work / blog… */
+(function initLiveTerm() {
+  const wrap = document.querySelector('.js-live-term');
+  if (!wrap) return;
+  const out = wrap.querySelector('.js-term-out');
+  const form = wrap.querySelector('.js-term-form');
+  const input = wrap.querySelector('.js-term-input');
+  if (!out || !form || !input) return;
+
+  const siteRoot = (document.currentScript && document.currentScript.src)
+    ? new URL('../../', document.currentScript.src)
+    : new URL('./', location.href);
+  const go = (path) => { location.href = new URL(path, siteRoot).href; };
+
+  const print = (text, cls) => {
+    const row = document.createElement('div');
+    row.className = 'boot-line' + (cls ? ' ' + cls : '');
+    row.textContent = text;
+    out.appendChild(row);
+    out.scrollTop = out.scrollHeight;
+  };
+
+  const commands = {
+    help: () => {
+      print('commands: help · clear · work · about · blog · resume · github · theme · whoami · stack');
+    },
+    clear: () => { out.innerHTML = ''; },
+    work: () => { go('index.html#work'); },
+    about: () => { go('index.html#about'); },
+    blog: () => { go('blog.html'); },
+    resume: () => { go('resume.html'); },
+    github: () => { window.open('https://github.com/zcx-666666-zcx', '_blank', 'noopener'); },
+    theme: () => { document.querySelector('.theme-toggle')?.click(); print('theme toggled', 'boot-ok'); },
+    whoami: () => { print('Jack张 · AI / fullstack · ZZULI 2028', 'boot-ok'); },
+    stack: () => { print('Java · Python · Spring AI · Ollama · React · Nginx'); },
+  };
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const raw = input.value.trim();
+    if (!raw) return;
+    print('> ' + raw, 'boot-cmd');
+    input.value = '';
+    const key = raw.toLowerCase().split(/\s+/)[0];
+    const fn = commands[key];
+    if (fn) fn();
+    else print('unknown: ' + key + '  (try help)', 'boot-cmd');
+  });
+})();
