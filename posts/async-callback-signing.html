@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://giscus.app https://busuanzi.ibruce.info https://events.vercount.one https://cn.vercount.one https://*.goatcounter.com; style-src 'self' 'unsafe-inline' https://fonts.bunny.net; img-src 'self' data: https:; font-src 'self' data: https://fonts.bunny.net; connect-src 'self' https://busuanzi.ibruce.info https://events.vercount.one https://cn.vercount.one https://*.goatcounter.com; frame-src https://giscus.app; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="description" content="把视频查重与打标做成异步任务流：上传只建任务，第三方回调写回结果，X-Callback-Token 验签防伪造。">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="张晨曦的个人网站">
+  <meta property="og:title" content="异步回调 + 验签：Video DNA 任务流怎么拆 · 张晨曦的博客">
+  <meta property="og:description" content="把视频查重与打标做成异步任务流：上传只建任务，第三方回调写回结果，X-Callback-Token 验签防伪造。">
+  <meta property="og:url" content="https://zcx-666666-zcx.github.io/posts/async-callback-signing.html">
+  <meta property="og:image" content="https://zcx-666666-zcx.github.io/assets/img/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>异步回调 + 验签：Video DNA 任务流怎么拆 · 张晨曦的博客</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2305080e'/%3E%3Ccircle cx='50' cy='50' r='22' fill='%23ff6a3d'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.bunny.net">
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=syne:500,600,700,800|jetbrains-mono:400,500,600&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>try{if(localStorage.getItem('site-theme')==='light')document.documentElement.classList.add('light-mode')}catch(e){}</script>
+</head>
+<body>
+
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="scroll-rail js-scroll-rail" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="页面阅读进度"><i></i></div>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="nav-logo" href="../index.html">
+        <svg width="18" height="18" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <rect width="100" height="100" rx="22" fill="#ff6a3d"/>
+          <circle cx="50" cy="50" r="16" fill="#05080e"/>
+          <circle cx="50" cy="50" r="6" fill="#ff6a3d"/>
+        </svg>
+        Jack张
+      </a>
+      <nav class="nav-links">
+        <a href="../index.html">首页</a>
+        <a href="../blog.html" class="active">博客</a>
+        <a href="../resume.html">简历</a>
+        <a href="https://github.com/zcx-666666-zcx" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" aria-label="切换亮 / 暗色模式"><i data-lucide="sun" class="icon-sun"></i><i data-lucide="moon" class="icon-moon"></i><span class="toggle-label">主题</span></button>
+        <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container page-hero page-hero-flush">
+      <div class="post-wrap">
+        <a class="back-link" href="../blog.html">返回博客</a>
+        <div class="post-meta">
+          <time datetime="2026-03-28">2026 年 3 月 28 日</time>
+          <span class="tag">后端</span>
+          <span class="tag">AI</span>
+          <span class="tag">异步</span>
+          <span class="post-info"><span class="js-post-chars">…</span> · <span class="js-reading-time">…</span></span>
+          <span class="post-info busuanzi-need"><i data-lucide="eye"></i><span id="busuanzi_value_page_pv">…</span> 次浏览</span>
+        </div>
+        <h1>异步回调 + 验签：Video DNA 任务流怎么拆</h1>
+
+        <article class="post-content">
+          <p>企业云盘里的视频要做两件事：查重（Video DNA）和自动打标。两件事都慢，都不能堵在上传接口上。我把链路拆成「上传建任务 → 第三方处理 → 回调写回」，并用 <code>X-Callback-Token</code> 挡住伪造回调。</p>
+
+          <h2>为什么不能同步等</h2>
+          <p>DNA 指纹与标签识别通常要数十秒到数分钟。如果上传接口同步等待：</p>
+          <ul>
+            <li>网关超时先爆，用户看到失败，任务其实可能还在跑；</li>
+            <li>线程被长任务占满，上传高峰时整站变慢；</li>
+            <li>重试语义混乱：用户刷新一次，可能再开一条重复任务。</li>
+          </ul>
+          <p>正确姿势是：上传成功只负责落库 + 创建任务记录，立刻返回。AI 处理交给阿里云，结果走回调。</p>
+
+          <h2>任务状态机</h2>
+          <p>每条任务至少有三个明确状态：</p>
+          <ul>
+            <li><strong>PENDING</strong>：已创建，等待第三方回调；</li>
+            <li><strong>SUCCEEDED</strong>：回调验签通过，结果写入对应表；</li>
+            <li><strong>FAILED</strong>：第三方失败或本侧校验失败，留下原因便于排查。</li>
+          </ul>
+          <p>DNA 与 TAG 是两条独立任务，不要揉成一个「大任务」。失败重试、查询接口、结果表都更干净。</p>
+
+          <h2>上传回调只做两件事</h2>
+          <p>对象存储或业务上传完成后的回调里，只做：</p>
+          <ol>
+            <li>确认文件元数据已落库；</li>
+            <li>插入 DNA / TAG 两条 <code>PENDING</code> 任务，并触发第三方提交。</li>
+          </ol>
+          <p>不要在这里跑推理，也不要在这里拼复杂业务规则。上传链路越短越稳。</p>
+
+          <h2>回调验签：防伪造是底线</h2>
+          <p>任何对外开放的回调地址，都可能被扫到。没有验签，攻击者可以伪造「查重成功」或「标签结果」，污染素材库。</p>
+          <p>实践上我用请求头 <code>X-Callback-Token</code>：服务端持有密钥，第三方按约定带上 token；不匹配直接 401 / 403，不写库。</p>
+          <blockquote>验签失败的请求也要打日志（IP、路径、时间），方便发现扫描与撞库。</blockquote>
+
+          <h2>结果怎么落库</h2>
+          <p>回调成功后分别写入：</p>
+          <ul>
+            <li><code>video_duplicate_result</code>：相似视频、相似度、指纹相关字段；</li>
+            <li><code>video_ai_tag</code>：场景、物体等标签结果。</li>
+          </ul>
+          <p>查询侧提供「任务状态」「相似视频列表」「标签」「按相似度排序」等 REST 接口，前端只认状态机，不猜第三方进度。</p>
+
+          <h2>表结构用迁移管起来</h2>
+          <p>用 Flyway 管建表与变更，避免「本地手写 SQL、线上忘记跑」。演示项目里四张业务表都走迁移，MySQL 真实落库，而不是内存 mock——联调脚本才能一键跑通。</p>
+
+          <h2>可直接复用的检查清单</h2>
+          <ul>
+            <li>上传接口是否在 &lt; 1s 内返回（不含大文件传输本身）？</li>
+            <li>任务是否可幂等创建（同一文件重复回调不会炸）？</li>
+            <li>回调是否强制验签？失败是否可观测？</li>
+            <li>状态机是否覆盖超时：长时间 PENDING 如何告警？</li>
+            <li>结果表与任务表是否可追溯到同一 videoId？</li>
+          </ul>
+
+          <p>完整实现见仓库 <a href="https://github.com/zcx-666666-zcx/videodna_demo" target="_blank" rel="noopener">videodna_demo</a>。异步不是「把代码丢进线程池」，而是把边界画清楚：谁创建、谁处理、谁写回、谁被信任。</p>
+        </article>
+
+        <div class="post-footer">
+          <a class="arrow-link" href="../blog.html">阅读更多文章</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-links">
+        <a href="../index.html">首页</a>
+        <a href="../blog.html">博客</a>
+        <a href="../resume.html">简历</a>
+      </div>
+      <p class="footer-copy">© <span class="js-year">2026</span> Jack张 · Made on Earth, for Mars · <i data-lucide="rocket"></i> 已运行 <span class="js-run-days">…</span> 天 · <span class="footer-stats visitor-need"><i data-lucide="eye"></i><span id="busuanzi_value_site_pv">…</span> 次访问 · <span id="busuanzi_value_site_uv">…</span> 位访客</span></p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"
+          integrity="sha384-hJnF5AwidE18GSWTAGHv3ByzzvfNZ1Tcx5y1UUV3WkauuMCEzBJBMSwSt/PUPXnM" crossorigin="anonymous"
+          onerror="var s=document.createElement('script');s.src='https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js';s.integrity='sha384-hJnF5AwidE18GSWTAGHv3ByzzvfNZ1Tcx5y1UUV3WkauuMCEzBJBMSwSt/PUPXnM';s.crossOrigin='anonymous';s.onload=function(){if(window.lucide)window.lucide.createIcons()};document.head.appendChild(s)"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/hud.js"></script>
+  <script src="../assets/js/music.js"></script>
+</body>
+</html>

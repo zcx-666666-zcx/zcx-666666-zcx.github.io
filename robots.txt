@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zcx-666666-zcx.github.io/sitemap.xml

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://giscus.app https://busuanzi.ibruce.info https://events.vercount.one https://cn.vercount.one https://*.goatcounter.com; style-src 'self' 'unsafe-inline' https://fonts.bunny.net; img-src 'self' data: https:; font-src 'self' data: https://fonts.bunny.net; connect-src 'self' https://busuanzi.ibruce.info https://events.vercount.one https://cn.vercount.one https://*.goatcounter.com; frame-src https://giscus.app; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="description" content="用 Spring AI 对接 Ollama，把对话推理留在本机：适合内网、边缘设备与不想把数据送上云的场景。">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="张晨曦的个人网站">
+  <meta property="og:title" content="Spring AI + Ollama：把大模型留在本机 · 张晨曦的博客">
+  <meta property="og:description" content="用 Spring AI 对接 Ollama，把对话推理留在本机：适合内网、边缘设备与不想把数据送上云的场景。">
+  <meta property="og:url" content="https://zcx-666666-zcx.github.io/posts/spring-ai-ollama-local.html">
+  <meta property="og:image" content="https://zcx-666666-zcx.github.io/assets/img/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Spring AI + Ollama：把大模型留在本机 · 张晨曦的博客</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2305080e'/%3E%3Ccircle cx='50' cy='50' r='22' fill='%23ff6a3d'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.bunny.net">
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=syne:500,600,700,800|jetbrains-mono:400,500,600&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>try{if(localStorage.getItem('site-theme')==='light')document.documentElement.classList.add('light-mode')}catch(e){}</script>
+</head>
+<body>
+
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="scroll-rail js-scroll-rail" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="页面阅读进度"><i></i></div>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="nav-logo" href="../index.html">
+        <svg width="18" height="18" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <rect width="100" height="100" rx="22" fill="#ff6a3d"/>
+          <circle cx="50" cy="50" r="16" fill="#05080e"/>
+          <circle cx="50" cy="50" r="6" fill="#ff6a3d"/>
+        </svg>
+        Jack张
+      </a>
+      <nav class="nav-links">
+        <a href="../index.html">首页</a>
+        <a href="../blog.html" class="active">博客</a>
+        <a href="../resume.html">简历</a>
+        <a href="https://github.com/zcx-666666-zcx" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" aria-label="切换亮 / 暗色模式"><i data-lucide="sun" class="icon-sun"></i><i data-lucide="moon" class="icon-moon"></i><span class="toggle-label">主题</span></button>
+        <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container page-hero page-hero-flush">
+      <div class="post-wrap">
+        <a class="back-link" href="../blog.html">返回博客</a>
+        <div class="post-meta">
+          <time datetime="2026-03-12">2026 年 3 月 12 日</time>
+          <span class="tag">AI</span>
+          <span class="tag">后端</span>
+          <span class="tag">本地模型</span>
+          <span class="post-info"><span class="js-post-chars">…</span> · <span class="js-reading-time">…</span></span>
+          <span class="post-info busuanzi-need"><i data-lucide="eye"></i><span id="busuanzi_value_page_pv">…</span> 次浏览</span>
+        </div>
+        <h1>Spring AI + Ollama：把大模型留在本机</h1>
+
+        <article class="post-content">
+          <p>云端 API 方便，但不是所有场景都能把对话内容送出去：校园内网、边缘设备、演示环境、隐私敏感的学习数据。智能学习助手项目里，我用 <strong>Spring Boot 3 + Spring AI + Ollama</strong> 搭了一套「推理不出本机」的对话骨架。</p>
+
+          <h2>分工：谁管业务，谁管推理</h2>
+          <ul>
+            <li><strong>Spring Boot</strong>：用户、学习会话、坐姿数据、鉴权与 REST；</li>
+            <li><strong>Spring AI</strong>：统一 Chat 抽象，换模型时少改业务代码；</li>
+            <li><strong>Ollama</strong>：本机拉模型、跑推理，暴露本地 HTTP 接口。</li>
+          </ul>
+          <p>业务代码只依赖 ChatClient / 对话接口，不直接拼某个云厂商的 SDK 细节。</p>
+
+          <h2>为什么选 Ollama</h2>
+          <p>对开发机与树莓派一类环境，Ollama 的心智负担最低：装好、拉模型、打本地端口。失败时也好排查——进程在不在、模型在不在、端口通不通，比「云端 429 / 区域限制」直观得多。</p>
+          <blockquote>本地模型的目标不是对标最强云端模型，而是可控、可演示、数据不出域。</blockquote>
+
+          <h2>接口层怎么设计</h2>
+          <p>对话接口尽量薄：</p>
+          <ol>
+            <li>校验登录态与输入长度；</li>
+            <li>组装系统提示（角色、语气、输出约束）；</li>
+            <li>调用 Spring AI，把回复落库或流式返回；</li>
+            <li>超时与错误映射成前端能懂的状态码。</li>
+          </ol>
+          <p>不要在 Controller 里写 Prompt 拼装长文。Prompt 变更频繁，适合单独配置或模板，方便 A/B 与回滚。</p>
+
+          <h2>和云端 API 的切换点</h2>
+          <p>Spring AI 的价值在于：业务侧依赖抽象。本地用 Ollama，以后要接 OpenAI 兼容网关或自建 vLLM，主要改配置与 starter，而不是重写会话模块。合聚 API 那种多模型中转，和「本地优先」可以并存——按环境选 bean。</p>
+
+          <h2>资源与体验现实</h2>
+          <ul>
+            <li>小模型延迟可接受，复杂推理会抖；产品文案别承诺「秒回长文」；</li>
+            <li>并发要限流：本机 GPU/CPU 是硬顶；</li>
+            <li>首次拉模型很慢，部署文档要写清 <code>ollama pull</code> 与磁盘占用。</li>
+          </ul>
+
+          <h2>和小程序联调</h2>
+          <p>微信小程序端做登录、学习计时与数据展示；后端提供会话与对话接口。联调时优先打通「登录 → 建会话 → 一轮对话 → 落库」，再堆花活。本地 Ollama 挂了，前端应看到明确错误，而不是转圈到超时。</p>
+
+          <h2>落地清单</h2>
+          <ul>
+            <li>配置里是否写死了只能连某一云厂商？</li>
+            <li>Ollama 不可用时，健康检查接口是否能暴露？</li>
+            <li>用户输入是否做长度与敏感词边界（即使本地也要有）？</li>
+            <li>对话历史是否按会话隔离，避免串上下文？</li>
+          </ul>
+
+          <p>源码：<a href="https://github.com/zcx-666666-zcx/learning_helper" target="_blank" rel="noopener">learning_helper</a>。把模型留在本机，不是拒绝云，而是给产品多一条「能在受限网络里跑起来」的路。</p>
+        </article>
+
+        <div class="post-footer">
+          <a class="arrow-link" href="../blog.html">阅读更多文章</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-links">
+        <a href="../index.html">首页</a>
+        <a href="../blog.html">博客</a>
+        <a href="../resume.html">简历</a>
+      </div>
+      <p class="footer-copy">© <span class="js-year">2026</span> Jack张 · Made on Earth, for Mars · <i data-lucide="rocket"></i> 已运行 <span class="js-run-days">…</span> 天 · <span class="footer-stats visitor-need"><i data-lucide="eye"></i><span id="busuanzi_value_site_pv">…</span> 次访问 · <span id="busuanzi_value_site_uv">…</span> 位访客</span></p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"
+          integrity="sha384-hJnF5AwidE18GSWTAGHv3ByzzvfNZ1Tcx5y1UUV3WkauuMCEzBJBMSwSt/PUPXnM" crossorigin="anonymous"
+          onerror="var s=document.createElement('script');s.src='https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js';s.integrity='sha384-hJnF5AwidE18GSWTAGHv3ByzzvfNZ1Tcx5y1UUV3WkauuMCEzBJBMSwSt/PUPXnM';s.crossOrigin='anonymous';s.onload=function(){if(window.lucide)window.lucide.createIcons()};document.head.appendChild(s)"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/hud.js"></script>
+  <script src="../assets/js/music.js"></script>
+</body>
+</html>

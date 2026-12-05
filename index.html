@@ -12,14 +12,38 @@
   <meta property="og:url" content="https://zcx-666666-zcx.github.io/">
   <meta property="og:image" content="https://zcx-666666-zcx.github.io/assets/img/og-cover.png">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#05080e" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#eef2f7" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://zcx-666666-zcx.github.io/">
   <title>张晨曦 · AI 应用开发 / 全栈</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23070b12'/%3E%3Ccircle cx='50' cy='50' r='22' fill='%23ff6a3d'/%3E%3C/svg%3E">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "张晨曦",
+    "alternateName": "Jack张",
+    "url": "https://zcx-666666-zcx.github.io/",
+    "email": "mailto:jimkit666666@gmail.com",
+    "jobTitle": "AI 应用开发 / 全栈",
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "郑州轻工业大学"
+    },
+    "sameAs": [
+      "https://github.com/zcx-666666-zcx"
+    ]
+  }
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2305080e'/%3E%3Ccircle cx='50' cy='50' r='22' fill='%23ff6a3d'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.bunny.net">
-  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=syne:500,600,700,800&display=swap">
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=syne:500,600,700,800|jetbrains-mono:400,500,600&display=swap">
   <link rel="stylesheet" href="./assets/css/style.css">
   <script>try{if(localStorage.getItem('site-theme')==='light')document.documentElement.classList.add('light-mode')}catch(e){}</script>
 </head>
 <body>
+
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="scroll-rail js-scroll-rail" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="页面阅读进度"><i></i></div>
 
   <a class="skip-link" href="#main">跳到主要内容</a>
 
@@ -28,7 +52,7 @@
       <a class="nav-logo" href="./index.html">
         <svg width="18" height="18" viewBox="0 0 100 100" fill="none" aria-hidden="true">
           <rect width="100" height="100" rx="22" fill="#ff6a3d"/>
-          <circle cx="50" cy="50" r="16" fill="#070b12"/>
+          <circle cx="50" cy="50" r="16" fill="#05080e"/>
           <circle cx="50" cy="50" r="6" fill="#ff6a3d"/>
         </svg>
         Jack张
@@ -40,6 +64,10 @@
         <a href="https://github.com/zcx-666666-zcx" target="_blank" rel="noopener">GitHub</a>
       </nav>
       <div class="nav-actions">
+        <button class="cmd-trigger js-cmd-open" type="button" aria-label="打开命令面板">
+          <span class="cmd-trigger-label">指令</span>
+          <kbd>Ctrl K</kbd>
+        </button>
         <button class="theme-toggle" type="button" aria-label="切换亮 / 暗色模式"><i data-lucide="sun" class="icon-sun"></i><i data-lucide="moon" class="icon-moon"></i><span class="toggle-label">主题</span></button>
         <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false">
           <span></span><span></span><span></span>
@@ -47,6 +75,22 @@
       </div>
     </div>
   </header>
+
+  <div class="cmd-palette js-cmd-palette" aria-hidden="true" role="dialog" aria-label="命令面板">
+    <div class="cmd-backdrop js-cmd-backdrop"></div>
+    <div class="cmd-panel">
+      <div class="cmd-search">
+        <i data-lucide="terminal"></i>
+        <input class="js-cmd-input" type="text" placeholder="输入指令或跳转目标…" aria-label="搜索指令" autocomplete="off" spellcheck="false">
+      </div>
+      <ul class="cmd-list js-cmd-list" role="listbox"></ul>
+      <div class="cmd-foot">
+        <span><kbd>↑↓</kbd> 选择</span>
+        <span><kbd>Enter</kbd> 执行</span>
+        <span><kbd>Esc</kbd> 关闭</span>
+      </div>
+    </div>
+  </div>
 
   <main id="main">
     <section class="hero">
@@ -62,12 +106,12 @@
                 <stop offset="0%" stop-color="#ff8f66" stop-opacity="0.05"/>
                 <stop offset="22%" stop-color="#ff6a3d" stop-opacity="1"/>
                 <stop offset="55%" stop-color="#ff8f66" stop-opacity="0.35"/>
-                <stop offset="78%" stop-color="#7eb6ff" stop-opacity="0.9"/>
-                <stop offset="100%" stop-color="#7eb6ff" stop-opacity="0.05"/>
+                <stop offset="78%" stop-color="#5aa7ff" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#5aa7ff" stop-opacity="0.05"/>
               </linearGradient>
               <linearGradient id="ringGradB" x1="460" y1="60" x2="80" y2="460" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#7eb6ff" stop-opacity="0.05"/>
-                <stop offset="30%" stop-color="#7eb6ff" stop-opacity="0.95"/>
+                <stop offset="0%" stop-color="#5aa7ff" stop-opacity="0.05"/>
+                <stop offset="30%" stop-color="#5aa7ff" stop-opacity="0.95"/>
                 <stop offset="68%" stop-color="#ff6a3d" stop-opacity="0.55"/>
                 <stop offset="100%" stop-color="#ff6a3d" stop-opacity="0.05"/>
               </linearGradient>
@@ -78,7 +122,6 @@
               </radialGradient>
             </defs>
             <circle cx="260" cy="260" r="118" fill="url(#coreGlow)" class="signal-haze"/>
-            <!-- 底环托住层次，渐变弧叠在上面 -->
             <circle cx="260" cy="260" r="198" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
             <circle cx="260" cy="260" r="142" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
             <circle cx="260" cy="260" r="86" stroke="rgba(255,143,102,0.12)" stroke-width="1"/>
@@ -93,7 +136,7 @@
             </g>
             <g class="signal-spin signal-spin--ticks" stroke="rgba(244,239,230,0.28)" stroke-width="1.6" stroke-linecap="round">
               <path d="M260 48v18M260 454v-18M48 260h18M454 260h-18"/>
-              <path d="M112 112l12 12M396 396l12 12M396 112l-12 12M112 396l-12 12" stroke-width="1.25" stroke="rgba(126,182,255,0.35)"/>
+              <path d="M112 112l12 12M396 396l12 12M396 112l-12 12M112 396l-12 12" stroke-width="1.25" stroke="rgba(90,167,255,0.35)"/>
             </g>
             <circle class="signal-core-ring" cx="260" cy="260" r="18" stroke="rgba(255,106,61,0.4)" stroke-width="1"/>
             <circle class="signal-core" cx="260" cy="260" r="6.5" fill="#ff6a3d"/>
@@ -104,12 +147,23 @@
         </div>
       </div>
       <div class="container hero-content">
-        <p class="hero-brand reveal">Jack张</p>
+        <div class="telemetry reveal">
+          <span class="telemetry-chip"><span class="dot" aria-hidden="true"></span>SIGNAL <strong>LOCK</strong></span>
+          <span class="telemetry-chip">NODE <strong>ZZULI</strong></span>
+          <span class="telemetry-chip">UPTIME <strong class="js-uptime">—</strong></span>
+          <span class="telemetry-chip">STACK <strong>AI / FULLSTACK</strong></span>
+        </div>
+        <p class="hero-brand reveal">Jack张<span class="brand-sheen" aria-hidden="true"></span></p>
         <h1 class="reveal">做能上线的 AI 应用</h1>
-        <p class="hero-sub reveal">郑州轻工业大学 · 智能物联 · 2028 届</p>
+        <p class="hero-sub reveal">郑州轻工业大学 · 智能物联 · 2028 届。后端、部署、Agent 工作流——直到线上跑稳。</p>
         <div class="hero-actions reveal">
           <a class="btn btn-primary" href="#work">作品</a>
           <a class="btn btn-ghost" href="./resume.html">简历</a>
+          <button class="btn btn-ghost js-cmd-open" type="button"><i data-lucide="terminal"></i>Ctrl K</button>
+        </div>
+        <div class="boot-term reveal" aria-hidden="true">
+          <div class="boot-term-bar"><span></span><span></span><span></span> uplink · mars-signal</div>
+          <div class="boot-log js-boot-log"></div>
         </div>
       </div>
     </section>
@@ -127,18 +181,25 @@
 
     <section id="work" class="work">
       <div class="container">
+        <p class="sec-label"><span class="sec-idx">01</span> Mission Log</p>
         <h2>作品</h2>
+        <p class="section-lead">两套已经对外服务的站点。从素材整理、开发到部署运营，整条链路自己接住。</p>
       </div>
 
       <article class="work-item work-item--feature">
         <div class="container work-item-inner">
           <div class="work-copy">
+            <div class="work-proto">
+              <span class="proto-tag proto-tag--live"><i></i>PROD</span>
+              <span class="proto-tag">HTTPS</span>
+              <span class="proto-tag">NGINX</span>
+            </div>
             <h3>托弗智能科技</h3>
             <p class="work-role">网站开发与部署 · 2026.6 – 2026.9</p>
-            <p>散状物料输送设备企业官网，从素材整理到上线运营。</p>
+            <p>散状物料输送设备企业官网，从素材整理到上线运营。把产品线、制造能力与现场视频收成一条能读下去的路径。</p>
             <a class="arrow-link" href="https://www.topflow.cn/" target="_blank" rel="noopener">topflow.cn</a>
           </div>
-          <figure class="work-figure">
+          <figure class="work-figure frame-mark">
             <img src="./assets/img/work-topflow.jpg" width="1440" height="900"
                  alt="托弗智能科技官网首屏"
                  loading="lazy" decoding="async">
@@ -149,12 +210,17 @@
       <article class="work-item">
         <div class="container work-item-inner work-item-inner--flip">
           <div class="work-copy">
+            <div class="work-proto">
+              <span class="proto-tag proto-tag--live"><i></i>PROD</span>
+              <span class="proto-tag">API GATEWAY</span>
+              <span class="proto-tag">MULTI-LLM</span>
+            </div>
             <h3>合聚 API</h3>
             <p class="work-role">核心运营 · 2026.9 – 2026.11</p>
-            <p>多模型 API 中转服务：部署、可用性维护与接入文档。</p>
+            <p>多模型 API 中转服务：部署、可用性维护与接入文档。把 Codex、Claude、Gemini、DeepSeek 收敛到一个入口。</p>
             <a class="arrow-link" href="https://www.hejuapi.com/" target="_blank" rel="noopener">hejuapi.com</a>
           </div>
-          <figure class="work-figure">
+          <figure class="work-figure frame-mark">
             <img src="./assets/img/work-heju.jpg" width="1440" height="900"
                  alt="合聚 API 文档站"
                  loading="lazy" decoding="async">
@@ -163,48 +229,80 @@
       </article>
     </section>
 
-    <section>
+    <section id="about">
       <div class="container">
+        <p class="sec-label"><span class="sec-idx">02</span> System Profile</p>
         <h2>关于</h2>
         <div class="about-grid">
-          <figure class="about-figure">
+          <figure class="about-figure frame-mark">
             <img src="./assets/img/code-screen.jpg" width="1600" height="1067"
                  alt="显示器上的代码"
                  loading="lazy" decoding="async">
           </figure>
           <div class="about-body">
             <div class="about-text">
-              <p>写 Java / Python，做后端与 AI 应用落地，也能接住前端和部署。</p>
+              <p>写 Java / Python，做后端与 AI 应用落地，也能接住前端和部署。习惯把 Cursor、Claude Code、Codex 当日常工具，自己盯需求拆解、接口设计和结果验证。</p>
             </div>
-            <dl class="skill-list">
-              <div>
-                <dt>语言</dt>
-                <dd>Java、Python、C</dd>
-              </div>
-              <div>
+            <dl class="stack-rail" aria-label="技术栈能力">
+              <div class="stack-row">
                 <dt>AI</dt>
-                <dd>大模型接入、Spring AI / Ollama、Agent 工作流</dd>
+                <dd class="stack-track js-stack-bar" data-level="88" aria-hidden="true"><i></i></dd>
+                <dd>88%</dd>
               </div>
-              <div>
-                <dt>后端</dt>
-                <dd>Spring Boot、MyBatis、MySQL、Redis</dd>
+              <div class="stack-row">
+                <dt>Backend</dt>
+                <dd class="stack-track js-stack-bar" data-level="90" aria-hidden="true"><i></i></dd>
+                <dd>90%</dd>
               </div>
-              <div>
-                <dt>前端</dt>
-                <dd>React、TypeScript、Vue、小程序</dd>
+              <div class="stack-row">
+                <dt>Frontend</dt>
+                <dd class="stack-track js-stack-bar" data-level="72" aria-hidden="true"><i></i></dd>
+                <dd>72%</dd>
               </div>
-              <div>
-                <dt>部署</dt>
-                <dd>Ubuntu、Nginx、GitHub 工作流</dd>
+              <div class="stack-row">
+                <dt>Deploy</dt>
+                <dd class="stack-track js-stack-bar" data-level="80" aria-hidden="true"><i></i></dd>
+                <dd>80%</dd>
+              </div>
+              <div class="stack-row">
+                <dt>Edge</dt>
+                <dd class="stack-track js-stack-bar" data-level="68" aria-hidden="true"><i></i></dd>
+                <dd>68%</dd>
               </div>
             </dl>
+            <p class="stack-note">// Java · Python · Spring Boot · Spring AI / Ollama · React · Nginx</p>
+            <div class="schematic">
+              <div class="schematic-head">
+                <span>pipeline · ship to prod</span>
+                <span class="proto-tag proto-tag--live"><i></i>ONLINE</span>
+              </div>
+              <div class="schematic-flow">
+                <div class="schematic-node">
+                  <strong>需求</strong>
+                  <span>拆解 / 接口契约</span>
+                </div>
+                <div class="schematic-node">
+                  <strong>实现</strong>
+                  <span>Java · AI 工具链</span>
+                </div>
+                <div class="schematic-node">
+                  <strong>验证</strong>
+                  <span>联调 · 回归</span>
+                </div>
+                <div class="schematic-node">
+                  <strong>上线</strong>
+                  <span>Nginx · CI</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section>
+    <section id="oss">
       <div class="container">
+        <p class="sec-label"><span class="sec-idx">03</span> Open Source</p>
         <h2>开源</h2>
 
         <h3 class="oss-group">项目</h3>
@@ -295,6 +393,7 @@
 
     <section id="github">
       <div class="container">
+        <p class="sec-label"><span class="sec-idx">04</span> Telemetry</p>
         <h2>GitHub</h2>
         <div class="gh-stats">
           <div class="gh-stat reveal"><strong class="js-gh-contrib">—</strong><span>过去一年贡献</span></div>
@@ -319,14 +418,60 @@
       </div>
     </section>
 
+    <section id="lab-notes">
+      <div class="container">
+        <p class="sec-label"><span class="sec-idx">05</span> Field Notes</p>
+        <h2>技术笔记</h2>
+        <p class="section-lead">把上线踩过的坑写成可复用的协议说明。</p>
+        <div class="blog-list">
+          <a class="post-row" href="./posts/ai-coding-workflow.html" data-tags="工程,AI">
+            <time datetime="2026-04-02">2026.04.02</time>
+            <div>
+              <h3>AI 编程工作流：把重复编码交出去</h3>
+              <p>模型加速实现，人盯需求、接口与验收。</p>
+              <span class="proto-tag">ENGINEERING · AI</span>
+            </div>
+            <span class="row-arrow" aria-hidden="true">›</span>
+          </a>
+          <a class="post-row" href="./posts/async-callback-signing.html" data-tags="后端,AI">
+            <time datetime="2026-03-28">2026.03.28</time>
+            <div>
+              <h3>异步回调 + 验签：Video DNA 任务流怎么拆</h3>
+              <p>上传只建任务，长耗时交给第三方，回调用 token 防伪造。</p>
+              <span class="proto-tag">BACKEND · JAVA</span>
+            </div>
+            <span class="row-arrow" aria-hidden="true">›</span>
+          </a>
+          <a class="post-row" href="./posts/spring-ai-ollama-local.html" data-tags="AI,后端">
+            <time datetime="2026-03-12">2026.03.12</time>
+            <div>
+              <h3>Spring AI + Ollama：把大模型留在本机</h3>
+              <p>不依赖云端 API 的对话骨架，适合边缘与内网场景。</p>
+              <span class="proto-tag">AI · LOCAL LLM</span>
+            </div>
+            <span class="row-arrow" aria-hidden="true">›</span>
+          </a>
+        </div>
+        <p class="section-more">
+          <a class="arrow-link" href="./blog.html">全部笔记</a>
+        </p>
+      </div>
+    </section>
+
     <section class="contact">
       <div class="container">
+        <p class="sec-label"><span class="sec-idx">06</span> Comms</p>
         <div class="contact-grid">
           <div>
             <h2>联系</h2>
             <div class="contact-actions reveal">
               <a class="btn btn-primary" href="mailto:jimkit666666@gmail.com"><i data-lucide="mail"></i>写信</a>
               <a class="btn btn-ghost" href="https://github.com/zcx-666666-zcx" target="_blank" rel="noopener"><i data-lucide="github"></i>GitHub</a>
+            </div>
+            <div class="contact-term reveal">
+              <div><span class="prompt">$</span> ping jack.zhang — waiting for handshake…</div>
+              <div><span class="prompt">></span> mail <a href="mailto:jimkit666666@gmail.com">jimkit666666@gmail.com</a></div>
+              <div><span class="prompt">></span> open <a href="https://github.com/zcx-666666-zcx" target="_blank" rel="noopener">github.com/zcx-666666-zcx</a></div>
             </div>
           </div>
           <dl class="contact-card">
@@ -366,6 +511,7 @@
           © <span class="js-year">2026</span> Jack张 · Made on Earth, for Mars · 已运行 <span class="js-run-days">…</span> 天 · <span class="footer-stats visitor-need"><i data-lucide="eye"></i><span id="busuanzi_value_site_pv">…</span> 次访问 · <span id="busuanzi_value_site_uv">…</span> 位访客</span>
         </p>
       </div>
+      <p class="footer-hotkey">NAV · <kbd>Ctrl</kbd><kbd>K</kbd> 命令面板 · <kbd>g</kbd> 再按字母跳转</p>
     </div>
   </footer>
 
@@ -373,6 +519,7 @@
           integrity="sha384-hJnF5AwidE18GSWTAGHv3ByzzvfNZ1Tcx5y1UUV3WkauuMCEzBJBMSwSt/PUPXnM" crossorigin="anonymous"
           onerror="var s=document.createElement('script');s.src='https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js';s.integrity='sha384-hJnF5AwidE18GSWTAGHv3ByzzvfNZ1Tcx5y1UUV3WkauuMCEzBJBMSwSt/PUPXnM';s.crossOrigin='anonymous';s.onload=function(){if(window.lucide)window.lucide.createIcons()};document.head.appendChild(s)"></script>
   <script src="./assets/js/main.js"></script>
+  <script src="./assets/js/hud.js"></script>
   <script src="./assets/js/music.js"></script>
 </body>
 </html>

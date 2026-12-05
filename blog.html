@@ -4,23 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://giscus.app https://busuanzi.ibruce.info https://events.vercount.one https://cn.vercount.one https://*.goatcounter.com; style-src 'self' 'unsafe-inline' https://fonts.bunny.net; img-src 'self' data: https:; font-src 'self' data: https://fonts.bunny.net; connect-src 'self' https://busuanzi.ibruce.info https://events.vercount.one https://cn.vercount.one https://*.goatcounter.com; frame-src https://giscus.app; object-src 'none'; base-uri 'self'; form-action 'none'">
-  <meta name="description" content="张晨曦的博客：AI 应用、后端与前端的实践笔记。右下角还有一台可以边读边听的小唱机。">
+  <meta name="description" content="张晨曦的博客：AI 应用、后端与部署的实践笔记。右下角还有一台可以边读边听的小唱机。">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="张晨曦的个人网站">
   <meta property="og:title" content="博客 · 张晨曦">
-  <meta property="og:description" content="张晨曦的博客：AI 应用、后端与前端的实践笔记。右下角还有一台可以边读边听的小唱机。">
+  <meta property="og:description" content="张晨曦的博客：AI 应用、后端与部署的实践笔记。右下角还有一台可以边读边听的小唱机。">
   <meta property="og:url" content="https://zcx-666666-zcx.github.io/blog.html">
   <meta property="og:image" content="https://zcx-666666-zcx.github.io/assets/img/og-cover.png">
   <meta name="twitter:card" content="summary_large_image">
   <title>博客 · 张晨曦</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23070b12'/%3E%3Ccircle cx='50' cy='50' r='22' fill='%23ff6a3d'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2305080e'/%3E%3Ccircle cx='50' cy='50' r='22' fill='%23ff6a3d'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.bunny.net">
-  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=syne:500,600,700,800&display=swap">
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=syne:500,600,700,800|jetbrains-mono:400,500,600&display=swap">
   <link rel="stylesheet" href="./assets/css/style.css">
   <script>try{if(localStorage.getItem('site-theme')==='light')document.documentElement.classList.add('light-mode')}catch(e){}</script>
 </head>
 <body>
 
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="scroll-rail js-scroll-rail" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="页面阅读进度"><i></i></div>
   <a class="skip-link" href="#main">跳到主要内容</a>
 
   <header class="nav">
@@ -28,17 +30,22 @@
       <a class="nav-logo" href="./index.html">
         <svg width="18" height="18" viewBox="0 0 100 100" fill="none" aria-hidden="true">
           <rect width="100" height="100" rx="22" fill="#ff6a3d"/>
-          <circle cx="50" cy="50" r="16" fill="#070b12"/>
+          <circle cx="50" cy="50" r="16" fill="#05080e"/>
           <circle cx="50" cy="50" r="6" fill="#ff6a3d"/>
         </svg>
         Jack张
       </a>
       <nav class="nav-links">
-        <a href="./index.html">首页</a>        <a href="./blog.html" class="active">博客</a>
+        <a href="./index.html">首页</a>
+        <a href="./blog.html" class="active">博客</a>
         <a href="./resume.html">简历</a>
         <a href="https://github.com/zcx-666666-zcx" target="_blank" rel="noopener">GitHub</a>
       </nav>
       <div class="nav-actions">
+        <button class="cmd-trigger js-cmd-open" type="button" aria-label="打开命令面板">
+          <span class="cmd-trigger-label">指令</span>
+          <kbd>Ctrl K</kbd>
+        </button>
         <button class="theme-toggle" type="button" aria-label="切换亮 / 暗色模式"><i data-lucide="sun" class="icon-sun"></i><i data-lucide="moon" class="icon-moon"></i><span class="toggle-label">主题</span></button>
         <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false">
           <span></span><span></span><span></span>
@@ -47,10 +54,27 @@
     </div>
   </header>
 
+  <div class="cmd-palette js-cmd-palette" aria-hidden="true" role="dialog" aria-label="命令面板">
+    <div class="cmd-backdrop js-cmd-backdrop"></div>
+    <div class="cmd-panel">
+      <div class="cmd-search">
+        <i data-lucide="terminal"></i>
+        <input class="js-cmd-input" type="text" placeholder="输入指令或跳转目标…" aria-label="搜索指令" autocomplete="off" spellcheck="false">
+      </div>
+      <ul class="cmd-list js-cmd-list" role="listbox"></ul>
+      <div class="cmd-foot">
+        <span><kbd>↑↓</kbd> 选择</span>
+        <span><kbd>Enter</kbd> 执行</span>
+        <span><kbd>Esc</kbd> 关闭</span>
+      </div>
+    </div>
+  </div>
+
   <main id="main">
     <div class="container page-hero">
+      <p class="sec-label reveal"><span class="sec-idx">LOG</span> Field Notes</p>
       <h1 class="reveal">博客</h1>
-      <p class="reveal">AI 应用 · 后端 · 前端</p>
+      <p class="reveal">AI 应用 · 后端 · 部署。把上线踩过的坑写成可复用的协议说明。</p>
     </div>
 
     <section class="section-tight">
@@ -62,11 +86,62 @@
         </div>
         <div class="tag-filter js-tag-filter" aria-label="按标签筛选文章"></div>
         <div class="blog-list">
-          <div class="empty-state reveal">
-            <div class="empty-icon"><i data-lucide="pen-line"></i></div>
-            <p class="empty-title">还没有文章</p>
-            <p class="empty-desc">之后会在这里写 AI 应用、后端与前端的实践笔记。</p>
-          </div>
+          <a class="post-row reveal" href="./posts/ai-coding-workflow.html" data-tags="工程,AI,工作流">
+            <time datetime="2026-04-02">2026.04.02</time>
+            <div>
+              <h3>AI 编程工作流：把重复编码交出去</h3>
+              <p>模型加速实现，人盯需求、接口与验收。合并键必须保守。</p>
+              <div class="row-meta">
+                <div class="row-tags">
+                  <span>工程</span><span>AI</span><span>工作流</span>
+                </div>
+                <span class="row-chars js-row-chars"></span>
+              </div>
+            </div>
+            <span class="row-arrow" aria-hidden="true">›</span>
+          </a>
+          <a class="post-row reveal" href="./posts/async-callback-signing.html" data-tags="后端,AI,异步">
+            <time datetime="2026-03-28">2026.03.28</time>
+            <div>
+              <h3>异步回调 + 验签：Video DNA 任务流怎么拆</h3>
+              <p>上传只建任务，长耗时交给第三方，回调用 token 防伪造。</p>
+              <div class="row-meta">
+                <div class="row-tags">
+                  <span>后端</span><span>AI</span><span>异步</span>
+                </div>
+                <span class="row-chars js-row-chars"></span>
+              </div>
+            </div>
+            <span class="row-arrow" aria-hidden="true">›</span>
+          </a>
+          <a class="post-row reveal" href="./posts/spring-ai-ollama-local.html" data-tags="AI,后端,本地模型">
+            <time datetime="2026-03-12">2026.03.12</time>
+            <div>
+              <h3>Spring AI + Ollama：把大模型留在本机</h3>
+              <p>不依赖云端 API 的对话骨架，适合边缘与内网场景。</p>
+              <div class="row-meta">
+                <div class="row-tags">
+                  <span>AI</span><span>后端</span><span>本地模型</span>
+                </div>
+                <span class="row-chars js-row-chars"></span>
+              </div>
+            </div>
+            <span class="row-arrow" aria-hidden="true">›</span>
+          </a>
+          <a class="post-row reveal" href="./posts/private-repo-pages-pipeline.html" data-tags="部署,工程,CI">
+            <time datetime="2026-02-20">2026.02.20</time>
+            <div>
+              <h3>私有仓库 → 公开 Pages：一条零构建部署管线</h3>
+              <p>源码保密，站点公开：Actions + deploy key 的同步策略。</p>
+              <div class="row-meta">
+                <div class="row-tags">
+                  <span>部署</span><span>工程</span><span>CI</span>
+                </div>
+                <span class="row-chars js-row-chars"></span>
+              </div>
+            </div>
+            <span class="row-arrow" aria-hidden="true">›</span>
+          </a>
         </div>
       </div>
     </section>
@@ -75,7 +150,8 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-links">
-        <a href="./index.html">首页</a>        <a href="./blog.html">博客</a>
+        <a href="./index.html">首页</a>
+        <a href="./blog.html">博客</a>
         <a href="./resume.html">简历</a>
         <a href="https://github.com/zcx-666666-zcx" target="_blank" rel="noopener">GitHub</a>
       </div>
@@ -83,11 +159,11 @@
     </div>
   </footer>
 
-    <!-- Lucide 开源图标库（https://lucide.dev，ISC 许可） -->
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"
           integrity="sha384-hJnF5AwidE18GSWTAGHv3ByzzvfNZ1Tcx5y1UUV3WkauuMCEzBJBMSwSt/PUPXnM" crossorigin="anonymous"
           onerror="var s=document.createElement('script');s.src='https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js';s.integrity='sha384-hJnF5AwidE18GSWTAGHv3ByzzvfNZ1Tcx5y1UUV3WkauuMCEzBJBMSwSt/PUPXnM';s.crossOrigin='anonymous';s.onload=function(){if(window.lucide)window.lucide.createIcons()};document.head.appendChild(s)"></script>
   <script src="./assets/js/main.js"></script>
+  <script src="./assets/js/hud.js"></script>
   <script src="./assets/js/music.js"></script>
 </body>
 </html>

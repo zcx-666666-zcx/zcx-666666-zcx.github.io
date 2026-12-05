@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://giscus.app https://busuanzi.ibruce.info https://events.vercount.one https://cn.vercount.one https://*.goatcounter.com; style-src 'self' 'unsafe-inline' https://fonts.bunny.net; img-src 'self' data: https:; font-src 'self' data: https://fonts.bunny.net; connect-src 'self' https://busuanzi.ibruce.info https://events.vercount.one https://cn.vercount.one https://*.goatcounter.com; frame-src https://giscus.app; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="description" content="把 Cursor / Claude Code / Codex 当日常工具：重复编码交给模型，自己盯需求拆解、接口契约与结果验证。">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="张晨曦的个人网站">
+  <meta property="og:title" content="AI 编程工作流：把重复编码交出去 · 张晨曦的博客">
+  <meta property="og:description" content="把 Cursor / Claude Code / Codex 当日常工具：重复编码交给模型，自己盯需求拆解、接口契约与结果验证。">
+  <meta property="og:url" content="https://zcx-666666-zcx.github.io/posts/ai-coding-workflow.html">
+  <meta property="og:image" content="https://zcx-666666-zcx.github.io/assets/img/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>AI 编程工作流：把重复编码交出去 · 张晨曦的博客</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2305080e'/%3E%3Ccircle cx='50' cy='50' r='22' fill='%23ff6a3d'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.bunny.net">
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=syne:500,600,700,800|jetbrains-mono:400,500,600&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>try{if(localStorage.getItem('site-theme')==='light')document.documentElement.classList.add('light-mode')}catch(e){}</script>
+</head>
+<body>
+
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="scroll-rail js-scroll-rail" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="页面阅读进度"><i></i></div>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="nav-logo" href="../index.html">
+        <svg width="18" height="18" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <rect width="100" height="100" rx="22" fill="#ff6a3d"/>
+          <circle cx="50" cy="50" r="16" fill="#05080e"/>
+          <circle cx="50" cy="50" r="6" fill="#ff6a3d"/>
+        </svg>
+        Jack张
+      </a>
+      <nav class="nav-links">
+        <a href="../index.html">首页</a>
+        <a href="../blog.html" class="active">博客</a>
+        <a href="../resume.html">简历</a>
+        <a href="https://github.com/zcx-666666-zcx" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" aria-label="切换亮 / 暗色模式"><i data-lucide="sun" class="icon-sun"></i><i data-lucide="moon" class="icon-moon"></i><span class="toggle-label">主题</span></button>
+        <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container page-hero page-hero-flush">
+      <div class="post-wrap">
+        <a class="back-link" href="../blog.html">返回博客</a>
+        <div class="post-meta">
+          <time datetime="2026-04-02">2026 年 4 月 2 日</time>
+          <span class="tag">工程</span>
+          <span class="tag">AI</span>
+          <span class="tag">工作流</span>
+          <span class="post-info"><span class="js-post-chars">…</span> · <span class="js-reading-time">…</span></span>
+          <span class="post-info busuanzi-need"><i data-lucide="eye"></i><span id="busuanzi_value_page_pv">…</span> 次浏览</span>
+        </div>
+        <h1>AI 编程工作流：把重复编码交出去</h1>
+
+        <article class="post-content">
+          <p>在熵变智元实习时累计提交了 13+ PR；竞赛与个人项目里，Cursor、Claude Code、Codex 是默认工具链。结论很简单：<strong>模型擅长加速，人不该外包判断。</strong></p>
+
+          <h2>我负责的三件事</h2>
+          <ol>
+            <li><strong>拆解需求</strong>：边界、成功标准、失败路径先写清楚；</li>
+            <li><strong>设计接口</strong>：字段、状态机、幂等、鉴权，画完再生成代码；</li>
+            <li><strong>验证结果</strong>：跑通联调、看日志、对照验收清单。</li>
+          </ol>
+          <p>样板 CRUD、DTO 转换、测试骨架、文档初稿，交给模型。自己不读 diff 就合并，等于把生产事故外包出去。</p>
+
+          <h2>给模型的上下文要像工单</h2>
+          <p>有效的提示通常包含：</p>
+          <ul>
+            <li>目标文件与相关模块路径；</li>
+            <li>已有约定（命名、错误码、表结构）；</li>
+            <li>明确「不要做什么」（例如不要改无关模块）；</li>
+            <li>验收方式（接口示例、预期状态码）。</li>
+          </ul>
+          <blockquote>模糊的「帮我优化一下」会得到模糊的重构。工单越硬核，产出越可控。</blockquote>
+
+          <h2>读源码比凭空生成更重要</h2>
+          <p>企业仓库里，先让模型定位「谁在调用这段逻辑」，再改。Video DNA、云盘切片、素材推荐这类模块，上下文错了，生成得再漂亮也是错的漂亮。</p>
+
+          <h2>和硬件 / 第三方联调时</h2>
+          <p>设备端语音链路、阿里云回调文档，适合让模型先整理 API 要点与伪代码，自己再核对签名字段与超时。文档漂移时，以实际抓包与官方最新页为准，不迷信某次生成结果。</p>
+
+          <h2>风险清单</h2>
+          <ul>
+            <li>密钥与内网地址是否进了提示或提交？</li>
+            <li>生成代码是否引入了不必要的依赖？</li>
+            <li>是否只改了 happy path，漏了失败与重试？</li>
+            <li>PR 描述是否能让评审看懂「为什么」？</li>
+          </ul>
+
+          <h2>一句话原则</h2>
+          <p>AI 是加速器，不是负责人。上线了的系统，背锅的是写进 git 的那个人——所以工具链可以激进，合并键必须保守。</p>
+        </article>
+
+        <div class="post-footer">
+          <a class="arrow-link" href="../blog.html">阅读更多文章</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-links">
+        <a href="../index.html">首页</a>
+        <a href="../blog.html">博客</a>
+        <a href="../resume.html">简历</a>
+      </div>
+      <p class="footer-copy">© <span class="js-year">2026</span> Jack张 · Made on Earth, for Mars · <i data-lucide="rocket"></i> 已运行 <span class="js-run-days">…</span> 天 · <span class="footer-stats visitor-need"><i data-lucide="eye"></i><span id="busuanzi_value_site_pv">…</span> 次访问 · <span id="busuanzi_value_site_uv">…</span> 位访客</span></p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"
+          integrity="sha384-hJnF5AwidE18GSWTAGHv3ByzzvfNZ1Tcx5y1UUV3WkauuMCEzBJBMSwSt/PUPXnM" crossorigin="anonymous"
+          onerror="var s=document.createElement('script');s.src='https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js';s.integrity='sha384-hJnF5AwidE18GSWTAGHv3ByzzvfNZ1Tcx5y1UUV3WkauuMCEzBJBMSwSt/PUPXnM';s.crossOrigin='anonymous';s.onload=function(){if(window.lucide)window.lucide.createIcons()};document.head.appendChild(s)"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/hud.js"></script>
+  <script src="../assets/js/music.js"></script>
+</body>
+</html>
