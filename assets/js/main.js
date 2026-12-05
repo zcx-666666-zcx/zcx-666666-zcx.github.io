@@ -332,17 +332,41 @@ function daysSinceLaunch() {
   const minutes = Math.max(1, Math.round(chars / READ_SPEED));
   document.querySelectorAll('.js-post-chars').forEach((el) => { el.textContent = `${chars.toLocaleString()} 字`; });
   document.querySelectorAll('.js-reading-time').forEach((el) => { el.textContent = `约 ${minutes} 分钟`; });
+
+  const heads = [...content.querySelectorAll('h2')];
+  if (heads.length < 2) return;
+  const toc = document.createElement('nav');
+  toc.className = 'post-toc';
+  toc.setAttribute('aria-label', '本篇目录');
+  const label = document.createElement('p');
+  label.className = 'post-toc-label';
+  label.textContent = 'INDEX';
+  const ol = document.createElement('ol');
+  heads.forEach((head, i) => {
+    if (!head.id) head.id = 's' + (i + 1);
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = '#' + head.id;
+    a.textContent = head.textContent;
+    li.appendChild(a);
+    ol.appendChild(li);
+  });
+  toc.append(label, ol);
+  content.parentNode.insertBefore(toc, content);
 })();
 
 // 文章页：较新 / 较旧。顺序与博客列表一致，新的在前。
+// 挂到 window，命令面板和终端 latest 共用这一份。
 const POST_LOG = [
-  { path: '/posts/multi-model-gateway.html', title: '多模型网关：超时、回退与计费边界' },
-  { path: '/posts/edge-voice-pipeline.html', title: '设备端语音链路：从拾音到播报怎么联调' },
-  { path: '/posts/ai-coding-workflow.html', title: 'AI 编程工作流：把重复编码交出去' },
-  { path: '/posts/async-callback-signing.html', title: '异步回调 + 验签：Video DNA 任务流怎么拆' },
-  { path: '/posts/spring-ai-ollama-local.html', title: 'Spring AI + Ollama：把大模型留在本机' },
-  { path: '/posts/private-repo-pages-pipeline.html', title: '私有仓库 → 公开 Pages：一条零构建部署管线' },
+  { path: '/posts/conveyor-sort-timing.html', title: '传送带分拣：检测和舵机不要挤在同一拍', hint: '视觉 / YOLO' },
+  { path: '/posts/multi-model-gateway.html', title: '多模型网关：超时、回退与计费边界', hint: '网关' },
+  { path: '/posts/edge-voice-pipeline.html', title: '设备端语音链路：从拾音到播报怎么联调', hint: '语音 / 边缘' },
+  { path: '/posts/ai-coding-workflow.html', title: 'AI 编程工作流：把重复编码交出去', hint: '工作流' },
+  { path: '/posts/async-callback-signing.html', title: '异步回调 + 验签：Video DNA 任务流怎么拆', hint: '验签 / 异步' },
+  { path: '/posts/spring-ai-ollama-local.html', title: 'Spring AI + Ollama：把大模型留在本机', hint: 'Ollama' },
+  { path: '/posts/private-repo-pages-pipeline.html', title: '私有仓库 → 公开 Pages：一条零构建部署管线', hint: 'Pages / 部署' },
 ];
+window.POST_LOG = POST_LOG;
 
 (function initPostNav() {
   const footer = document.querySelector('.post-footer');

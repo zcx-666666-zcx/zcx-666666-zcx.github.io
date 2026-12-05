@@ -162,12 +162,22 @@
     { id: 'oss',     label: '开源',           hint: '#oss',    href: page('index.html') + '#oss',  keys: 'g o' },
     { id: 'github',  label: 'GitHub 动态',    hint: '#github', href: page('index.html') + '#github', keys: 'g g' },
     { id: 'blog',    label: '博客',           hint: 'blog',    href: page('blog.html'),       keys: 'g b' },
-    { id: 'latest',  label: '最新笔记',       hint: 'gateway / 网关', href: page('posts/multi-model-gateway.html'), keys: 'g n' },
     { id: 'resume',  label: '简历',           hint: 'resume',  href: page('resume.html'),     keys: 'g r' },
     { id: 'mail',    label: '写信',           hint: 'mailto',  href: 'mailto:jimkit666666@gmail.com', keys: 'g m' },
     { id: 'gh',      label: '打开 GitHub',    hint: 'external',href: 'https://github.com/zcx-666666-zcx', keys: 'g x', external: true },
     { id: 'theme',   label: '切换亮 / 暗色',  hint: 'theme',   action: 'theme',           keys: 't' },
   ];
+
+  const notes = window.POST_LOG || [];
+  const noteCmds = notes.map((item, i) => ({
+    id: i === 0 ? 'latest' : ('note-' + i),
+    label: item.title,
+    hint: item.hint || 'note',
+    href: page(item.path.replace(/^\//, '')),
+    keys: i === 0 ? 'g n' : '',
+  }));
+  const blogAt = commands.findIndex((cmd) => cmd.id === 'blog');
+  commands.splice(blogAt + 1, 0, ...noteCmds);
 
   let active = 0;
   let filtered = commands.slice();
@@ -195,9 +205,12 @@
       const hint = document.createElement('span');
       hint.className = 'cmd-hint';
       hint.textContent = cmd.hint;
-      const kbd = document.createElement('kbd');
-      kbd.textContent = cmd.keys;
-      meta.append(hint, kbd);
+      meta.append(hint);
+      if (cmd.keys) {
+        const kbd = document.createElement('kbd');
+        kbd.textContent = cmd.keys;
+        meta.append(kbd);
+      }
       li.append(label, meta);
       li.addEventListener('mouseenter', () => { active = i; highlight(); });
       li.addEventListener('click', () => run(cmd));
@@ -460,7 +473,10 @@
       print('commands: help · clear · work · about · blog · latest · resume · github · theme · id · stack');
     },
     clear: () => { out.innerHTML = ''; },
-    latest: () => { go('posts/multi-model-gateway.html'); },
+    latest: () => {
+      const first = window.POST_LOG && window.POST_LOG[0];
+      go(first ? first.path.replace(/^\//, '') : 'blog.html');
+    },
     work: () => { go('index.html#work'); },
     about: () => { go('index.html#about'); },
     blog: () => { go('blog.html'); },

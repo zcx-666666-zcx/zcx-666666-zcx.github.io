@@ -1164,6 +1164,33 @@ html.light-mode .gh-legend i { background: rgba(28, 42, 88, 0.1); }
 }
 .post-content ul,
 .post-content ol { margin: 0 0 22px 22px; }
+.post-content h2 { scroll-margin-top: calc(var(--nav-height) + 18px); }
+.post-toc {
+  margin: -12px 0 36px;
+  padding: 14px 16px 10px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.02);
+}
+.post-toc-label {
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--accent-hi);
+}
+.post-toc ol {
+  margin: 0;
+  padding-left: 1.15em;
+}
+.post-toc li { margin: 3px 0; }
+.post-toc a {
+  color: var(--text-2);
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+.post-toc a:hover { color: var(--accent-hi); }
+html.light-mode .post-toc { background: var(--surface-1); }
 .post-content ul li { color: var(--text-2); margin-bottom: 10px; list-style: disc; }
 .post-content ol li { color: var(--text-2); margin-bottom: 10px; list-style: decimal; }
 .post-content code {
