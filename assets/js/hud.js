@@ -393,7 +393,7 @@
 
   const commands = {
     help: () => {
-      print('commands: help · clear · work · about · blog · resume · github · theme · whoami · stack');
+      print('commands: help · clear · work · about · blog · resume · github · theme · id · stack');
     },
     clear: () => { out.innerHTML = ''; },
     work: () => { go('index.html#work'); },
@@ -402,7 +402,7 @@
     resume: () => { go('resume.html'); },
     github: () => { window.open('https://github.com/zcx-666666-zcx', '_blank', 'noopener'); },
     theme: () => { document.querySelector('.theme-toggle')?.click(); print('theme toggled', 'boot-ok'); },
-    whoami: () => { print('Jack张 · AI / fullstack · ZZULI 2028', 'boot-ok'); },
+    id: () => { print('Jack张 · AI / fullstack · ZZULI 2028', 'boot-ok'); },
     stack: () => { print('Java · Python · Spring AI · Ollama · React · Nginx'); },
   };
 

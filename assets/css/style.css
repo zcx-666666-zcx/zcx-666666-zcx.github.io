@@ -2503,6 +2503,21 @@ html.light-mode .scroll-rail i {
   background: linear-gradient(90deg, var(--accent), #2f6fbf);
 }
 html.light-mode .scanlines { opacity: 0.02; mix-blend-mode: multiply; }
+html.light-mode .proto-tag,
+html.light-mode .stack-row,
+html.light-mode .schematic,
+html.light-mode .contact-term,
+html.light-mode .notfound-term {
+  background: #fff;
+}
+html.light-mode .telemetry-chip .dot,
+html.light-mode .proto-tag i {
+  box-shadow: 0 0 6px rgba(13, 143, 127, 0.45);
+}
+html.light-mode .cmd-item.is-active,
+html.light-mode .cmd-item:hover { background: rgba(232, 90, 43, 0.1); }
+html.light-mode .starfield-canvas { opacity: 0.45; }
+html.light-mode .term-prompt { color: var(--accent); }
 
 /* ---------- 响应式 ---------- */
 @media (max-width: 960px) {
