@@ -108,6 +108,12 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
   function apply(light) {
     root.classList.toggle('light-mode', light);
     if (btn) btn.setAttribute('aria-label', light ? '切换至暗色模式' : '切换至亮色模式');
+    // 同步浏览器 UI 主题色（地址栏等）
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.remove());
+    const meta = document.createElement('meta');
+    meta.name = 'theme-color';
+    meta.content = light ? '#eef2f7' : '#05080e';
+    document.head.appendChild(meta);
     syncGiscus(light);
   }
 

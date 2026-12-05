@@ -1076,7 +1076,8 @@ html.light-mode .gh-legend i { background: rgba(28, 42, 88, 0.1); }
 .footer-links a:hover { color: var(--text); }
 .footer-copy { font-size: var(--fs-small); color: var(--text-3); }
 .footer-hotkey {
-  margin-top: 14px;
+  margin-top: 18px;
+  width: 100%;
   font-family: var(--font-mono);
   font-size: 11.5px;
   color: var(--text-3);
