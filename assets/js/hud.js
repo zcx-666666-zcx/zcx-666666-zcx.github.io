@@ -58,19 +58,29 @@
 
 (function initHeroParallax() {
   const signal = document.querySelector('.hero-signal');
+  const depth = document.querySelector('.signal-depth');
   if (!signal || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (window.matchMedia('(max-width: 720px)').matches) return;
   let raf = 0;
   let tx = 0;
   let ty = 0;
+  let rx = 18;
+  let rz = -8;
   const onMove = (e) => {
     const cx = window.innerWidth * 0.5;
     const cy = window.innerHeight * 0.5;
-    tx = ((e.clientX - cx) / cx) * 10;
-    ty = ((e.clientY - cy) / cy) * 8;
+    const nx = (e.clientX - cx) / cx;
+    const ny = (e.clientY - cy) / cy;
+    tx = nx * 14;
+    ty = ny * 10;
+    rx = 18 + ny * -6;
+    rz = -8 + nx * 4;
     if (!raf) {
       raf = requestAnimationFrame(() => {
-        signal.style.transform = `translateY(-50%) rotate(-6deg) translate3d(${tx}px, ${ty}px, 0)`;
+        signal.style.transform = `translateY(-50%) translate3d(${tx}px, ${ty}px, 0)`;
+        if (depth) {
+          depth.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg)`;
+        }
         raf = 0;
       });
     }

@@ -112,50 +112,97 @@
         <div class="hero-glow hero-glow--c"></div>
         <div class="hero-grid"></div>
         <div class="hero-signal">
-          <svg class="hero-signal-svg" viewBox="0 0 520 520" fill="none">
-            <defs>
-              <linearGradient id="ringGradA" x1="40" y1="20" x2="480" y2="500" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#ff8f66" stop-opacity="0.05"/>
-                <stop offset="22%" stop-color="#ff6a3d" stop-opacity="1"/>
-                <stop offset="55%" stop-color="#ff8f66" stop-opacity="0.35"/>
-                <stop offset="78%" stop-color="#5aa7ff" stop-opacity="0.9"/>
-                <stop offset="100%" stop-color="#5aa7ff" stop-opacity="0.05"/>
-              </linearGradient>
-              <linearGradient id="ringGradB" x1="460" y1="60" x2="80" y2="460" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#5aa7ff" stop-opacity="0.05"/>
-                <stop offset="30%" stop-color="#5aa7ff" stop-opacity="0.95"/>
-                <stop offset="68%" stop-color="#ff6a3d" stop-opacity="0.55"/>
-                <stop offset="100%" stop-color="#ff6a3d" stop-opacity="0.05"/>
-              </linearGradient>
-              <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#ff6a3d" stop-opacity="0.5"/>
-                <stop offset="42%" stop-color="#ff6a3d" stop-opacity="0.12"/>
-                <stop offset="100%" stop-color="#ff6a3d" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <circle cx="260" cy="260" r="118" fill="url(#coreGlow)" class="signal-haze"/>
-            <circle cx="260" cy="260" r="198" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
-            <circle cx="260" cy="260" r="142" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
-            <circle cx="260" cy="260" r="86" stroke="rgba(255,143,102,0.12)" stroke-width="1"/>
-            <g class="signal-spin signal-spin--slow">
-              <circle cx="260" cy="260" r="198" stroke="url(#ringGradA)" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="150 520"/>
-            </g>
-            <g class="signal-spin signal-spin--mid">
-              <circle cx="260" cy="260" r="142" stroke="url(#ringGradB)" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="110 380"/>
-            </g>
-            <g class="signal-spin signal-spin--fast">
-              <circle cx="260" cy="260" r="86" stroke="rgba(255,143,102,0.55)" stroke-width="1.15" stroke-dasharray="4 12" stroke-linecap="round"/>
-            </g>
-            <g class="signal-spin signal-spin--ticks" stroke="rgba(244,239,230,0.28)" stroke-width="1.6" stroke-linecap="round">
-              <path d="M260 48v18M260 454v-18M48 260h18M454 260h-18"/>
-              <path d="M112 112l12 12M396 396l12 12M396 112l-12 12M112 396l-12 12" stroke-width="1.25" stroke="rgba(90,167,255,0.35)"/>
-            </g>
-            <circle class="signal-core-ring" cx="260" cy="260" r="18" stroke="rgba(255,106,61,0.4)" stroke-width="1"/>
-            <circle class="signal-core" cx="260" cy="260" r="6.5" fill="#ff6a3d"/>
-          </svg>
+          <div class="signal-depth" aria-hidden="true">
+            <svg class="hero-signal-svg" viewBox="0 0 560 560" fill="none">
+              <defs>
+                <linearGradient id="ringGradA" x1="40" y1="20" x2="520" y2="540" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ff8f66" stop-opacity="0"/>
+                  <stop offset="18%" stop-color="#ff6a3d" stop-opacity="1"/>
+                  <stop offset="48%" stop-color="#ff8f66" stop-opacity="0.28"/>
+                  <stop offset="72%" stop-color="#6eb0ff" stop-opacity="0.95"/>
+                  <stop offset="100%" stop-color="#6eb0ff" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="ringGradB" x1="500" y1="60" x2="60" y2="500" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#6eb0ff" stop-opacity="0"/>
+                  <stop offset="28%" stop-color="#6eb0ff" stop-opacity="1"/>
+                  <stop offset="62%" stop-color="#ff6a3d" stop-opacity="0.55"/>
+                  <stop offset="100%" stop-color="#ff6a3d" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="ringGradC" x1="80" y1="480" x2="480" y2="80" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#4de6d4" stop-opacity="0"/>
+                  <stop offset="35%" stop-color="#4de6d4" stop-opacity="0.85"/>
+                  <stop offset="70%" stop-color="#ff8f66" stop-opacity="0.45"/>
+                  <stop offset="100%" stop-color="#ff8f66" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="sweepGrad" x1="280" y1="280" x2="520" y2="120" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ff6a3d" stop-opacity="0"/>
+                  <stop offset="55%" stop-color="#ff6a3d" stop-opacity="0.12"/>
+                  <stop offset="100%" stop-color="#ff8f66" stop-opacity="0.42"/>
+                </linearGradient>
+                <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ff6a3d" stop-opacity="0.62"/>
+                  <stop offset="28%" stop-color="#ff6a3d" stop-opacity="0.22"/>
+                  <stop offset="58%" stop-color="#ff8f66" stop-opacity="0.08"/>
+                  <stop offset="100%" stop-color="#ff6a3d" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="coreGlowSoft" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ff8f66" stop-opacity="0.18"/>
+                  <stop offset="45%" stop-color="#6eb0ff" stop-opacity="0.06"/>
+                  <stop offset="100%" stop-color="#6eb0ff" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <!-- 景深：外晕 + 倾斜投影椭圆 -->
+              <ellipse class="signal-plane" cx="280" cy="292" rx="248" ry="86" stroke="rgba(110,176,255,0.1)" stroke-width="1" fill="url(#coreGlowSoft)"/>
+              <circle cx="280" cy="280" r="168" fill="url(#coreGlow)" class="signal-haze"/>
+              <circle cx="280" cy="280" r="92" fill="url(#coreGlow)" class="signal-haze signal-haze--inner" opacity="0.55"/>
+
+              <!-- 静态轨道底线 -->
+              <circle cx="280" cy="280" r="236" stroke="rgba(255,255,255,0.045)" stroke-width="1"/>
+              <circle cx="280" cy="280" r="188" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+              <circle cx="280" cy="280" r="138" stroke="rgba(255,255,255,0.055)" stroke-width="1"/>
+              <circle cx="280" cy="280" r="88" stroke="rgba(255,143,102,0.14)" stroke-width="1"/>
+              <circle cx="280" cy="280" r="48" stroke="rgba(255,106,61,0.16)" stroke-width="1" stroke-dasharray="2 8"/>
+
+              <!-- 旋转弧段 / 刻度 / 扫描 -->
+              <g class="signal-spin signal-spin--outer">
+                <circle cx="280" cy="280" r="236" stroke="url(#ringGradC)" stroke-width="1.35" stroke-linecap="round" stroke-dasharray="96 620"/>
+                <circle cx="280" cy="280" r="236" stroke="rgba(255,255,255,0.14)" stroke-width="1" stroke-linecap="round" stroke-dasharray="2 18" stroke-dashoffset="40"/>
+              </g>
+              <g class="signal-spin signal-spin--slow">
+                <circle cx="280" cy="280" r="188" stroke="url(#ringGradA)" stroke-width="1.85" stroke-linecap="round" stroke-dasharray="168 560"/>
+                <path d="M280 52v14M280 494v-14M52 280h14M494 280h-14" stroke="rgba(244,247,251,0.38)" stroke-width="1.7" stroke-linecap="round"/>
+                <path d="M130 130l10 10M430 430l10 10M430 130l-10 10M130 430l-10 10" stroke="rgba(110,176,255,0.42)" stroke-width="1.35" stroke-linecap="round"/>
+              </g>
+              <g class="signal-spin signal-spin--mid">
+                <circle cx="280" cy="280" r="138" stroke="url(#ringGradB)" stroke-width="1.55" stroke-linecap="round" stroke-dasharray="120 420"/>
+                <circle cx="280" cy="280" r="138" stroke="rgba(110,176,255,0.22)" stroke-width="1" stroke-dasharray="3 22" stroke-linecap="round"/>
+              </g>
+              <g class="signal-spin signal-spin--fast">
+                <circle cx="280" cy="280" r="88" stroke="rgba(255,143,102,0.62)" stroke-width="1.2" stroke-dasharray="5 11" stroke-linecap="round"/>
+              </g>
+              <g class="signal-spin signal-spin--sweep">
+                <path d="M280 280 L480 148 A230 230 0 0 1 508 280 Z" fill="url(#sweepGrad)" opacity="0.55"/>
+                <line x1="280" y1="280" x2="508" y2="280" stroke="rgba(255,143,102,0.35)" stroke-width="1"/>
+              </g>
+              <g class="signal-spin signal-spin--ticks" stroke="rgba(244,247,251,0.22)" stroke-width="1.4" stroke-linecap="round">
+                <path d="M280 64v10M280 486v-10M64 280h10M486 280h-10"/>
+                <path d="M160 112l7 7M400 448l7 7M400 112l-7 7M160 448l-7 7" stroke="rgba(77,230,212,0.28)" stroke-width="1.15"/>
+              </g>
+
+              <!-- 核心锁定环 -->
+              <circle class="signal-pulse-ring" cx="280" cy="280" r="28" stroke="rgba(255,106,61,0.35)" stroke-width="1"/>
+              <circle class="signal-pulse-ring signal-pulse-ring--b" cx="280" cy="280" r="28" stroke="rgba(110,176,255,0.28)" stroke-width="1"/>
+              <circle class="signal-core-ring" cx="280" cy="280" r="20" stroke="rgba(255,106,61,0.55)" stroke-width="1.15"/>
+              <circle class="signal-core-ring signal-core-ring--inner" cx="280" cy="280" r="12" stroke="rgba(255,194,173,0.35)" stroke-width="1"/>
+              <circle class="signal-core" cx="280" cy="280" r="7" fill="#ff6a3d"/>
+              <circle cx="280" cy="280" r="2.2" fill="#fff7f2" opacity="0.9"/>
+            </svg>
+          </div>
           <span class="signal-track signal-track--a"><span class="signal-dot"></span></span>
           <span class="signal-track signal-track--b"><span class="signal-dot"></span></span>
           <span class="signal-track signal-track--c"><span class="signal-dot"></span></span>
+          <span class="signal-track signal-track--d"><span class="signal-dot"></span></span>
         </div>
       </div>
       <div class="container hero-content">

@@ -444,15 +444,27 @@ main, .site-footer { position: relative; z-index: var(--z-content); }
   mask-image: radial-gradient(ellipse at 70% 35%, #000 18%, transparent 70%);
   -webkit-mask-image: radial-gradient(ellipse at 70% 35%, #000 18%, transparent 70%);
 }
-/* 右侧信号轨：SVG 渐变环 + 刻度 + 沿轨卫星 */
+/* 右侧信号轨：多层轨道 + 景深倾斜 + 扫描/卫星 */
 .hero-signal {
+  --signal-tilt-x: 18deg;
+  --signal-tilt-z: -8deg;
   position: absolute;
-  right: max(-2%, -24px);
-  top: 50%;
-  width: min(56vw, 540px);
+  right: max(-4%, -36px);
+  top: 48%;
+  width: min(62vw, 620px);
   aspect-ratio: 1;
-  transform: translateY(-50%) rotate(-6deg);
-  filter: drop-shadow(0 0 32px rgba(255, 106, 61, 0.14));
+  transform: translateY(-50%);
+  transform-style: preserve-3d;
+  perspective: 900px;
+  filter: drop-shadow(0 0 28px rgba(255, 106, 61, 0.18));
+  pointer-events: none;
+}
+.signal-depth {
+  position: absolute;
+  inset: 0;
+  transform: rotateX(var(--signal-tilt-x)) rotateZ(var(--signal-tilt-z));
+  transform-style: preserve-3d;
+  will-change: transform;
 }
 .hero-signal-svg {
   position: absolute;
@@ -462,39 +474,68 @@ main, .site-footer { position: relative; z-index: var(--z-content); }
   display: block;
   overflow: visible;
 }
+.signal-plane {
+  transform-origin: 280px 292px;
+  transform-box: view-box;
+  animation: plane-breathe 7s var(--ease-soft) infinite alternate;
+}
 .signal-spin {
-  transform-origin: 260px 260px;
+  transform-origin: 280px 280px;
   transform-box: view-box;
 }
-.signal-spin--slow { animation: ring-spin 36s linear infinite; }
-.signal-spin--mid { animation: ring-spin-rev 22s linear infinite; }
-.signal-spin--fast { animation: ring-spin 12s linear infinite; }
-.signal-spin--ticks { animation: ring-spin-rev 64s linear infinite; opacity: 0.9; }
+.signal-spin--outer { animation: ring-spin 52s linear infinite; opacity: 0.85; }
+.signal-spin--slow { animation: ring-spin 38s linear infinite; }
+.signal-spin--mid { animation: ring-spin-rev 24s linear infinite; }
+.signal-spin--fast { animation: ring-spin 11s linear infinite; }
+.signal-spin--ticks { animation: ring-spin-rev 72s linear infinite; opacity: 0.88; }
+.signal-spin--sweep { animation: ring-spin 18s linear infinite; opacity: 0.7; }
 .signal-core {
-  filter: drop-shadow(0 0 12px rgba(255, 106, 61, 0.95));
-  transform-origin: 260px 260px;
+  filter: drop-shadow(0 0 10px rgba(255, 106, 61, 0.95)) drop-shadow(0 0 28px rgba(255, 106, 61, 0.45));
+  transform-origin: 280px 280px;
   transform-box: view-box;
-  animation: core-pulse 3.2s var(--ease-soft) infinite;
+  animation: core-pulse 3.4s var(--ease-soft) infinite;
 }
 .signal-core-ring {
-  transform-origin: 260px 260px;
+  transform-origin: 280px 280px;
   transform-box: view-box;
-  animation: core-ring 3.2s var(--ease-soft) infinite;
+  animation: core-ring 3.4s var(--ease-soft) infinite;
 }
-.signal-haze { animation: haze-breathe 5.5s var(--ease-soft) infinite alternate; }
+.signal-core-ring--inner {
+  animation-duration: 2.6s;
+  animation-direction: reverse;
+}
+.signal-pulse-ring {
+  transform-origin: 280px 280px;
+  transform-box: view-box;
+  animation: pulse-wave 4.8s var(--ease-soft) infinite;
+}
+.signal-pulse-ring--b {
+  animation-delay: 2.4s;
+}
+.signal-haze { animation: haze-breathe 5.8s var(--ease-soft) infinite alternate; }
+.signal-haze--inner { animation-duration: 4.2s; animation-direction: alternate-reverse; }
 @keyframes ring-spin { to { transform: rotate(360deg); } }
 @keyframes ring-spin-rev { to { transform: rotate(-360deg); } }
 @keyframes core-pulse {
   0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.72; transform: scale(0.86); }
+  50% { opacity: 0.78; transform: scale(0.88); }
 }
 @keyframes core-ring {
-  0%, 100% { opacity: 0.7; transform: scale(1); }
-  50% { opacity: 0.2; transform: scale(1.45); }
+  0%, 100% { opacity: 0.75; transform: scale(1); }
+  50% { opacity: 0.18; transform: scale(1.55); }
+}
+@keyframes pulse-wave {
+  0% { opacity: 0.55; transform: scale(0.7); }
+  70% { opacity: 0; transform: scale(2.35); }
+  100% { opacity: 0; transform: scale(2.35); }
 }
 @keyframes haze-breathe {
-  from { opacity: 0.65; }
+  from { opacity: 0.55; }
   to { opacity: 1; }
+}
+@keyframes plane-breathe {
+  from { opacity: 0.55; }
+  to { opacity: 0.95; }
 }
 
 .signal-track {
@@ -503,48 +544,70 @@ main, .site-footer { position: relative; z-index: var(--z-content); }
   top: 50%;
   border-radius: 50%;
   animation: ring-spin 22s linear infinite;
+  transform-style: preserve-3d;
 }
 .signal-track--a {
-  width: 76.15%;
-  height: 76.15%;
-  margin: -38.075% 0 0 -38.075%;
-  animation-duration: 24s;
+  width: 67.1%;
+  height: 67.1%;
+  margin: -33.55% 0 0 -33.55%;
+  animation-duration: 26s;
 }
 .signal-track--b {
-  width: 54.6%;
-  height: 54.6%;
-  margin: -27.3% 0 0 -27.3%;
-  animation-duration: 15s;
+  width: 49.3%;
+  height: 49.3%;
+  margin: -24.65% 0 0 -24.65%;
+  animation-duration: 16s;
   animation-direction: reverse;
 }
 .signal-track--c {
-  width: 33.1%;
-  height: 33.1%;
-  margin: -16.55% 0 0 -16.55%;
-  animation-duration: 9.5s;
+  width: 31.4%;
+  height: 31.4%;
+  margin: -15.7% 0 0 -15.7%;
+  animation-duration: 10s;
+}
+.signal-track--d {
+  width: 84.3%;
+  height: 84.3%;
+  margin: -42.15% 0 0 -42.15%;
+  animation-duration: 42s;
+  animation-direction: reverse;
 }
 .signal-dot {
   position: absolute;
   top: 0;
   left: 50%;
-  width: 9px;
-  height: 9px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   background: var(--accent);
   transform: translate(-50%, -50%);
-  box-shadow: 0 0 0 3px rgba(255, 106, 61, 0.16), 0 0 18px rgba(255, 106, 61, 0.7);
+  box-shadow:
+    0 0 0 3px rgba(255, 106, 61, 0.18),
+    0 0 16px rgba(255, 106, 61, 0.7),
+    0 0 36px rgba(255, 106, 61, 0.28);
 }
 .signal-track--b .signal-dot {
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
   background: var(--sky);
-  box-shadow: 0 0 0 3px rgba(126, 182, 255, 0.16), 0 0 16px rgba(126, 182, 255, 0.75);
+  box-shadow:
+    0 0 0 3px rgba(110, 176, 255, 0.18),
+    0 0 14px rgba(110, 176, 255, 0.72),
+    0 0 28px rgba(110, 176, 255, 0.28);
 }
 .signal-track--c .signal-dot {
   width: 5px;
   height: 5px;
   background: #ffc2ad;
-  box-shadow: 0 0 12px rgba(255, 194, 173, 0.85);
+  box-shadow: 0 0 10px rgba(255, 194, 173, 0.85), 0 0 22px rgba(255, 143, 102, 0.35);
+}
+.signal-track--d .signal-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--cyan);
+  box-shadow:
+    0 0 0 2px rgba(77, 230, 212, 0.16),
+    0 0 14px rgba(77, 230, 212, 0.55);
 }
 
 .hero-content {
@@ -2753,8 +2816,24 @@ html.light-mode .hero-grid {
     linear-gradient(90deg, rgba(18, 22, 31, 0.08) 1px, transparent 1px);
 }
 html.light-mode .hero-signal {
-  filter: drop-shadow(0 0 24px rgba(232, 90, 43, 0.12));
-  opacity: 0.9;
+  filter: drop-shadow(0 0 22px rgba(232, 90, 43, 0.14));
+  opacity: 0.82;
+}
+html.light-mode .signal-dot {
+  box-shadow:
+    0 0 0 3px rgba(232, 90, 43, 0.14),
+    0 0 14px rgba(232, 90, 43, 0.45);
+}
+html.light-mode .signal-track--b .signal-dot {
+  box-shadow:
+    0 0 0 3px rgba(47, 111, 191, 0.14),
+    0 0 12px rgba(47, 111, 191, 0.4);
+}
+html.light-mode .signal-track--d .signal-dot {
+  background: #2a9d8f;
+  box-shadow:
+    0 0 0 2px rgba(42, 157, 143, 0.14),
+    0 0 12px rgba(42, 157, 143, 0.4);
 }
 html.light-mode .btn-ghost {
   background:
@@ -2883,7 +2962,12 @@ html.light-mode .term-prompt { color: var(--accent); }
   .gh-calendar { grid-template-rows: repeat(7, 9px); grid-auto-columns: 9px; gap: 2.5px; }
   .skill-groups { grid-template-columns: 1fr; }
   .skill-group:first-child { grid-column: auto; }
-  .hero-signal { opacity: 0.85; right: -8%; width: min(52vw, 420px); }
+  .hero-signal {
+    opacity: 0.78;
+    right: -10%;
+    width: min(58vw, 460px);
+    --signal-tilt-x: 14deg;
+  }
 }
 
 @media (max-width: 720px) {
@@ -2941,7 +3025,20 @@ html.light-mode .term-prompt { color: var(--accent); }
     padding-top: calc(var(--nav-offset) + var(--nav-height) + 88px);
   }
   .hero-sub { font-size: 16px; }
-  .hero-signal { display: none; }
+  /* 移动端保留弱化轨道：右上角、低透明度，不挡品牌标题 */
+  .hero-signal {
+    display: block;
+    top: 72px;
+    right: -30%;
+    width: min(78vw, 300px);
+    opacity: 0.34;
+    --signal-tilt-x: 10deg;
+    --signal-tilt-z: -4deg;
+    transform: none;
+    filter: drop-shadow(0 0 16px rgba(255, 106, 61, 0.1));
+  }
+  .signal-spin--sweep,
+  .signal-track--d { display: none; }
   .repo-row { grid-template-columns: 1fr; gap: 6px; padding: 20px 16px; }
   .repo-meta { margin-top: 4px; }
   .resume-contacts { flex-direction: column; gap: 8px; }
@@ -2991,7 +3088,9 @@ html.light-mode .term-prompt { color: var(--accent); }
   .signal-spin,
   .signal-core,
   .signal-core-ring,
+  .signal-pulse-ring,
   .signal-haze,
+  .signal-plane,
   .signal-track,
   .hero .reveal { animation: none !important; }
   .skeleton::after { animation: none; }
