@@ -3,8 +3,8 @@
    1. 首屏遥测启动序列
    2. Ctrl/⌘ + K 命令面板
    3. 滚动进度轨
-   4. Hero 信号环视差
-   5. 区块序号入场
+   4. 技术栈进度条
+   5. 交互终端
    ============================================================ */
 
 (function initHudBoot() {
@@ -56,37 +56,7 @@
   update();
 })();
 
-(function initHeroParallax() {
-  const signal = document.querySelector('.hero-signal');
-  const depth = document.querySelector('.signal-depth');
-  if (!signal || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if (window.matchMedia('(max-width: 720px)').matches) return;
-  let raf = 0;
-  let tx = 0;
-  let ty = 0;
-  let rx = 18;
-  let rz = -8;
-  const onMove = (e) => {
-    const cx = window.innerWidth * 0.5;
-    const cy = window.innerHeight * 0.5;
-    const nx = (e.clientX - cx) / cx;
-    const ny = (e.clientY - cy) / cy;
-    tx = nx * 14;
-    ty = ny * 10;
-    rx = 18 + ny * -6;
-    rz = -8 + nx * 4;
-    if (!raf) {
-      raf = requestAnimationFrame(() => {
-        signal.style.transform = `translateY(-50%) translate3d(${tx}px, ${ty}px, 0)`;
-        if (depth) {
-          depth.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg)`;
-        }
-        raf = 0;
-      });
-    }
-  };
-  window.addEventListener('mousemove', onMove, { passive: true });
-})();
+
 
 (function initCommandPalette() {
   // 文章页不重复贴面板标记，这里补上，保证阅读时 Ctrl/⌘ K 与 g+字母仍可用
@@ -317,6 +287,7 @@
     const meta = e.metaKey || e.ctrlKey;
     if (meta && e.key.toLowerCase() === 'k') {
       e.preventDefault();
+      document.querySelector('dialog[open]')?.close();
       if (isOpen()) close();
       else open();
       return;
@@ -351,20 +322,7 @@
   });
 })();
 
-(function initUptimeChip() {
-  const el = document.querySelector('.js-uptime');
-  if (!el) return;
-  const launch = new Date('2026-08-30T00:00:00');
-  const tick = () => {
-    const ms = Date.now() - launch.getTime();
-    const days = Math.max(0, Math.floor(ms / 86400000));
-    const hours = Math.floor((ms % 86400000) / 3600000);
-    const mins = Math.floor((ms % 3600000) / 60000);
-    el.textContent = `${days}d ${String(hours).padStart(2, '0')}h ${String(mins).padStart(2, '0')}m`;
-  };
-  tick();
-  setInterval(tick, 30000);
-})();
+
 
 (function initStackBars() {
   const bars = document.querySelectorAll('.js-stack-bar');
@@ -380,80 +338,6 @@
     });
   }, { threshold: 0.4 });
   bars.forEach((b) => io.observe(b));
-})();
-
-/* 首屏星场：轻量 canvas，尊重省电与 reduced-motion */
-(function initStarfield() {
-  const host = document.querySelector('.js-starfield');
-  if (!host) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if (window.matchMedia('(prefers-reduced-data: reduce)').matches) return;
-
-  const canvas = document.createElement('canvas');
-  canvas.className = 'starfield-canvas';
-  canvas.setAttribute('aria-hidden', 'true');
-  host.appendChild(canvas);
-  const ctx = canvas.getContext('2d', { alpha: true });
-  if (!ctx) return;
-
-  let stars = [];
-  let w = 0;
-  let h = 0;
-  let raf = 0;
-  let running = true;
-
-  function resize() {
-    const rect = host.getBoundingClientRect();
-    w = Math.max(1, Math.floor(rect.width));
-    h = Math.max(1, Math.floor(rect.height));
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.floor(w * dpr);
-    canvas.height = Math.floor(h * dpr);
-    canvas.style.width = w + 'px';
-    canvas.style.height = h + 'px';
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const count = Math.min(120, Math.floor((w * h) / 14000));
-    stars = Array.from({ length: count }, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      r: Math.random() * 1.4 + 0.2,
-      a: Math.random() * 0.55 + 0.15,
-      s: Math.random() * 0.25 + 0.05,
-      tw: Math.random() * Math.PI * 2,
-    }));
-  }
-
-  function frame() {
-    if (!running) return;
-    ctx.clearRect(0, 0, w, h);
-    const light = document.documentElement.classList.contains('light-mode');
-    stars.forEach((st) => {
-      st.tw += 0.02;
-      st.y -= st.s;
-      if (st.y < -2) { st.y = h + 2; st.x = Math.random() * w; }
-      const alpha = st.a * (0.65 + 0.35 * Math.sin(st.tw));
-      ctx.beginPath();
-      ctx.fillStyle = light
-        ? `rgba(80, 100, 140, ${alpha * 0.55})`
-        : `rgba(238, 242, 247, ${alpha})`;
-      ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
-      ctx.fill();
-    });
-    raf = requestAnimationFrame(frame);
-  }
-
-  resize();
-  window.addEventListener('resize', resize, { passive: true });
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-      running = false;
-      cancelAnimationFrame(raf);
-    } else if (!running) {
-      running = true;
-      raf = requestAnimationFrame(frame);
-    }
-  });
-  raf = requestAnimationFrame(frame);
 })();
 
 /* 可交互迷你终端：在启动日志下输入 help / work / blog… */
