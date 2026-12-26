@@ -52,6 +52,7 @@ import { makeAtlas, places } from './mars-atlas.js';
   }
   function render(now) {
     view.r = baseRadius * view.zoom;
+    view.destination = flight?.destination;
     const m = matrix(orientation);
     if (view.full) atlas.render(m, view);
     return surface.draw(m, view, now);
@@ -123,6 +124,7 @@ import { makeAtlas, places } from './mars-atlas.js';
       flight = {
         from:orientation, to:dot < 0 ? to.map(v => -v) : to, z0:view.zoom, z1:zoom,
         start:performance.now(), duration:wheel ? 158 : view.full ? 740 : 580, wheel,
+        destination:wheel ? null : {m:matrix(to), zoom},
         pullback:wheel ? 0 : clamp((1-Math.abs(dot))*2.2,0,.94)
       };
     }

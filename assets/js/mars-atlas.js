@@ -153,7 +153,8 @@ export function makeAtlas(fly, wake) {
       const space = Math.max(sx, w-sx) - width - 10;
       const offset = focused ? Math.max(22, Math.min(52, space)) : 18;
       const yLabel = sy - (focused ? 52 : 0);
-      for (const left of [sx < cx-2, sx >= cx-2]) {
+      const preferLeft = focused ? sx > w-width-offset-10 : sx < cx-2;
+      for (const left of [preferLeft, !preferLeft]) {
         const start = left ? sx-width-offset : sx+offset;
         const lo = Math.min(start, sx-8), hi = Math.max(start+width, sx+8);
         if (lo < 8 || hi > w-8 || used.some(b => sy+43>b.yLabel && yLabel-43<b.sy && b.hi+12>lo && b.lo-12<hi)) continue;

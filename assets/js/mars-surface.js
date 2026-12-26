@@ -1,6 +1,7 @@
 // 经纬图采用东经为正，0° 经线居中，北极在上。高清图只在漫游时按需加载。
-export async function loadMap(name) {
+export async function loadMap(name, priority = 'auto') {
   const image = new Image();
+  image.fetchPriority = priority;
   image.src = './assets/img/mars-' + name + '.webp';
   await image.decode();
   return image;
@@ -157,7 +158,7 @@ export function makeSurface(canvas, gl, color, height, wake) {
     let fineRelief = null, pending = null;
     const layer = tileLayer(limit, image => texture(2, image), tex => gl.deleteTexture(tex), wake, () => {
       if (!largeMap || pending) return;
-      const request = pending = loadMap('relief');
+      const request = pending = loadMap('relief', 'low');
       request.then(image => {
         if (pending !== request || gl.isContextLost()) return;
         fineRelief = texture(1, image);
@@ -185,8 +186,9 @@ export function makeSurface(canvas, gl, color, height, wake) {
       gl.drawElements(gl.TRIANGLES, indices.length, gl.UNSIGNED_SHORT, 0);
       if (!full) return false;
 
-      // 等相机停稳再请求图块。缩放时仅扩大投影，不创建八倍大的画布。
+      // 缩放时只改变投影范围，画布尺寸不随放大倍数增加。
       const ready = layer.update(m, view);
+      if (zoom <= 1.35) return false;
       let fading = false;
       gl.activeTexture(gl.TEXTURE2);
       const blend = Math.min(1, (zoom - 1.35) / .45);
@@ -213,16 +215,17 @@ export function makeSurface(canvas, gl, color, height, wake) {
 function tileLayer(limit, upload, discard, wake, onDetail) {
   const cache = new Map(), inflight = new Set(), failed = new Set();
   const ready = Array(128);
+  const parallel = navigator.connection?.saveData ? 2 : 4;
   let wanted = [], timer = 0;
   function fetchVisible() {
     timer = 0;
     if (!wanted.length) return;
     onDetail?.();
     for (const key of wanted) {
-      if (inflight.size >= 3) break;
+      if (inflight.size >= parallel) break;
       if (inflight.has(key) || cache.has(key) || failed.has(key)) continue;
       inflight.add(key);
-      loadMap('tiles/' + key).then(image => {
+      loadMap('tiles/' + key, key === wanted[0] ? 'high' : 'auto').then(image => {
         if (!wanted.includes(key)) return;
         if (cache.size >= limit) {
           const victim = [...cache.keys()].find(id => !wanted.includes(id));
@@ -241,13 +244,17 @@ function tileLayer(limit, upload, discard, wake, onDetail) {
     }
   }
   function update(m, view) {
-    const keys = view.zoom > 1.35 ? visibleTiles(m, view, limit) : [];
+    // 选地名时立刻按终点视角请求，沿途不下载。自由拖动时等待视角稳定。
+    const target = view.destination;
+    const camera = target ? {...view, r:view.r*target.zoom/view.zoom, zoom:target.zoom} : view;
+    const keys = camera.zoom > 1.35 ? visibleTiles(target?.m ?? m, camera, limit) : [];
     if (keys.join() !== wanted.join()) {
       clearTimeout(timer);
+      for (const id of failed) if (!keys.includes(id)) failed.delete(id);
       wanted = keys;
       ready.fill(null);
       for (const id of keys) ready[id] = cache.get(id);
-      timer = keys.length ? setTimeout(fetchVisible, 130) : 0;
+      timer = keys.length ? setTimeout(fetchVisible, target ? 0 : 130) : 0;
     }
     return ready;
   }
@@ -266,6 +273,10 @@ function tileLayer(limit, upload, discard, wake, onDetail) {
 // 从屏幕反投影到火星局部坐标。取样覆盖画面中心、边缘和极区，优先下载中心位置。
 function visibleTiles(m, {w,h,cx,cy,r}, limit) {
   const scores = new Map();
+  // 偶数网格不一定穿过视口中心，先保证中心所在的图块排在第一位。
+  const midX = Math.floor(8 + Math.atan2(m[2],m[8])*8/Math.PI) & 15;
+  const midY = Math.min(7, Math.floor(4 - Math.asin(Math.min(1,Math.max(-1,m[5])))*8/Math.PI));
+  scores.set(midY*16 + midX, -1);
   for (let j = 0; j <= 12; j++) {
     const y = (cy - h*j/12)/r;
     for (let i = 0; i <= 18; i++) {
@@ -325,7 +336,7 @@ function softwareRenderer(canvas, image, wake) {
       const lat = Math.asin(clamp(m[3]*x+m[4]*y+m[5]*z, -1, 1));
       const col = 8 + lon*8/pi, row = 4 - lat*8/pi;
       const ix = Math.min(15, Math.floor(col)), iy = Math.min(7, Math.floor(row));
-      const tile = ready?.[iy*16 + ix];
+      const tile = view.zoom > 1.35 && ready?.[iy*16 + ix];
       const data = tile ? tile.data : texture;
       const stride = tile ? 1024 : 2048;
       const u = tile ? 7.5 + (col-ix)*1008 : col*128 - .5;
