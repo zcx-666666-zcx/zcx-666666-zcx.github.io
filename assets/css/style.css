@@ -2051,28 +2051,22 @@ html.light-mode .term-prompt { color: var(--accent); }
     background:radial-gradient(ellipse at 76% 38%,#293f61 0%,#101e34 36%,#060b14 77%)
   }
   .landing::before {
-    content:"";position:absolute;inset:0;z-index:-1;background:url(../img/stars.png) center/1200px auto;
+    content:"";position:absolute;inset:0;z-index:0;background:url(../img/stars.png) center/1200px auto;
     mask-image:linear-gradient(to right,#0008,#0005 29%,black 63%)
   }
   .light-mode .landing {background:radial-gradient(ellipse at 73% 44%,#bacde7,#eaf1fa 70%)}
   .light-mode .landing::before {filter:invert(1);opacity:.44}
-  .horizon {position:relative;display:flex;align-items:center;min-height:clamp(620px,82svh,860px);padding-block:125px 60px}
-  .planet {position:absolute;z-index:-1;width:min(51%, calc(34% + 14vw - 21px));left:47%;top:53%;aspect-ratio:1;transform:translateY(-50%);color:#bacce3}
+  .horizon {position:relative;z-index:1;display:flex;align-items:center;min-height:clamp(620px,82svh,860px);padding-block:125px 60px}
+  .planet {position:absolute;z-index:0;width:min(51%, calc(34% + 14vw - 21px));left:47%;top:53%;aspect-ratio:1;transform:translateY(-50%);color:#bacce3}
   .light-mode .planet {color:#253c58}
   .light-mode .planet use {filter:drop-shadow(0 3px 4px #30487366)}
   .light-mode #crystal stop:first-child {stop-color:#24476e;stop-opacity:.2}
-  .planet svg {position:absolute;inset:0;width:100%;overflow:visible}
+  .planet > svg {position:absolute;inset:0;width:100%;overflow:visible}
   .globe {
-    position:absolute;inset:13%;border-radius:50%;overflow:hidden;background:#080e19;
+    position:absolute;inset:13%;border-radius:50%;
     box-shadow:-3px -2px 6px #ffab7677,-12px -7px 45px #fd713331,-45px -26px 100px #fa5e1717
   }
-  .globe img {width:101%;max-width:none;height:101%;margin:-.5%;transform:rotate(-17deg);filter:contrast(1.22) saturate(1.55) hue-rotate(-22deg)}
-  .globe::after {
-    content:"";position:absolute;inset:-1%;border-radius:50%;
-    background:radial-gradient(circle at 1% 18%,transparent 15%,#6b1c0926 37%,#1b1014c9 61%,#080e19fa 78%),
-      radial-gradient(closest-side,transparent 91%,#ff9b5555 97%,#ffdfb6 99%);
-    box-shadow:inset 15px 10px 30px #ff8a4555,inset -8px -7px 16px #070d18
-  }
+  .globe img,#mars {position:absolute;left:-1%;top:-1%;width:102%;max-width:none;height:102%;border-radius:50%}
   .beacon {filter:drop-shadow(0 0 6px #ff6024)}
   .specialty {display:flex;align-items:center;gap:12px;color:var(--accent-hi);font-weight:600;font-size:16px;letter-spacing:.06em}
   .specialty::before {content:"";width:34px;height:2px;background:currentColor}
@@ -2479,12 +2473,39 @@ body:has(dialog[open]) { overflow:hidden }
 
 /* 天球背景和沉浸观星 */
 #sky, #sky canvas {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.landing #sky {z-index:-2}
 .landing.sky-ready::before {display:none}
 .landing.sky-ready {touch-action:pan-y pinch-zoom}
-.landing .planet {pointer-events:none}
+.landing .planet {pointer-events:none;user-select:none}
+.landing .bio {position:relative}
+.globe.interactive img {display:none}
+#mars {
+  pointer-events:auto;touch-action:pinch-zoom;cursor:grab;-webkit-touch-callout:none
+}
+#mars:active {cursor:grabbing}
+#mars:focus-visible {outline:2px solid var(--accent-hi);outline-offset:4px}
+.mars-label {
+  position:absolute;left:75.33%;top:79.17%;width:max(12%,60px);border-top:1px solid;
+  text-align:center;white-space:nowrap;font-size:12px;line-height:1.5
+}
+.mars-label > span:first-child {
+  position:absolute;left:0;width:100%;bottom:calc(100% + 5px);
+  font:500 clamp(10px,1vw,14px) Consolas,monospace;letter-spacing:.19em
+}
+.mars-hint {display:none;padding-top:5px}
+.globe.interactive ~ .mars-label #mars-reset[hidden] + .mars-hint {display:block}
+#mars-reset:not([hidden]) {
+  display:flex;align-items:center;justify-content:center;gap:5px;pointer-events:auto;cursor:pointer;
+  width:100%;height:44px;margin-top:-8px;background:none;border:none;color:inherit;font:inherit
+}
+#mars-reset .lucide {width:14px;height:14px}
+#mars-reset:hover {color:var(--accent-hi)}
+@media (max-width:720px) {
+  .mars-label {font-size:11px;width:54px}
+  .mars-label > span:first-child {bottom:calc(100% + 3px)}
+}
+
 .landing #sky {
-  mask-image:linear-gradient(105deg,#000a,#0006 27%,#000 53%);
+  z-index:0;mask-image:linear-gradient(105deg,#000a,#0006 27%,#000 53%);
 }
 .light-mode .landing #galaxy {opacity:.38;mix-blend-mode:screen}
 .light-mode .landing #stars {opacity:.78}

@@ -7,6 +7,27 @@
   "page": "https://commons.wikimedia.org/wiki/File:Mars_Valles_Marineris.jpeg"
  },
  {
+  "file": "assets/img/mars-viking.webp",
+  "title": "Mars Viking Colorized Global Mosaic 232m (MDIM 2.1)",
+  "creator": "NASA Ames / USGS Astrogeology Science Center",
+  "license": "Public domain",
+  "page": "https://astrogeology.usgs.gov/search/map/mars_viking_colorized_global_mosaic_232m",
+  "source": "Mars_Viking_MDIM21_ClrMosaic_1km.jpg, first padding column removed, resampled to 2048 × 1024, WebP"
+ },
+ {
+  "file": "assets/img/mars-mola.webp",
+  "title": "Mars Global Surveyor MOLA Mission Experiment Gridded Data Record, topography, 16 pixels/degree",
+  "creator": "David E. Smith and the MGS MOLA team, NASA Goddard Space Flight Center",
+  "page": "https://pds-geosciences.wustl.edu/missions/mgs/megdr.html",
+  "source": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg016/megt90n000eb.img",
+  "processing": "MGS-M-MOLA-5-MEGDR-L3-V1.0, MEGT90N000EB.IMG, signed 16-bit big-endian meters. Longitude shifted from 0…360° to −180…180°, north up. Approximate meters = normalized red × 30500 − 8500. Resampled to 2048 × 1024, WebP for display only."
+ },
+ {
+  "file": "assets/img/mars-poster.webp",
+  "title": "水手谷视角的火星模型首帧",
+  "source": "WebGL render from assets/js/mars.js, mars-viking.webp and mars-mola.webp"
+ },
+ {
   "file": "assets/img/rollers.webp",
   "title": "工业滚筒概念图",
   "creator": "OpenAI ImageGen"

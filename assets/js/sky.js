@@ -1,3 +1,18 @@
+// 火星与星空共用暂停开关，任一资源加载失败时另一个仍可单独使用。
+(function landingMotion() {
+  const motion = document.getElementById('sky-motion');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  function setMotion(stop) {
+    motion.classList.toggle('still',stop);
+    motion.title = stop ? '播放星空和火星自转' : '暂停星空和火星自转';
+    motion.setAttribute('aria-label',motion.title);
+    motion.dispatchEvent(new Event('change'));
+  }
+  motion.onclick = () => setMotion(!motion.classList.contains('still'));
+  reduce.addEventListener('change', event => setMotion(event.matches));
+  setMotion(reduce.matches);
+})();
+
 // 星空背景和观星模式共用一个相机。坐标系为 J2000，赤经向左增加。
 (async function skyView() {
   const get = id => document.getElementById(id);
@@ -142,7 +157,7 @@
   }
   const axes = new Float32Array(9);
   let w=1, h=1, dpr=1, focal=1, time=0, last=0, frame=0, nextMeteor=3;
-  let paused=reduce.matches, visible=true, galaxy=null, marker=null;
+  let paused=motion.classList.contains('still'), visible=true, galaxy=null, marker=null;
   let target=0, tracks=true, pulse=null, shot=null;
   const aim = {ra:0,dec:0,span:0};
   const view = {...aim};
@@ -286,7 +301,7 @@
     ctx.globalAlpha=1;
   }
 
-  // 轨道前、后两段分别处于火星照片上方和下方。
+  // 轨道前、后两段分别处于火星球体前方和后方。
   function orbit() {
     const phase=2.38-time*.105;
     const front=sin(phase)>=0;
@@ -337,6 +352,8 @@
       orbit();
     }
     paintStars(light);
+    // 首帧真正画好后才撤下静态星空，避开移动浏览器初次编译着色器时的空白。
+    if (!modal.open && !hero.classList.contains('sky-ready')) hero.classList.add('sky-ready');
     if (modal.open) drawFigure();
     else if (!paused) {
       if (time>=nextMeteor && !light) meteor(w*(.19+Math.random()*.45),h*(.18+Math.random()*.24));
@@ -349,17 +366,12 @@
     if (!frame && !document.hidden && (visible || modal.open)) frame=requestAnimationFrame(advance);
   }
   function clearPointer() {pointer.x=pointer.y=-1000;}
-  function setMotion(stop) {
-    paused=stop;
+  motion.addEventListener('change',()=>{
+    paused=motion.classList.contains('still');
     clearPointer();
     shot=null;
-    motion.classList.toggle('still',paused);
-    motion.title=paused ? '播放星空动画' : '暂停星空动画';
-    motion.setAttribute('aria-label',motion.title);
     wake();
-  }
-  motion.onclick=()=>setMotion(!paused);
-  reduce.addEventListener('change',event=>setMotion(event.matches));
+  });
   new MutationObserver(wake).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
   new IntersectionObserver(([entry])=>{
     visible=entry.isIntersecting;
@@ -495,19 +507,19 @@
 
   function point(event) {
     if (paused || modal.open) return;
-    if (event.target.closest('.bio')) {clearPointer();return;}
+    if (event.target.closest('.bio, #mars, #mars-reset')) {clearPointer();return;}
     const rect=hero.getBoundingClientRect();
     pointer.x=event.clientX-rect.left;
     pointer.y=event.clientY-rect.top;
   }
   hero.addEventListener('pointermove',point);
   hero.addEventListener('pointerdown',event=>{
-    if (event.button!==0 || event.target.closest('.bio') || paused || modal.open) return;
+    if (event.button!==0 || event.target.closest('.bio, #mars, #mars-reset') || paused || modal.open) return;
     point(event);
     pulse={x:pointer.x,y:pointer.y};
   });
   hero.addEventListener('pointerup',event=>{
-    if (pulse && !paused && !modal.open && !event.target.closest('.bio')) {
+    if (pulse && !paused && !modal.open && !event.target.closest('.bio, #mars, #mars-reset')) {
       point(event);
       if (Math.hypot(pointer.x-pulse.x,pointer.y-pulse.y)<10) meteor(pointer.x,pointer.y);
     }
@@ -518,8 +530,6 @@
   hero.addEventListener('pointerleave',leave);
   hero.addEventListener('pointercancel',leave);
   get('observe').hidden=motion.hidden=false;
-  hero.classList.add('sky-ready');
-  setMotion(paused);
   if (location.hash==='#stargaze') openSky();
   resize();
 })();

@@ -6,7 +6,7 @@
 
 ## 设计方向
 
-首页采用火星影像与玻璃星环，浮层控件沿用 Liquid Glass 风格。
+首页采用可旋转的三维火星与玻璃星环，浮层控件沿用 Liquid Glass 风格。
 
 - 首屏突出姓名与作品，点击「终端」可输入命令；玻璃材质留给导航、命令面板、唱机等浮层
 - 内容层保持实底可读，避免玻璃叠玻璃
@@ -27,6 +27,7 @@ personal-website/
 ├── assets/
 │   ├── css/style.css   设计系统
 │   ├── js/main.js      主题 / 导航 / 博客 / 统计
+│   ├── js/mars.js      火星球面网格 / 地形光照 / 拖动与自转
 │   ├── js/sky.js       恒星投影 / 银河背景 / 观星手势
 │   ├── js/orbit.js     首页交互 / 作品详情 / 贡献日历
 │   ├── js/hud.js       命令面板 / 启动日志 / 视差 / 进度轨
@@ -61,11 +62,17 @@ npx serve .
 | `g` 然后 `h/s/w/a/o/g/b/r/m/x` | 跳转首页 / 观星 / 作品 / 关于 / GitHub / 开源 / 博客 / 简历 / 邮件 / 外链 GitHub |
 | `t`（面板内） | 切换主题 |
 
+## 三维火星
+
+首页的火星约三分钟自转一圈。按住球面拖动能从不同方向看两极和背面。松手后点击「复位」回到水手谷。键盘聚焦火星后，方向键每次转动 12°，按住 Shift 可微调 3°，Home 键复位。首页的暂停按钮同时控制星空与自转，暂停时仍可手动旋转。开启系统的「减少动态效果」时，默认关闭自转和惯性。
+
+球面纹理取自 [NASA Ames / USGS 的维京号全球彩色拼图](https://astrogeology.usgs.gov/search/map/mars_viking_colorized_global_mosaic_232m)，地形取自 [NASA MGS 的 MOLA 激光测高数据](https://pds-geosciences.wustl.edu/missions/mgs/megdr.html)。WebGL 用高程调整球面网格和受光方向。颜色、地形明暗、星环和转速经过艺术处理。无 WebGL 时使用 Canvas 计算球面投影，无法载入彩色地图时保留首帧封面。数据来源和换算方式见 [assets/credits.json](assets/credits.json)。
+
 ## 星空漫游
 
 首页点击空白处触发流星，点击「观星」或打开 [星空漫游](https://zcx-666666-zcx.github.io/index.html#stargaze) 进入星图。拖动或按方向键环顾，滚轮、双指或加减键缩放，点击恒星查看视星等。点击目标名称或按 Home 重新定位，按 Esc 退出。
 
-天空使用 J2000 坐标，不按本地时间和经纬度计算地平线。银河底图来自 [NASA SVS](https://svs.gsfc.nasa.gov/4851/)，星表来自 [D3-Celestial](https://github.com/ofrohn/d3-celestial)，筛选视星等不超过 6.5 的恒星。数据字段和许可见 `assets/credits.json`。火星、星环和流星为艺术效果。无 WebGL 时保留可交互的恒星层，无星表时保留静态首屏。
+天空使用 J2000 坐标，不按本地时间和经纬度计算地平线。银河底图来自 [NASA SVS](https://svs.gsfc.nasa.gov/4851/)，星表来自 [D3-Celestial](https://github.com/ofrohn/d3-celestial)，筛选视星等不超过 6.5 的恒星。数据字段和许可见 `assets/credits.json`。流星为艺术效果。无 WebGL 时保留可交互的恒星层，无星表时保留静态星空背景。
 
 ## 写新博客
 
