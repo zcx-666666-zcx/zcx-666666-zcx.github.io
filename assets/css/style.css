@@ -358,47 +358,6 @@ main, .site-footer { position: relative; z-index: var(--z-content); }
   border-radius: 28px;
 }
 
-/* 信号数字带：首屏之外 */
-.signal-strip {
-  padding: 0 0 clamp(40px, 5vw, 64px);
-}
-.stat-strip {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-}
-.stat-strip li {
-  padding: 22px 22px 24px;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 65%),
-    var(--surface-solid);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-  position: relative;
-  overflow: hidden;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-}
-.stat-strip li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 3px;
-  background: linear-gradient(180deg, var(--accent), transparent);
-}
-.stat-strip strong {
-  display: block;
-  font-family: var(--font-display);
-  font-size: clamp(30px, 3.4vw, 44px);
-  font-weight: 700;
-  letter-spacing: -0.045em;
-  line-height: 1;
-  margin-bottom: 8px;
-  font-variant-numeric: tabular-nums;
-}
-.stat-strip span { font-size: 13px; color: var(--text-3); }
-
 /* ---------- 按钮：液态玻璃交互 ---------- */
 .btn {
   display: inline-flex;
@@ -1167,7 +1126,6 @@ html.light-mode .music-label .lucide { color: var(--accent); }
 .hero h1 { --d: 0.1s; }
 .hero-sub { --d: 0.18s; }
 .hero-actions { --d: 0.26s; }
-.signal-strip .stat-strip { --d: 0.08s; }
 
 /* ---------- 博客统计 / 标签 ---------- */
 .site-stats {
@@ -1883,7 +1841,6 @@ html.light-mode .term-prompt { color: var(--accent); }
 
 /* ---------- 响应式 ---------- */
 @media (max-width: 960px) {
-  .stat-strip { grid-template-columns: repeat(2, 1fr); }
   .blog-hero { grid-template-columns: 1fr; }
   .blog-hero-figure img { aspect-ratio: 3 / 2; max-height: 320px; }
   .hero-signal {
@@ -2150,13 +2107,6 @@ html.light-mode .term-prompt { color: var(--accent); }
   #console button {position:absolute;right:12px;top:10px;color:var(--text);background:none;border:0;cursor:pointer;z-index:2}
   #console .boot-term {display:block;margin:0;max-height:75svh;overflow:auto;color:var(--text-2)}
   .light-mode .specialty {color:#a43613}
-  .signal-strip .stat-strip {grid-template-columns:repeat(4,1fr)}
-  .signal-strip {border-block:1px solid var(--rule);background:linear-gradient(110deg,var(--bg),var(--surface-1));padding:32px 0}
-  html body .signal-strip .stat-strip li {background:none;border:0;box-shadow:none;border-radius:0;padding:5px;text-align:center}
-  .stat-strip li::before {display:none}
-  html body .signal-strip .stat-strip li+li {border-left:1px solid var(--rule)}
-  .stat-strip strong {font:600 clamp(28px,3vw,40px)/1.1 Arial,sans-serif;letter-spacing:-.03em}
-  .stat-strip span {color:var(--text-2)}
   :focus-visible {outline:2px solid var(--accent-hi);outline-offset:4px}
 }
 @media screen and (min-width:721px) {
@@ -2201,14 +2151,9 @@ html.light-mode .term-prompt { color: var(--accent); }
   .station {margin-top:21px;font-size:12px;gap:9px}
   .station time {font-size:12px}
   .music-player {--disc:40px;right:10px;bottom:12px}
-  .signal-strip {padding:20px 0}
-  .signal-strip .container {padding:0 10px}
-  .signal-strip .stat-strip {gap:0}
   .nav-links {max-height:calc(100dvh - 90px);overflow:auto}
   .nav-actions .cmd-trigger kbd {display:none}
   .nav-actions .cmd-trigger {padding:0;width:37px;justify-content:center}
-  .stat-strip span {font-size:11px}
-  .stat-strip strong {font-size:25px}
 }
 
 /* 空白手记 */
@@ -2337,6 +2282,7 @@ body:has(dialog[open]) { overflow:hidden }
   gap:10%;
   border-block:1px solid var(--rule);
 }
+.portrait p, .practice dd, .showcase dialog p { text-wrap:pretty }
 .portrait p { color:var(--text-2); font-size:clamp(16px,1.35vw,19px);line-height:1.9;margin-top:16px }
 .portrait h2 + p { font-size:clamp(22px,2.2vw,30px); color:var(--text); line-height:1.5; margin-top:30px; text-wrap:pretty }
 .folio-link { display:inline-flex; align-items:center; gap:4px; color:var(--accent-hi); font-weight:500 }
@@ -2423,7 +2369,7 @@ body:has(dialog[open]) { overflow:hidden }
   .showcase,#about {grid-template-columns:1fr;gap:36px}
   .cover {margin-bottom:16px;border-radius:22px}
   .practice div {padding:16px 0}
-  .practice dd {font-size:14px}
+  .practice dd {font-size:14px;text-wrap:balance}
   .folio {padding-block:54px}
   .folio-link {font-size:15px}
   #oss a {grid-template-columns:26px 1fr 22px;gap:4px 10px;padding:18px 0}

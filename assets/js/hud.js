@@ -361,7 +361,7 @@
     resume: () => { go('resume.html'); },
     github: () => { window.open('https://github.com/zcx-666666-zcx', '_blank', 'noopener'); },
     theme: () => { document.querySelector('.theme-toggle')?.click(); print('theme toggled', 'boot-ok'); },
-    id: () => { print('Jack张 · AI / fullstack · ZZULI 2028', 'boot-ok'); },
+    id: () => { print('张晨曦 / Jack张 · 郑州轻工业大学', 'boot-ok'); },
     stack: () => { print('Java · Python · Spring AI · Ollama · React · Nginx'); },
   };
 
