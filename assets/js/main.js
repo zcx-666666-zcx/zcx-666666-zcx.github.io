@@ -48,14 +48,93 @@ function observeReveal(el) { revealObserver.observe(el); }
   els.forEach((el) => observeReveal(el));
 })();
 
+// 用胶囊边缘的法线偏移背景采样，文字始终留在清晰的前景。
+// 只在尺寸变化时重绘，缺少滤镜支持时保留 CSS 毛玻璃。
+function initRefraction(surface) {
+  if (!surface || !CSS.supports('backdrop-filter', 'url(#nav-refraction)') ||
+      matchMedia('(prefers-reduced-transparency: reduce)').matches) return;
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.style.cssText = 'position:absolute;width:0;height:0';
+  svg.innerHTML = `<defs>
+    <filter id="nav-refraction" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feImage width="100%" height="100%" preserveAspectRatio="none" result="map"/>
+      <feDisplacementMap in="SourceGraphic" in2="map" scale="32" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>`;
+  document.body.append(svg);
+  const canvas = document.createElement('canvas');
+  const context = canvas.getContext('2d');
+  if (!context) return;
+  new ResizeObserver(() => {
+    const w = canvas.width = surface.offsetWidth;
+    const h = canvas.height = surface.offsetHeight;
+    if (!w || !h) return;
+    const radius = h / 2;
+    const pixels = context.createImageData(w, h);
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const dx = x + .5 - Math.max(radius, Math.min(w - radius, x + .5));
+        const dy = y + .5 - radius;
+        const distance = Math.hypot(dx, dy);
+        const strength = Math.max(0, 1 - (radius - distance) / 12) ** 2;
+        const i = (y * w + x) * 4;
+        pixels.data[i] = 128 - 126 * strength * dx / (distance || 1);
+        pixels.data[i + 1] = 128 - 126 * strength * dy / (distance || 1);
+        pixels.data[i + 3] = 255;
+      }
+    }
+    context.putImageData(pixels, 0, 0);
+    svg.querySelector('feImage').setAttribute('href', canvas.toDataURL());
+    surface.classList.add('refracting');
+  }).observe(surface);
+}
+
 /* ---------- 2. 导航栏：滚动加深 + 移动端菜单 ---------- */
 (function initNav() {
   const nav = document.querySelector('.nav');
   if (nav) {
+    initRefraction(nav.querySelector('.nav-inner'));
     const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 10);
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
   }
+  const links = nav?.querySelector('.nav-links');
+  if (links) {
+    const desktop = matchMedia('(min-width: 721px)');
+    const syncLens = () => {
+      const active = links.querySelector('.active');
+      for (const link of links.children) {
+        if (link === active) link.setAttribute('aria-current', link.hash ? 'location' : 'page');
+        else link.removeAttribute('aria-current');
+      }
+      if (!desktop.matches) return;
+      const target = links.querySelector('a:focus-visible') || links.querySelector('a:hover') || active;
+      links.classList.toggle('has-lens', Boolean(target));
+      if (target) {
+        links.style.setProperty('--lens-left', target.offsetLeft + 'px');
+        links.style.setProperty('--lens-width', target.offsetWidth + 'px');
+      }
+    };
+    for (const event of ['pointerover', 'pointerleave', 'focusin', 'focusout']) {
+      links.addEventListener(event, () => requestAnimationFrame(syncLens));
+    }
+    new ResizeObserver(syncLens).observe(links);
+    const currentPage = new MutationObserver(syncLens);
+    for (const link of links.children) {
+      currentPage.observe(link, { attributeFilter: ['class'] });
+    }
+    syncLens();
+  }
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('.nav-inner, .destinations a').forEach(surface => {
+    surface.addEventListener('pointermove', event => {
+      if (motion.matches || event.pointerType !== 'mouse') return;
+      const x = event.clientX - surface.getBoundingClientRect().left;
+      surface.style.setProperty('--shine', x + 'px');
+    });
+    surface.addEventListener('pointerleave', () => surface.style.removeProperty('--shine'));
+  });
   const toggle = document.querySelector('.nav-toggle');
   if (toggle && nav) {
     const close = (focusToggle = false) => {
@@ -357,15 +436,7 @@ function daysSinceLaunch() {
 
 // 文章页：较新 / 较旧。顺序与博客列表一致，新的在前。
 // 挂到 window，命令面板和终端 latest 共用这一份。
-const POST_LOG = [
-  { path: '/posts/conveyor-sort-timing.html', title: '传送带分拣：检测和舵机不要挤在同一拍', hint: '视觉 / YOLO' },
-  { path: '/posts/multi-model-gateway.html', title: '多模型网关：超时、回退与计费边界', hint: '网关' },
-  { path: '/posts/edge-voice-pipeline.html', title: '设备端语音链路：从拾音到播报怎么联调', hint: '语音 / 边缘' },
-  { path: '/posts/ai-coding-workflow.html', title: 'AI 编程工作流：把重复编码交出去', hint: '工作流' },
-  { path: '/posts/async-callback-signing.html', title: '异步回调 + 验签：Video DNA 任务流怎么拆', hint: '验签 / 异步' },
-  { path: '/posts/spring-ai-ollama-local.html', title: 'Spring AI + Ollama：把大模型留在本机', hint: 'Ollama' },
-  { path: '/posts/private-repo-pages-pipeline.html', title: '私有仓库 → 公开 Pages：一条零构建部署管线', hint: 'Pages / 部署' },
-];
+const POST_LOG = [];
 window.POST_LOG = POST_LOG;
 
 (function initPostNav() {
@@ -403,6 +474,31 @@ window.POST_LOG = POST_LOG;
 
 // 博客页：统计条 + 标签筛选 + 列表行内字数
 (function initBlogPage() {
+  const list = document.querySelector('.journal .blog-list');
+  if (!list) return;
+  if (!POST_LOG.length) {
+    document.querySelector('.journal-empty').hidden = false;
+    return;
+  }
+  document.querySelector('.journal-posts').hidden = false;
+  const template = document.querySelector('#post-row');
+  for (const post of POST_LOG) {
+    const row = template.content.firstElementChild.cloneNode(true);
+    row.href = '.' + post.path;
+    row.querySelector('h3').textContent = post.title;
+    row.querySelector('p').textContent = post.summary || '';
+    const time = row.querySelector('time');
+    time.dateTime = post.date;
+    time.textContent = post.date.replaceAll('-', '.');
+    const tags = post.tags || [];
+    row.dataset.tags = tags.join(',');
+    for (const tag of tags) {
+      const label = document.createElement('span');
+      label.textContent = tag;
+      row.querySelector('.row-tags').append(label);
+    }
+    list.append(row);
+  }
   const statsBar = document.querySelector('.js-site-stats');
   if (statsBar) {
     const fill = (sel, v) => { const el = document.querySelector(sel); if (el) el.textContent = v; };

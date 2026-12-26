@@ -15,39 +15,4 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  <url>
-    <loc>https://zcx-666666-zcx.github.io/posts/conveyor-sort-timing.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zcx-666666-zcx.github.io/posts/multi-model-gateway.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zcx-666666-zcx.github.io/posts/edge-voice-pipeline.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zcx-666666-zcx.github.io/posts/ai-coding-workflow.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zcx-666666-zcx.github.io/posts/async-callback-signing.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zcx-666666-zcx.github.io/posts/spring-ai-ollama-local.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zcx-666666-zcx.github.io/posts/private-repo-pages-pipeline.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
-  </url>
 </urlset>

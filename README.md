@@ -6,7 +6,7 @@
 
 ## 设计方向
 
-首页采用火星影像与轨道线，浮层控件沿用 Liquid Glass 风格。
+首页采用火星影像与玻璃星环，浮层控件沿用 Liquid Glass 风格。
 
 - 首屏突出姓名与作品，点击「终端」可输入命令；玻璃材质留给导航、命令面板、唱机等浮层
 - 内容层保持实底可读，避免玻璃叠玻璃
@@ -17,7 +17,7 @@
 
 ```
 personal-website/
-├── index.html          首页（作品 / 关于 / 开源 / GitHub / 笔记）
+├── index.html          首页（作品 / 关于 / 开源 / GitHub / 联系）
 ├── blog.html           博客列表
 ├── resume.html         简历（支持「打印 / 导出 PDF」）
 ├── 404.html            路由未命中
@@ -56,8 +56,14 @@ npx serve .
 ## 写新博客
 
 1. 复制 `posts/_template.html`，英文短横线命名；
-2. 改标题、日期、正文与标签；
-3. 在 `blog.html`、必要时 `index.html`、`sitemap.xml` 加链接；
+2. 修改标题、日期、正文、摘要和两处 example.html；
+3. 在 sitemap.xml 加入网址，并在 assets/js/main.js 的 POST_LOG 数组开头添加一条记录。博客目录、标签、相邻文章、命令面板和终端共用这份列表，第一篇发布后空页自动隐藏。
+
+```js
+{ path: '/posts/my-first-post.html', title: '文章标题', date: '2026-12-26',
+  summary: '一句话摘要', tags: ['随笔'], hint: '随笔' },
+```
+
 4. 本地可跑 `python make_site_stats.py` 预览字数（部署时也会自动统计）。
 
 ## 部署
