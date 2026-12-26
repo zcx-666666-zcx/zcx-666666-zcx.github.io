@@ -15,5 +15,27 @@
   "file": "assets/img/optics.webp",
   "title": "光学玻璃概念图",
   "creator": "OpenAI ImageGen"
+ },
+ {
+  "file": "assets/img/milky-way.webp",
+  "title": "Deep Star Maps 2020 · Milky Way, celestial coordinates",
+  "creator": "Ernie Wright, NASA/Goddard Space Flight Center Scientific Visualization Studio · Gaia DR2",
+  "page": "https://svs.gsfc.nasa.gov/4851/",
+  "source": "milkyway_2020_4k.exr, converted to WebP"
+ },
+ {
+  "file": "assets/data/sky.json",
+  "title": "D3-Celestial stars.8.json · Hipparcos subset, V ≤ 6.5",
+  "creator": "Olaf Frohn",
+  "page": "https://github.com/ofrohn/d3-celestial",
+  "license": "BSD-3-Clause",
+  "licenseFile": "assets/data/sky-LICENSE.txt",
+  "columns": [
+   "HIP",
+   "RA degrees",
+   "Dec degrees",
+   "Vmag",
+   "B-V"
+  ]
  }
 ]

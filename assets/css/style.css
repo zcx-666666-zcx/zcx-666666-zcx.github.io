@@ -2476,3 +2476,100 @@ body:has(dialog[open]) { overflow:hidden }
   .cv dl > div + div {margin-top:2pt}
   .cv article,.cv dl > div {break-inside:avoid}
 }
+
+/* 天球背景和沉浸观星 */
+#sky, #sky canvas {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.landing #sky {z-index:-2}
+.landing.sky-ready::before {display:none}
+.landing.sky-ready {touch-action:pan-y pinch-zoom}
+.landing .planet {pointer-events:none}
+.landing #sky {
+  mask-image:linear-gradient(105deg,#000a,#0006 27%,#000 53%);
+}
+.light-mode .landing #galaxy {opacity:.38;mix-blend-mode:screen}
+.light-mode .landing #stars {opacity:.78}
+.station button[hidden],#sky-motion .lucide-play,#sky-motion.still .lucide-pause {display:none}
+#sky-motion.still .lucide-play {display:block}
+#sky-motion {border:0;padding:0;justify-content:center;width:32px;height:34px;margin-left:-10px}
+#observe {border-radius:22px;padding:0 13px;height:34px;background:var(--surface-2);border:1px solid var(--rule)}
+#observe:hover {background:var(--surface-3)}
+.station :is(#observe,#sky-motion)::after {inset:-5px 0}
+#sky-motion .lucide {width:14px;height:14px}
+#observe {color:var(--text)}
+#sky-motion:hover,#observe:hover {color:var(--accent-hi)}
+#observatory {
+  position:fixed;inset:0;margin:0;padding:0;border:none;
+  width:100%;height:100%;max-width:none;max-height:none;
+  overflow:hidden;overscroll-behavior:none;touch-action:none;
+  background:radial-gradient(ellipse at 58% 46%,#0b1526,#03060c 78%);
+  color:#f7f9fc;color-scheme:dark;
+  user-select:none;-webkit-user-select:none;
+}
+#observatory::backdrop {background:#040813}
+#observatory #sky {pointer-events:auto;cursor:grab}
+#observatory #sky:active {cursor:grabbing}
+.sky-head,.sky-foot {
+  position:absolute;left:0;right:0;display:flex;align-items:center;pointer-events:none;
+  text-shadow:0 1px 6px #000;
+}
+.sky-head {
+  top:0;justify-content:space-between;
+  padding:calc(22px + env(safe-area-inset-top)) clamp(18px,4vw,64px) 38px;
+  background:linear-gradient(#03060c99,transparent)
+}
+.sky-head h2 {font-size:19px;font-weight:600;display:flex;align-items:center;gap:10px}
+.sky-head h2 .lucide {color:#ff9668;font-size:24px}
+.sky-foot {
+  bottom:0;flex-direction:column;gap:14px;
+  padding:42px 12px calc(20px + env(safe-area-inset-bottom));
+  background:linear-gradient(transparent,#03060cc9);
+}
+.sky-foot small {color:#aebbd0;font-size:11px;letter-spacing:.02em;pointer-events:auto}
+.sky-foot a:hover {text-decoration:underline}
+#sky-hint {color:#dae3f2;font-size:14px;font-variant-numeric:tabular-nums}
+.sky-tools,.sky-picker {
+  display:flex;align-items:center;gap:2px;pointer-events:auto;
+  padding:5px;background:#1b263c91;border-radius:99px;
+  backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);
+  box-shadow:inset 0 1px 1px #fff5,inset 0 -1px 1px #fff2,0 8px 30px #0002;
+}
+#observatory button {
+  display:grid;place-items:center;
+  width:44px;height:44px;border-radius:99px;
+  cursor:pointer;color:inherit;background:none;border:0;
+  font-size:19px;
+}
+#observatory button:is(:hover,[aria-pressed=true]) {background:#ffffff21}
+#observatory button:active {background:#ffffff36}
+#observatory button:focus-visible {outline-color:#ff9865;outline-offset:0}
+#observatory #sky-center {width:150px;font-size:17px;font-weight:600}
+#observatory #sky-close {background:#ffffff1a;margin-left:6px}
+#observatory #sky-close:hover {background:#ffffff36}
+#observatory .sky-tools .lucide,#observatory .sky-picker .lucide {pointer-events:none}
+@media (max-width:720px) {
+  .landing #sky {mask-image:linear-gradient(#000 34%,#0004 57%,#0003 72%,#0007)}
+  .station button {padding-left:10px}
+  .station {gap:11px}
+  #sky-motion {margin-left:-7px}
+  .sky-head {padding:calc(12px + env(safe-area-inset-top)) 12px 26px}
+  .sky-head h2 {font-size:16px;gap:6px}
+  .sky-foot {gap:10px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+  .sky-tools {padding:3px;gap:0}
+  #observatory .sky-tools button {width:40px;height:40px}
+}
+@media (max-width:360px) {
+  .station {gap:7px}
+  #observe {padding:0 8px}
+  #sky-motion {width:28px;margin-left:-5px}
+  .sky-head h2 .lucide {display:none}
+}
+@media (max-height:510px) {
+  .sky-foot {padding:10px;gap:5px}
+  .sky-head {padding:10px 16px}
+  .sky-foot small,.sky-head h2 {display:none}
+  .sky-head {justify-content:end}
+  #observatory button {height:36px}
+}
+@media (prefers-reduced-transparency:reduce) {
+  .sky-tools,.sky-picker {background:#152137;backdrop-filter:none}
+}

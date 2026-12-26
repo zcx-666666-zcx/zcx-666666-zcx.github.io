@@ -91,6 +91,7 @@
 
   <main id="main">
     <section class="landing" aria-label="个人介绍">
+      <div id="sky" aria-hidden="true"><canvas id="galaxy"></canvas><canvas id="stars"></canvas></div>
       <div class="container horizon">
         <div class="planet" aria-hidden="true">
           <svg viewBox="0 0 600 600" fill="none">
@@ -124,6 +125,7 @@
               <path d="M-101 300a401 113 0 0 0 802 0M-58 300a358 91 0 0 0 716 0" stroke="url(#rim)"/>
             </g>
             <circle cx="143" cy="98" r="4" fill="currentColor"/>
+            <circle class="beacon" transform="rotate(-27 300 300)" r="9" fill="url(#satellite)" visibility="hidden"/>
           </svg>
           <div class="globe"><img src="./assets/img/mars.jpg" alt="" fetchpriority="high"></div>
           <svg viewBox="0 0 600 600" fill="none">
@@ -151,10 +153,33 @@
             <span><i data-lucide="map-pin"></i>郑州</span>
             <time id="local-time"></time>
             <button type="button" id="shell" aria-haspopup="dialog"><i data-lucide="terminal"></i>终端</button>
+            <button type="button" id="observe" aria-haspopup="dialog" hidden><i data-lucide="telescope"></i>观星</button>
+            <button type="button" id="sky-motion" aria-label="暂停星空动画" hidden><i data-lucide="pause"></i><i data-lucide="play"></i></button>
           </div>
         </div>
       </div>
     </section>
+
+    <dialog id="observatory" aria-label="星空漫游" aria-describedby="sky-hint">
+      <div class="sky-head">
+        <h2><i data-lucide="telescope"></i> 星空漫游</h2>
+        <div class="sky-tools">
+          <button id="sky-lines" type="button" aria-label="星座连线" aria-pressed="true" title="星座连线"><i data-lucide="orbit"></i></button>
+          <button id="sky-out" type="button" aria-label="缩小"><i data-lucide="minus"></i></button>
+          <button id="sky-in" type="button" aria-label="放大"><i data-lucide="plus"></i></button>
+          <button id="sky-close" type="button" aria-label="退出观星" autofocus><i data-lucide="x"></i></button>
+        </div>
+      </div>
+      <div class="sky-foot">
+        <div id="sky-hint" role="status">拖动看四周，点一颗星查看星等</div>
+        <div class="sky-picker">
+          <button id="sky-prev" type="button" aria-label="上一个观星目标"><i data-lucide="chevron-left"></i></button>
+          <button id="sky-center" type="button" title="重新定位" aria-live="polite"></button>
+          <button id="sky-next" type="button" aria-label="下一个观星目标"><i data-lucide="chevron-right"></i></button>
+        </div>
+        <small>J2000 星图 · <a href="https://svs.gsfc.nasa.gov/4851/" target="_blank" rel="noopener">NASA SVS</a> · <a href="./assets/data/sky-LICENSE.txt" target="_blank" rel="noopener">D3-Celestial</a></small>
+      </div>
+    </dialog>
     <dialog id="console" aria-label="交互终端">
       <button type="button" aria-label="关闭终端"><i data-lucide="x"></i></button>
       <div class="boot-term js-live-term">
@@ -295,6 +320,7 @@
   <script src="./assets/js/lucide.min.js"></script>
   <script src="./assets/js/main.js"></script>
   <script src="./assets/js/orbit.js"></script>
+  <script src="./assets/js/sky.js"></script>
   <script src="./assets/js/hud.js"></script>
   <script src="./assets/js/music.js"></script>
 </body>

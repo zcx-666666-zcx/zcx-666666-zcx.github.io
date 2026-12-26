@@ -137,8 +137,9 @@
 
   const commands = [
     { id: 'home',    label: '首页',           hint: 'index',   href: page('index.html'),     keys: 'g h' },
+    { id: 'sky',     label: '星空漫游',       hint: 'stargaze', href: page('index.html#stargaze'), keys: 'g s' },
     { id: 'work',    label: '作品',           hint: '#work',   href: page('index.html') + '#work', keys: 'g w' },
-    { id: 'about',   label: '关于 / 技术栈',  hint: '#about',  href: page('index.html') + '#about',keys: 'g a' },
+    { id: 'about',   label: '关于我',  hint: '#about',  href: page('index.html') + '#about',keys: 'g a' },
     { id: 'oss',     label: '开源',           hint: '#oss',    href: page('index.html') + '#oss',  keys: 'g o' },
     { id: 'github',  label: 'GitHub 动态',    hint: '#github', href: page('index.html') + '#github', keys: 'g g' },
     { id: 'blog',    label: '博客',           hint: 'blog',    href: page('blog.html'),       keys: 'g b' },
@@ -279,7 +280,7 @@
   let chord = null;
   let chordTimer = 0;
   const chordMap = {
-    h: 'home', w: 'work', a: 'about', o: 'oss',
+    h: 'home', s: 'sky', w: 'work', a: 'about', o: 'oss',
     g: 'github', b: 'blog', n: 'latest', r: 'resume', m: 'mail', x: 'gh',
   };
 
@@ -298,6 +299,7 @@
       return;
     }
 
+    if (document.querySelector('#observatory[open]')) return;
     const tag = (e.target && e.target.tagName) || '';
     if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag) || e.target?.isContentEditable) return;
     if (meta || e.altKey) return;
