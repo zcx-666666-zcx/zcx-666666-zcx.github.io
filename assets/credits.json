@@ -1,22 +1,19 @@
 [
  {
-  "file": "assets/img/code-screen.jpg",
-  "media": "image",
-  "title": "Code on computer monitor (Unsplash)",
-  "creator": "Markus Spiske",
-  "license": "CC0",
-  "licenseCode": "cc0",
-  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "creditRequired": false,
-  "page": "https://commons.wikimedia.org/wiki/File:Code_on_computer_monitor_(Unsplash).jpg",
-  "via": "Wikimedia Commons",
-  "credit": "\"Code on computer monitor (Unsplash)\" by Markus Spiske, CC0, via Wikimedia Commons"
- },
- {
   "file": "assets/img/mars.jpg",
   "title": "Mars Valles Marineris",
   "creator": "NASA / USGS",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Mars_Valles_Marineris.jpeg"
+ },
+ {
+  "file": "assets/img/rollers.webp",
+  "title": "工业滚筒概念图",
+  "creator": "OpenAI ImageGen"
+ },
+ {
+  "file": "assets/img/optics.webp",
+  "title": "光学玻璃概念图",
+  "creator": "OpenAI ImageGen"
  }
 ]

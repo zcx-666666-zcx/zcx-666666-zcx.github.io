@@ -1,12 +1,11 @@
 /* ============================================================
-   个人网站 · 交互脚本 v4
+   个人网站 · 通用交互脚本
    1. 滚动浮现动画
    2. 导航栏 / 打印 / 年份
    3. 亮暗色主题切换（记忆偏好，同步 giscus 评论主题）
-   4. GitHub 动态专区（部署时自动生成的数据）
-  5. 访问统计（GoatCounter，填入站点代码即启用）
-  6. 博客统计：运行天数 / 字数 / 阅读时长 / 标签筛选
-  7. 访问人数（Vercount：全站 PV / UV，文章页 PV）
+   4. 访问统计（GoatCounter，填入站点代码即启用）
+   5. 博客统计：运行天数 / 字数 / 阅读时长 / 标签筛选
+   6. 访问人数（Vercount：全站 PV / UV，文章页 PV）
    ============================================================ */
 
 /* 防点击劫持：GitHub Pages 不能设 X-Frame-Options，也无法用 meta 设 frame-ancestors，
@@ -23,13 +22,6 @@ if (window.top !== window.self) {
 /* Lucide 图标：动态插入内容后调用一次即可把 <i data-lucide> 渲染成 SVG */
 function refreshIcons() { if (window.lucide) window.lucide.createIcons(); }
 const isLightMode = () => document.documentElement.classList.contains('light-mode');
-
-const LANG_COLORS = {
-  JavaScript: '#f1e05a', TypeScript: '#3178c6', Java: '#b07219', Python: '#3572A5',
-  Vue: '#41b883', C: '#8b949e', 'C++': '#f34b7d', 'C#': '#178600', HTML: '#e34c26',
-  CSS: '#563d7c', Svelte: '#ff3e00', Swift: '#F05138', Go: '#00ADD8', Shell: '#89e051',
-};
-const langColor = (lang) => LANG_COLORS[lang] || '#8b949e';
 
 /* 滚动浮现动画（全局共用一个观察器，动态插入的元素也能复用） */
 const revealObserver = new IntersectionObserver((entries) => {
@@ -204,177 +196,6 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
       apply(next);
     });
   }
-})();
-
-/* ---------- 6. GitHub 动态专区 ---------- */
-(function initGitHub() {
-  const section = document.getElementById('github');
-  if (!section) return;
-
-  async function load() {
-    const results = await Promise.allSettled([
-      fetch('assets/data/github-profile.json').then((r) => r.json()),
-      fetch('assets/data/github-repos.json').then((r) => r.json()),
-      fetch('assets/data/github-contributions.json').then((r) => r.json()),
-    ]);
-    return {
-      profile: results[0].status === 'fulfilled' ? results[0].value : null,
-      repos: results[1].status === 'fulfilled' ? results[1].value : null,
-      contributions: results[2].status === 'fulfilled' ? results[2].value : null,
-    };
-  }
-
-  let thresholds = [1, 3, 6, 10];
-  function levelClass(count) {
-    if (count <= thresholds[0]) return ' lv1';
-    if (count <= thresholds[1]) return ' lv2';
-    if (count <= thresholds[2]) return ' lv3';
-    return ' lv4';
-  }
-  function computeThresholds(collection) {
-    const counts = [];
-    collection.contributionCalendar.weeks.forEach((w) =>
-      w.contributionDays.forEach((d) => { if (d.contributionCount > 0) counts.push(d.contributionCount); })
-    );
-    if (!counts.length) return;
-    counts.sort((a, b) => a - b);
-    const q = (p) => counts[Math.min(counts.length - 1, Math.floor(counts.length * p))];
-    thresholds = [q(0.25), q(0.5), q(0.75), Infinity];
-  }
-
-  // 把贡献日历渲染成热力图（GitHub 同款 7 行列式网格）
-  function renderCalendar(container, collection) {
-    const weeks = collection.contributionCalendar.weeks;
-    const frag = document.createDocumentFragment();
-    weeks.forEach((week) => {
-      const byWeekday = {};
-      week.contributionDays.forEach((d) => { if (d.date) byWeekday[d.weekday] = d; });
-      for (let wd = 0; wd < 7; wd++) {
-        const cell = document.createElement('i');
-        const day = byWeekday[wd];
-        if (day) {
-          const count = day.contributionCount;
-          cell.className = 'gh-cell' + (count > 0 ? levelClass(count) : '');
-          cell.title = `${day.date}：${count} 次贡献`;
-        }
-        frag.appendChild(cell);
-      }
-    });
-    container.innerHTML = '';
-    container.appendChild(frag);
-  }
-
-  // 只接受 https 的 github.com 链接。仓库数据是外部输入，
-  // 直接赋给 a.href 时 javascript: 协议同样会执行。
-  function safeRepoUrl(raw) {
-    try {
-      const u = new URL(String(raw));
-      if (u.protocol === 'https:' && (u.hostname === 'github.com' || u.hostname.endsWith('.github.com'))) {
-        return u.href;
-      }
-    } catch (e) { /* 解析失败就走兜底 */ }
-    return 'https://github.com/zcx-666666-zcx';
-  }
-
-  // 仓库渲染成列表行：一行一个，靠排版分栏，不是一格一格的卡片。
-  // 名称与描述一律用 textContent 写入：这些字段来自 GitHub API，是任意文本，
-  // 用 innerHTML 拼进去的话，描述里写一个 <img onerror> 就能执行脚本。
-  function renderRepos(container, repos) {
-    const sorted = [...repos]
-      .sort((a, b) => (b.stargazers_count - a.stargazers_count) || (new Date(b.pushed_at) - new Date(a.pushed_at)))
-      .slice(0, 5);
-    container.innerHTML = '';
-    sorted.forEach((repo) => {
-      const a = document.createElement('a');
-      a.className = 'repo-row reveal';
-      a.href = safeRepoUrl(repo.html_url);
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-
-      const h3 = document.createElement('h3');
-      h3.textContent = String(repo.name || '');
-
-      const p = document.createElement('p');
-      p.textContent = String(repo.description || '这个仓库还没有简介。');
-
-      const meta = document.createElement('div');
-      meta.className = 'repo-meta';
-      if (repo.language) {
-        const wrap = document.createElement('span');
-        const dot = document.createElement('span');
-        dot.className = 'lang-dot';
-        dot.style.background = langColor(String(repo.language));
-        wrap.append(dot, document.createTextNode(String(repo.language)));
-        meta.appendChild(wrap);
-      }
-      const stars = document.createElement('span');
-      stars.className = 'repo-stars';
-      stars.textContent = `${Number(repo.stargazers_count) || 0} 星标`;
-      meta.appendChild(stars);
-
-      a.append(h3, p, meta);
-      container.appendChild(a);
-    });
-  }
-
-  load().then(({ profile, repos, contributions }) => {
-    const hasAny = profile || repos || contributions;
-    const list = section.querySelector('.js-gh-repos-grid');
-    if (!hasAny) {
-      // 错误状态：说明发生了什么，并留一条能走的路
-      if (list) {
-        list.innerHTML = '<p class="gh-loading">暂时无法加载 GitHub 数据，可以直接去 <a href="https://github.com/zcx-666666-zcx" target="_blank" rel="noopener">GitHub 主页</a>看看。</p>';
-      }
-      section.querySelectorAll('.gh-heatmap').forEach((el) => el.remove());
-      return;
-    }
-
-    // 统计数字
-    const set = (sel, val) => { const el = section.querySelector(sel); if (el) el.textContent = val; };
-    if (contributions) set('.js-gh-contrib', contributions.totalContributions.toLocaleString());
-    if (profile) set('.js-gh-repos', profile.public_repos);
-    if (profile) set('.js-gh-followers', profile.followers);
-    if (repos) set('.js-gh-stars', repos.reduce((s, r) => s + r.stargazers_count, 0));
-
-    // 热力图
-    if (contributions) {
-      computeThresholds(contributions);
-      const cal = section.querySelector('.js-gh-calendar');
-      const totalEl = section.querySelector('.js-gh-total');
-      if (cal) { renderCalendar(cal, contributions); cal.classList.remove('is-loading'); }
-      if (totalEl) totalEl.textContent = `${contributions.totalContributions.toLocaleString()} 次贡献 · 过去一年`;
-    } else {
-      section.querySelectorAll('.gh-heatmap').forEach((el) => el.remove());
-    }
-
-    // 开源区：给每一行补上 star 数与最近更新时间（介绍文案是手写的，这两个数字跟着数据走）
-    if (repos) {
-      document.querySelectorAll('.oss-row[data-repo]').forEach((row) => {
-        const slot = row.querySelector('.js-oss-stat');
-        if (!slot) return;
-        const name = row.dataset.repo.toLowerCase();
-        const repo = repos.find((r) => r.name.toLowerCase() === name);
-        if (!repo) { slot.textContent = ''; return; }
-        const parts = [];
-        if (repo.stargazers_count > 0) parts.push(`${repo.stargazers_count} star`);
-        if (repo.pushed_at) parts.push(`${repo.pushed_at.slice(0, 7).replace('-', '.')} 更新`);
-        slot.textContent = parts.join(' · ');
-      });
-    }
-
-    // 仓库列表
-    if (repos && repos.length) {
-      if (list) {
-        renderRepos(list, repos);
-        list.querySelectorAll('.reveal').forEach((el) => observeReveal(el));
-        refreshIcons();
-      }
-    } else if (list) {
-      // 空状态：说清楚这里为什么是空的
-      list.innerHTML = '<p class="gh-loading">这个账号下还没有公开仓库。</p>';
-    }
-    section.querySelectorAll('.gh-loading').forEach((el) => el.remove());
-  });
 })();
 
 /* ---------- 7. 访问统计（GoatCounter） ----------

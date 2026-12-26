@@ -324,22 +324,6 @@
 
 
 
-(function initStackBars() {
-  const bars = document.querySelectorAll('.js-stack-bar');
-  if (!bars.length) return;
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      const bar = e.target;
-      const v = bar.dataset.level || '0';
-      bar.style.setProperty('--level', v + '%');
-      bar.classList.add('is-on');
-      io.unobserve(bar);
-    });
-  }, { threshold: 0.4 });
-  bars.forEach((b) => io.observe(b));
-})();
-
 /* 可交互迷你终端：在启动日志下输入 help / work / blog… */
 (function initLiveTerm() {
   const wrap = document.querySelector('.js-live-term');

@@ -17,7 +17,7 @@
 
 ```
 personal-website/
-├── index.html          首页（作品 / 关于 / 开源 / GitHub / 联系）
+├── index.html          首页（作品 / 关于 / GitHub / 开源 / 联系）
 ├── blog.html           博客列表
 ├── resume.html         简历（支持「打印 / 导出 PDF」）
 ├── 404.html            路由未命中
@@ -26,12 +26,19 @@ personal-website/
 ├── posts/              博客文章（复制 _template.html）
 ├── assets/
 │   ├── css/style.css   设计系统
-│   ├── js/main.js      主题 / GitHub 数据 / 统计
+│   ├── js/main.js      主题 / 导航 / 博客 / 统计
+│   ├── js/orbit.js     首页交互 / 作品详情 / 贡献日历
 │   ├── js/hud.js       命令面板 / 启动日志 / 视差 / 进度轨
 │   ├── js/music.js     碟片音乐播放器
 │   └── data/           GitHub 动态与博客统计（部署时刷新）
 └── .github/workflows/  同步到公开 Pages 仓库
 ```
+
+## 公开内容
+
+作品区使用概念图，工作内容写在首页和简历中。开源项目链接在首页手动维护，自动同步仅更新 GitHub 贡献日历。发布前请同时检查页面、分享预览和 assets 目录中的可访问文件。
+
+修改火星首屏后可运行 `python make_og_image.py`，用本机 Chrome 生成分享图。
 
 ## 本地预览
 
@@ -50,7 +57,7 @@ npx serve .
 | 按键 | 作用 |
 |------|------|
 | `Ctrl/⌘ + K` | 打开 / 关闭命令面板 |
-| `g` 然后 `h/w/a/o/g/b/r/m/x` | 跳转首页 / 作品 / 关于 / 开源 / GitHub / 博客 / 简历 / 邮件 / 外链 GitHub |
+| `g` 然后 `h/w/a/o/g/b/r/m/x` | 跳转首页 / 作品 / 关于 / GitHub / 开源 / 博客 / 简历 / 邮件 / 外链 GitHub |
 | `t`（面板内） | 切换主题 |
 
 ## 写新博客
