@@ -361,6 +361,10 @@ import { makeAtlas, places } from './mars-atlas.js';
       });
     }
   }
+  // 全屏拖动由轨迹球处理。阻止浏览器同时进入惯性滚动，吞掉下一次轻点。
+  stage.addEventListener('touchmove', event => {
+    if (event.cancelable) event.preventDefault();
+  }, {passive:false});
   stage.addEventListener('click', event => {
     if (dragged && event.detail) event.stopPropagation();
   }, true);
