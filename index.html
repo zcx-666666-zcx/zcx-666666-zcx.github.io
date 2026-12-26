@@ -130,7 +130,7 @@
           </svg>
           <div class="globe">
             <img src="./assets/img/mars-poster.webp" alt="火星上的水手谷" fetchpriority="high" draggable="false">
-            <canvas id="mars" hidden role="application" tabindex="0" aria-label="三维火星。拖动或按方向键旋转，按 Home 键复位。" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight Home"></canvas>
+            <canvas id="mars" hidden role="application" tabindex="0" aria-haspopup="dialog" aria-controls="mars-viewer" aria-label="三维火星，点击或按回车全屏查看。拖动或按方向键旋转，Home 键复位。" aria-keyshortcuts="Enter Space ArrowUp ArrowDown ArrowLeft ArrowRight Home"></canvas>
           </div>
           <svg viewBox="0 0 600 600" fill="none" aria-hidden="true">
             <g transform="rotate(-27 300 300)">
@@ -146,7 +146,7 @@
           <div class="mars-label">
             <span aria-hidden="true">MARS</span>
             <button type="button" id="mars-reset" hidden aria-label="火星视角复位"><i data-lucide="rotate-ccw"></i>复位</button>
-            <span class="mars-hint" aria-hidden="true">拖动旋转</span>
+            <span class="mars-hint" aria-hidden="true">点击探索</span>
           </div>
         </div>
         <div class="bio">
@@ -187,6 +187,40 @@
         </div>
         <small>J2000 星图 · <a href="https://svs.gsfc.nasa.gov/4851/" target="_blank" rel="noopener">NASA SVS</a> · <a href="./assets/data/sky-LICENSE.txt" target="_blank" rel="noopener">D3-Celestial</a></small>
       </div>
+    </dialog>
+    <dialog id="mars-viewer" aria-labelledby="mars-title" aria-describedby="mars-guide">
+      <div id="mars-stage">
+        <div id="mars-pins" aria-label="可见地貌" role="group"></div>
+      </div>
+      <div class="sky-head">
+        <h2 id="mars-title"><i data-lucide="orbit"></i> 火星漫游</h2>
+        <div class="sky-tools">
+          <button type="button" id="mars-tags" aria-label="地貌标注" title="地貌标注" aria-pressed="true"><i data-lucide="map-pin"></i></button>
+          <button type="button" id="mars-out" aria-label="缩小"><i data-lucide="minus"></i></button>
+          <button type="button" id="mars-whole" aria-label="回到火星全貌" title="回到全貌 (Home)">1.0×</button>
+          <button type="button" id="mars-in" aria-label="放大"><i data-lucide="plus"></i></button>
+          <button type="button" id="mars-close" aria-label="退出火星漫游" autofocus><i data-lucide="x"></i></button>
+        </div>
+      </div>
+      <div class="sky-foot">
+        <div id="mars-guide"><span>拖动旋转</span> · <span class="mouse-zoom">滚轮缩放</span><span class="touch-zoom">双指缩放</span><span class="pin-hint"> · 点地名看细节</span></div>
+        <div id="mars-readout" hidden aria-live="polite"></div>
+        <div class="sky-picker">
+          <button id="mars-prev" type="button" aria-label="上一个地貌"><i data-lucide="chevron-left"></i></button>
+          <button id="mars-picker" type="button" aria-expanded="false" aria-controls="mars-catalog">
+            <span>地貌目录</span><i data-lucide="chevron-up"></i>
+          </button>
+          <button id="mars-next" type="button" aria-label="下一个地貌"><i data-lucide="chevron-right"></i></button>
+        </div>
+      </div>
+      <div id="mars-scale" title="画面中心附近的比例尺"></div>
+      <div class="mars-source">
+        <a href="https://astrogeology.usgs.gov/search/map/mars_viking_colorized_global_mosaic_232m" target="_blank" rel="noopener">NASA / USGS</a>
+        · <a href="https://planetarynames.wr.usgs.gov/Page/Mars/target" target="_blank" rel="noopener">IAU</a>
+      </div>
+      <section id="mars-catalog" aria-label="地貌目录" hidden>
+        <div class="mars-list"></div>
+      </section>
     </dialog>
     <dialog id="console" aria-label="交互终端">
       <button type="button" aria-label="关闭终端"><i data-lucide="x"></i></button>
@@ -329,7 +363,7 @@
   <script src="./assets/js/main.js"></script>
   <script src="./assets/js/orbit.js"></script>
   <script src="./assets/js/sky.js"></script>
-  <script src="./assets/js/mars.js"></script>
+  <script type="module" src="./assets/js/mars.js"></script>
   <script src="./assets/js/hud.js"></script>
   <script src="./assets/js/music.js"></script>
 </body>

@@ -27,7 +27,9 @@ personal-website/
 ├── assets/
 │   ├── css/style.css   设计系统
 │   ├── js/main.js      主题 / 导航 / 博客 / 统计
-│   ├── js/mars.js      火星球面网格 / 地形光照 / 拖动与自转
+│   ├── js/mars.js      首页火星与全屏漫游 / 相机与手势
+│   ├── js/mars-surface.js  球面网格 / 地形光照 / 高清图块
+│   ├── js/mars-atlas.js    地貌目录 / 标注与比例尺
 │   ├── js/sky.js       恒星投影 / 银河背景 / 观星手势
 │   ├── js/orbit.js     首页交互 / 作品详情 / 贡献日历
 │   ├── js/hud.js       命令面板 / 启动日志 / 视差 / 进度轨
@@ -59,14 +61,18 @@ npx serve .
 | 按键 | 作用 |
 |------|------|
 | `Ctrl/⌘ + K` | 打开 / 关闭命令面板 |
-| `g` 然后 `h/s/w/a/o/g/b/r/m/x` | 跳转首页 / 观星 / 作品 / 关于 / GitHub / 开源 / 博客 / 简历 / 邮件 / 外链 GitHub |
+| `g` 然后 `h/s/p/w/a/o/g/b/r/m/x` | 跳转首页 / 观星 / 火星 / 作品 / 关于 / GitHub / 开源 / 博客 / 简历 / 邮件 / 外链 GitHub |
 | `t`（面板内） | 切换主题 |
 
 ## 三维火星
 
 首页的火星约三分钟自转一圈。按住球面拖动能从不同方向看两极和背面。松手后点击「复位」回到水手谷。键盘聚焦火星后，方向键每次转动 12°，按住 Shift 可微调 3°，Home 键复位。首页的暂停按钮同时控制星空与自转，暂停时仍可手动旋转。开启系统的「减少动态效果」时，默认关闭自转和惯性。
 
-球面纹理取自 [NASA Ames / USGS 的维京号全球彩色拼图](https://astrogeology.usgs.gov/search/map/mars_viking_colorized_global_mosaic_232m)，地形取自 [NASA MGS 的 MOLA 激光测高数据](https://pds-geosciences.wustl.edu/missions/mgs/megdr.html)。WebGL 用高程调整球面网格和受光方向。颜色、地形明暗、星环和转速经过艺术处理。无 WebGL 时使用 Canvas 计算球面投影，无法载入彩色地图时保留首帧封面。数据来源和换算方式见 [assets/credits.json](assets/credits.json)。
+轻点火星或按回车进入[火星漫游](https://zcx-666666-zcx.github.io/index.html#mars-atlas)。全屏时自转暂停，用滚轮、双指或加减键在 1 到 8 倍之间缩放。点地名或打开底部目录，能直接定位到[水手谷](https://zcx-666666-zcx.github.io/index.html#mars-atlas/6288)、[奥林帕斯山](https://zcx-666666-zcx.github.io/index.html#mars-atlas/4453)等 28 处地貌。右上方的图钉可以开关标注。点击倍数或按 Home 回到全貌，按 Esc 退出。比例尺表示画面中心附近的距离。
+
+地名与中心坐标取自 [USGS / IAU 行星地名表](https://planetarynames.wr.usgs.gov/GIS_Downloads)，采用行星中心纬度，东经为正。每个地点的网址以地名编号结尾。标注对应地名中心，可能和山峰最高点有一定距离。
+
+球面纹理取自 [NASA Ames / USGS 的维京号全球彩色拼图](https://astrogeology.usgs.gov/search/map/mars_viking_colorized_global_mosaic_232m)，地形取自 [NASA MGS 的 MOLA 激光测高数据](https://pds-geosciences.wustl.edu/missions/mgs/megdr.html)。WebGL 用高程调整球面网格和受光方向。颜色、地形明暗、星环和转速经过艺术处理。无 WebGL 时使用 Canvas 计算球面投影，无法载入彩色地图时保留首帧封面。放大时按视野加载高清图块，关闭漫游时释放高清缓存。数据来源和换算方式见 [assets/credits.json](assets/credits.json)。
 
 ## 星空漫游
 

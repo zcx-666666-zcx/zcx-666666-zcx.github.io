@@ -137,6 +137,7 @@
 
   const commands = [
     { id: 'home',    label: '首页',           hint: 'index',   href: page('index.html'),     keys: 'g h' },
+    { id: 'mars',    label: '火星漫游',       hint: 'Mars', href: page('index.html#mars-atlas'), keys: 'g p' },
     { id: 'sky',     label: '星空漫游',       hint: 'stargaze', href: page('index.html#stargaze'), keys: 'g s' },
     { id: 'work',    label: '作品',           hint: '#work',   href: page('index.html') + '#work', keys: 'g w' },
     { id: 'about',   label: '关于我',  hint: '#about',  href: page('index.html') + '#about',keys: 'g a' },
@@ -280,7 +281,7 @@
   let chord = null;
   let chordTimer = 0;
   const chordMap = {
-    h: 'home', s: 'sky', w: 'work', a: 'about', o: 'oss',
+    h: 'home', s: 'sky', p: 'mars', w: 'work', a: 'about', o: 'oss',
     g: 'github', b: 'blog', n: 'latest', r: 'resume', m: 'mail', x: 'gh',
   };
 
@@ -299,7 +300,7 @@
       return;
     }
 
-    if (document.querySelector('#observatory[open]')) return;
+    if (document.querySelector('#observatory[open], #mars-viewer[open]')) return;
     const tag = (e.target && e.target.tagName) || '';
     if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag) || e.target?.isContentEditable) return;
     if (meta || e.altKey) return;

@@ -2066,7 +2066,7 @@ html.light-mode .term-prompt { color: var(--accent); }
     position:absolute;inset:13%;border-radius:50%;
     box-shadow:-3px -2px 6px #ffab7677,-12px -7px 45px #fd713331,-45px -26px 100px #fa5e1717
   }
-  .globe img,#mars {position:absolute;left:-1%;top:-1%;width:102%;max-width:none;height:102%;border-radius:50%}
+  .globe img,.globe #mars {position:absolute;left:-1%;top:-1%;width:102%;max-width:none;height:102%;border-radius:50%}
   .beacon {filter:drop-shadow(0 0 6px #ff6024)}
   .specialty {display:flex;align-items:center;gap:12px;color:var(--accent-hi);font-weight:600;font-size:16px;letter-spacing:.06em}
   .specialty::before {content:"";width:34px;height:2px;background:currentColor}
@@ -2518,7 +2518,7 @@ body:has(dialog[open]) { overflow:hidden }
 #sky-motion .lucide {width:14px;height:14px}
 #observe {color:var(--text)}
 #sky-motion:hover,#observe:hover {color:var(--accent-hi)}
-#observatory {
+:is(#observatory, #mars-viewer) {
   position:fixed;inset:0;margin:0;padding:0;border:none;
   width:100%;height:100%;max-width:none;max-height:none;
   overflow:hidden;overscroll-behavior:none;touch-action:none;
@@ -2526,7 +2526,7 @@ body:has(dialog[open]) { overflow:hidden }
   color:#f7f9fc;color-scheme:dark;
   user-select:none;-webkit-user-select:none;
 }
-#observatory::backdrop {background:#040813}
+:is(#observatory, #mars-viewer)::backdrop {background:#040813}
 #observatory #sky {pointer-events:auto;cursor:grab}
 #observatory #sky:active {cursor:grabbing}
 .sky-head,.sky-foot {
@@ -2554,19 +2554,19 @@ body:has(dialog[open]) { overflow:hidden }
   backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);
   box-shadow:inset 0 1px 1px #fff5,inset 0 -1px 1px #fff2,0 8px 30px #0002;
 }
-#observatory button {
+:is(#observatory, #mars-viewer) :where(.sky-tools, .sky-picker) button {
   display:grid;place-items:center;
   width:44px;height:44px;border-radius:99px;
   cursor:pointer;color:inherit;background:none;border:0;
   font-size:19px;
 }
-#observatory button:is(:hover,[aria-pressed=true]) {background:#ffffff21}
-#observatory button:active {background:#ffffff36}
-#observatory button:focus-visible {outline-color:#ff9865;outline-offset:0}
+:is(#observatory, #mars-viewer) :where(.sky-tools, .sky-picker) button:is(:hover,[aria-pressed=true]) {background:#ffffff21}
+:is(#observatory, #mars-viewer) :where(.sky-tools, .sky-picker) button:active {background:#ffffff36}
+:is(#observatory, #mars-viewer) :where(.sky-tools, .sky-picker) button:focus-visible {outline-color:#ff9865;outline-offset:0}
 #observatory #sky-center {width:150px;font-size:17px;font-weight:600}
-#observatory #sky-close {background:#ffffff1a;margin-left:6px}
-#observatory #sky-close:hover {background:#ffffff36}
-#observatory .sky-tools .lucide,#observatory .sky-picker .lucide {pointer-events:none}
+:is(#observatory, #mars-viewer) :is(#sky-close, #mars-close) {background:#ffffff1a;margin-left:6px}
+:is(#observatory, #mars-viewer) :is(#sky-close, #mars-close):hover {background:#ffffff36}
+.sky-tools .lucide,.sky-picker .lucide {pointer-events:none}
 @media (max-width:720px) {
   .landing #sky {mask-image:linear-gradient(#000 34%,#0004 57%,#0003 72%,#0007)}
   .station button {padding-left:10px}
@@ -2576,7 +2576,7 @@ body:has(dialog[open]) { overflow:hidden }
   .sky-head h2 {font-size:16px;gap:6px}
   .sky-foot {gap:10px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
   .sky-tools {padding:3px;gap:0}
-  #observatory .sky-tools button {width:40px;height:40px}
+  :is(#observatory, #mars-viewer) .sky-tools button {width:40px;height:40px}
 }
 @media (max-width:360px) {
   .station {gap:7px}
@@ -2589,8 +2589,139 @@ body:has(dialog[open]) { overflow:hidden }
   .sky-head {padding:10px 16px}
   .sky-foot small,.sky-head h2 {display:none}
   .sky-head {justify-content:end}
-  #observatory button {height:36px}
+  :is(#observatory, #mars-viewer) :where(.sky-tools, .sky-picker) button {height:36px}
 }
 @media (prefers-reduced-transparency:reduce) {
   .sky-tools,.sky-picker {background:#152137;backdrop-filter:none}
+}
+
+/* 火星漫游。球面、地名与比例尺共用同一组视口尺寸。 */
+#mars-viewer {
+  background:radial-gradient(ellipse at 48% 43%,#17243a 0%,#080e19 57%,#02040a 100%);
+  --bottom:calc(26px + env(safe-area-inset-bottom));
+  --edge:clamp(18px,4vw,64px);
+}
+#mars-viewer::before {
+  content:"";position:absolute;inset:0;opacity:.47;pointer-events:none;
+  background:url(../img/stars.png) center / 1120px auto;
+}
+#mars-stage,#mars-stage #mars,#mars-pins {position:absolute;inset:0;width:100%;height:100%}
+#mars-stage {
+  touch-action:none;cursor:grab;
+  background:radial-gradient(circle at 38% 36%,#ef77341c,transparent 43%)
+}
+#mars-stage #mars {cursor:inherit;touch-action:none;outline:none}
+#mars-stage:active {cursor:grabbing}
+#mars-pins {pointer-events:none}
+#mars-pins button {
+  position:absolute;top:0;left:0;pointer-events:auto;color:#fff;cursor:pointer;
+  height:40px;padding:0;border:0;background:none;
+  font:600 13px/1.4 system-ui,"Microsoft YaHei",sans-serif;white-space:nowrap
+}
+#mars-pins button span {
+  display:block;padding:5px 10px;border-radius:9px;background:#151720a8;
+  box-shadow:inset 0 0 0 1px #ffffff30,0 2px 9px #07080e20;text-shadow:0 1px 3px #0008
+}
+#mars-pins button::before,#mars-pins button::after {content:"";position:absolute;top:50%}
+#mars-pins button::before {width:18px;height:1px;background:#fffc;right:100%;box-shadow:0 0 3px #0006}
+#mars-pins button::after {
+  left:-22px;width:8px;height:8px;border-radius:50%;transform:translateY(-50%);background:white;
+  box-shadow:0 0 0 3px #20243470,0 0 0 4px #ffffff99
+}
+#mars-pins button.left::before {left:100%;right:auto}
+#mars-pins button.left::after {left:auto;right:-22px}
+#mars-pins button:is(:hover,:focus-visible,[aria-current]) span {background:#211b1acc;box-shadow:inset 0 0 0 1px #ffb185b3}
+#mars-pins button:is(:hover,:focus-visible,[aria-current])::after {
+  background:#ff9659;box-shadow:0 0 0 4px #2f190ba3,0 0 0 5px #ffb88b,0 0 18px 3px #ff7e2377
+}
+#mars-pins button.focus-pin::before {width:calc(var(--lead)*1.4142);transform-origin:right;transform:rotate(-45deg)}
+#mars-pins button.focus-pin.left::before {transform-origin:left;transform:rotate(45deg)}
+#mars-pins button.focus-pin::after {
+  top:calc(50% + var(--lead));left:calc(-7px - var(--lead));width:14px;height:14px;background:transparent;
+  border:1.5px solid #fff;box-shadow:0 0 0 1px #35100066,0 1px 10px #401b0e80
+}
+#mars-pins button.focus-pin.left::after {left:auto;right:calc(-7px - var(--lead))}
+#mars-catalog .mars-list {mask-image:linear-gradient(transparent,#000 8px calc(100% - 8px),transparent)}
+@media (prefers-reduced-motion:no-preference) {
+  #mars-viewer[open],#mars-catalog:not([hidden]) {animation:mars-appear .24s ease-out}
+  @keyframes mars-appear {from {opacity:0} to {opacity:1}}
+}
+#mars-viewer .sky-head,#mars-viewer .sky-foot {z-index:1}
+#mars-viewer .sky-head {background:linear-gradient(#03060c80,transparent)}
+#mars-viewer .sky-foot {padding-bottom:var(--bottom);background:linear-gradient(transparent,#030609cb);gap:12px}
+#mars-viewer .sky-tools,#mars-viewer .sky-picker {
+  background:linear-gradient(160deg,#ffffff10,transparent),#141e30a6
+}
+#mars-viewer #mars-whole {
+  width:58px;font:500 15px/1.2 system-ui,sans-serif;font-variant-numeric:tabular-nums
+}
+#mars-viewer #mars-tags[aria-pressed=true] {color:#ffb28b;background:#ff975423}
+#mars-viewer button:disabled {opacity:.35;cursor:default}
+#mars-viewer #mars-picker {display:flex;gap:8px;width:auto;min-width:132px;padding-inline:14px;font-size:16px;font-weight:600;justify-content:center}
+#mars-picker .lucide {width:16px}
+#mars-picker[aria-expanded=true] .lucide {transform:rotate(180deg)}
+#mars-guide,#mars-readout {font-size:14px;color:#edf2fc;text-shadow:0 1px 6px #000,0 2px 24px #000}
+#mars-readout {font-variant-numeric:tabular-nums}
+#mars-guide .touch-zoom {display:none}
+#mars-scale,.mars-source {
+  font:500 12px/1.5 system-ui,sans-serif;letter-spacing:.04em;position:absolute;
+  bottom:calc(var(--bottom) + 12px);z-index:1;color:#ccd6e5;text-shadow:0 1px 6px #000
+}
+#mars-scale {left:var(--edge);text-align:center;white-space:nowrap;pointer-events:none}
+#mars-scale::after {display:block;content:"";height:5px;margin-top:2px;border:1px solid;border-top:0}
+.mars-source {right:var(--edge)}
+.mars-source a:hover {text-decoration:underline}
+#mars-catalog {
+  z-index:2;position:absolute;left:50%;transform:translateX(-50%);
+  bottom:calc(var(--bottom) + 66px);width:min(504px,calc(100% - 28px));
+  border-radius:26px;padding:8px;overflow:hidden;background:#0f1b2bd6;
+  backdrop-filter:blur(32px) saturate(1.5);-webkit-backdrop-filter:blur(32px) saturate(1.5);
+  box-shadow:inset 0 1px 1px #ffffff63,inset 0 -1px 1px #ffffff24,0 14px 60px #0006
+}
+.mars-list {
+  max-height:min(430px,calc(100dvh - 200px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;
+  overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain;touch-action:pan-y
+}
+.mars-list button {
+  padding:12px 16px;color:inherit;cursor:pointer;font-size:15px;font-weight:600;
+  background:none;border:none;border-radius:17px;text-align:left;min-width:0
+}
+.mars-list small {display:block;margin-top:3px;font-size:12px;color:#c2ccdb;font-weight:400;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.mars-list button:hover,.mars-list button:focus-visible {background:#ffffff1c;outline-offset:-2px}
+.mars-list [aria-current] {background:#ff955727;color:#ffb48c}
+#mars-viewer:has(#mars-catalog:not([hidden])) :is(#mars-pins,#mars-readout,#mars-guide) {visibility:hidden}
+@media (pointer:coarse) {
+  #mars-guide .touch-zoom {display:inline}
+  #mars-guide .mouse-zoom {display:none}
+}
+@media (max-width:760px) {
+  #mars-viewer {--bottom:calc(42px + env(safe-area-inset-bottom))}
+  #mars-viewer .sky-head {padding-inline:12px}
+  #mars-viewer #mars-whole {width:48px;font-size:14px}
+  #mars-scale,.mars-source {bottom:calc(10px + env(safe-area-inset-bottom));font-size:10px}
+  #mars-scale {left:16px}
+  .mars-source {right:16px}
+  #mars-guide,#mars-readout {font-size:13px}
+  #mars-pins button {font-size:12px}
+  .mars-list button {padding:10px 12px;font-size:14px}
+  .mars-list small {font-size:11px}
+}
+@media (max-width:365px) {
+  #mars-viewer .sky-head {padding-inline:9px}
+  #mars-viewer .sky-tools button {width:36px}
+  #mars-viewer #mars-whole {width:43px;font-size:13px}
+}
+@media (max-height:510px) {
+  #mars-viewer {--bottom:calc(10px + env(safe-area-inset-bottom))}
+  #mars-viewer .sky-head {justify-content:flex-end;padding:8px 14px}
+  #mars-viewer .sky-foot {gap:5px}
+  #mars-viewer :is(#mars-guide,.mars-source) {display:none}
+  #mars-readout {font-size:12px}
+  #mars-scale {bottom:var(--bottom)}
+  #mars-catalog {bottom:calc(var(--bottom) + 52px)}
+  .mars-list {max-height:calc(100dvh - 146px - env(safe-area-inset-bottom))}
+}
+@media (prefers-reduced-transparency:reduce) {
+  #mars-viewer :is(.sky-tools,.sky-picker,#mars-catalog),#mars-pins button span {background:#152137;backdrop-filter:none}
 }

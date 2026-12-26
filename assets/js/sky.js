@@ -21,6 +21,7 @@
   const [far, near] = planet.querySelectorAll('.beacon');
   const sky = get('sky');
   const modal = get('observatory');
+  const marsViewer = get('mars-viewer');
   const motion = get('sky-motion');
   const lines = get('sky-lines');
   const hint = get('sky-hint');
@@ -262,7 +263,7 @@
   }
 
   function meteor(x,y) {
-    // 点击火星时，让流星擦过星球边缘，避免整段轨迹被遮住。
+    // 让经过火星的流星擦过边缘，避免整段轨迹都被遮住。
     const globe=planet.querySelector('.globe').getBoundingClientRect();
     const area=hero.getBoundingClientRect();
     const cx=globe.left-area.left+globe.width/2;
@@ -324,7 +325,7 @@
   }
   function advance(now) {
     frame=0;
-    if (document.hidden || (!modal.open && !visible)) {last=0;return;}
+    if (document.hidden || marsViewer.open || (!modal.open && !visible)) {last=0;return;}
     const elapsed=last ? now-last : 34;
     if (elapsed<1000/(modal.open || fingers.size ? 60 : 30)-1) { wake();return; }
     const dt=Math.min(.06,elapsed*.001);
@@ -363,7 +364,7 @@
     else last=0;
   }
   function wake() {
-    if (!frame && !document.hidden && (visible || modal.open)) frame=requestAnimationFrame(advance);
+    if (!frame && !document.hidden && !marsViewer.open && (visible || modal.open)) frame=requestAnimationFrame(advance);
   }
   function clearPointer() {pointer.x=pointer.y=-1000;}
   motion.addEventListener('change',()=>{
@@ -379,6 +380,7 @@
   }).observe(hero);
   document.addEventListener('visibilitychange',()=>{last=0;wake();});
   new ResizeObserver(resize).observe(sky);
+  new MutationObserver(wake).observe(marsViewer,{attributes:true,attributeFilter:['open']});
 
   function locate(index, immediate=false) {
     target=(index+figures.length)%figures.length;

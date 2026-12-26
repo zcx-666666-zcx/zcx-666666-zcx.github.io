@@ -28,6 +28,31 @@
   "source": "WebGL render from assets/js/mars.js, mars-viking.webp and mars-mola.webp"
  },
  {
+  "file": "assets/img/mars-tiles",
+  "title": "Mars Viking Colorized Global Mosaic (MDIM 2.1), local detail tiles",
+  "creator": "NASA Ames / USGS Astrogeology Science Center",
+  "license": "Public domain",
+  "page": "https://astrogeology.usgs.gov/search/map/mars_viking_colorized_global_mosaic_232m",
+  "source": "Mars_Viking_MDIM21_ClrMosaic_1km.jpg",
+  "processing": "First padding column removed, resampled to 16128 × 8064. Row-major 16 × 8 tiles, 1008 × 1008 pixels plus an 8-pixel gutter on all sides. Wrapped in longitude and clamped at poles. Files 0.webp through 127.webp."
+ },
+ {
+  "file": "assets/img/mars-relief.webp",
+  "title": "MOLA topography for close-up views",
+  "creator": "David E. Smith and the MGS MOLA team, NASA Goddard Space Flight Center",
+  "page": "https://pds-geosciences.wustl.edu/missions/mgs/megdr.html",
+  "source": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg016/megt90n000eb.img",
+  "processing": "Same coordinates and elevation range as mars-mola.webp at 4096 × 2048, WebP for display only."
+ },
+ {
+  "file": "assets/js/mars-atlas.js",
+  "title": "Mars feature centers, 28 selected landforms",
+  "creator": "USGS / IAU Gazetteer of Planetary Nomenclature",
+  "page": "https://planetarynames.wr.usgs.gov/Page/Mars/target",
+  "source": "https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/MARS_nomenclature_center_pts.zip",
+  "processing": "IAU feature IDs and approved names, planetocentric latitude, east-positive longitude in the range −180° to 180°. Heights in meters sampled from MOLA MEGT90N000EB.IMG at named centers, not necessarily summits. Chinese labels for navigation."
+ },
+ {
   "file": "assets/img/rollers.webp",
   "title": "工业滚筒概念图",
   "creator": "OpenAI ImageGen"
